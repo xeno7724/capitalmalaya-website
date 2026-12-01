@@ -458,10 +458,10 @@ function dayNight(){
           .replace('#include <map_fragment>',`#ifdef USE_MAP
   vec4 dC=texture2D(map,${uv});vec4 nC=texture2D(nightTex,${uv});
   float k=smoothstep(-0.10,0.14,dot(normalize(vWN),normalize(sunDir)));
-  diffuseColor*=mix(nC*1.15,dC*0.72,k);
+  diffuseColor*=mix(nC*1.6,dC*0.72,k);
 #endif`);
       };
-      mat.needsUpdate=true;sunTick();
+      mat.customProgramCacheKey=()=>'cm-daynight';mat.needsUpdate=true;sunTick();
     };
     img.src='https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg';
     sunTick();setInterval(sunTick,60*1000);
