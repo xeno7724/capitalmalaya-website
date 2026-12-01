@@ -86,6 +86,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",
 .brand{max-width:620px;margin:0 auto;padding:12px 20px 0}
 .brand img{display:block;height:32px;width:auto;border-radius:3px}
 .brand{display:flex;justify-content:space-between;align-items:center}
+.termcard{display:flex;align-items:center;gap:12px;max-width:596px;margin:12px auto 2px;padding:12px 14px;border:1px solid #c9a45c;border-radius:10px;background:light-dark(#fbf6ec,#14120d);color:var(--ink);text-decoration:none}
+.termcard:hover{background:light-dark(#f6ecd8,#1d1910)}
+.termcard .tc-dot{width:9px;height:9px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 0 4px rgba(62,207,142,.18);flex:none}
+.termcard .tc-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.termcard b{font-weight:600}.termcard small{color:var(--mut);font-size:12px}
+.termcard .tc-go{color:#c9a45c;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:640px){.termcard{margin:12px 12px 2px}}
 .bell{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0}
 .bell[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
@@ -269,8 +276,9 @@ body.authed .topbar{display:flex}
 <script>document.addEventListener("click",e=>{const b=e.target.closest("#gate .eye");if(!b)return;e.preventDefault();const i=b.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Hide password":"Show password");i.focus()});</script>
 <header class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
 <div class="np" id="np" hidden></div>
+<a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
 <nav class="tabs" aria-label="Sections">
-  <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button><button type="button" id="termBtn" style="display:none" aria-label="Open the CM Investment Terminal">Terminal ↗</button>
+  <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button>
 </nav>
 <nav class="subtabs" aria-label="Founders"><button type="button" data-tab="ceo">CEO</button><button type="button" data-tab="cfo">CFO</button><button type="button" data-tab="coo">COO</button></nav>
 <p class="conn" id="conn">Connecting to the team…</p>
@@ -795,7 +803,7 @@ show(location.hash.slice(1));renderAll();
   [db,user,assets]=await Promise.all([use("db"),use("user"),use("assets")]);
   if(user){try{me=await user.id()}catch(e){}try{owner=!!(await user.isOwner())}catch(e){}}
   /* CM Investment Terminal: owner-only preview. Set TERMINAL_FOR_ALL to true here and in /hq/terminal.html to open it to every founder. */
-  {const TERMINAL_FOR_ALL=false,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL)){tb.style.display="";tb.onclick=()=>location.href="/hq/terminal.html"}}
+  {const TERMINAL_FOR_ALL=false,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL))tb.style.display=""}
   if(!db){msg("Sign in to see the team's live data.");renderAll();return}
   const tm=setTimeout(()=>msg("Still connecting to the team data…"),10000);
   db.collection("roles").onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const p="roles/"+d.id;if(!(d.id in D)||pend[p]||busy[p])return;D[d.id]=JSON.parse(JSON.stringify(d.data()))});refreshNames();renderAll(true);msg("✓ Live. Updates from the team appear here as they happen.")},
