@@ -495,7 +495,7 @@ const SFOR={trd:"Trading",inv:"Investment",biz:"Business",hq:"Company"};
 const PST=["Idea","Testing","Running","Stopped"];
 const ACATS=["Cash in bank","Prop firm account","Long-term investment","Short-term investment","Equipment","Other"],LCATS=["Money owed to a founder","Unpaid bill or subscription","Rent","Loan","Other"],DCATS=["Agreement","SOP","Meeting minutes","Receipt","Plan","Other"];
 const assetsT=()=>sum(co().assets),liabsT=()=>sum(co().liabs),netWorth=()=>capital()+assetsT()-liabsT();
-const SEC={biz:{t:"Business",h:"Business.",sub:"Supporting income · online business run with AI, keeps trading funded",lead:null},trd:{t:"Trading & Investment",h:"Trading & Investment.",sub:"Core · trading and investment",lead:"ceo"}};
+const SEC={biz:{t:"Business",h:"Business.",sub:"Supporting income · online business run with AI, keeps trading funded",lead:"coo"},trd:{t:"Trading & Investment",h:"Trading & Investment.",sub:"Core · trading and investment",lead:"ceo"}};
 /* ---- overall ---- */
 const IST=["New","Agreed","In progress","Done"];
 const vYes=x=>Object.values(x.v||{}).filter(v=>v===1).length,vNo=x=>Object.values(x.v||{}).filter(v=>v===-1).length,vetoed=x=>vNo(x)>=2&&(x.s||0)===0;
