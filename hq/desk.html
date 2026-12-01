@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -96,49 +96,49 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
 </style>
 </head>
 <body>
-<div id="gate">Menyemak log masuk HQ…</div>
+<div id="gate">Checking your HQ sign-in…</div>
 <div class="wrap">
 
 <header class="p top">
-  <a href="/hq/" class="brand" style="text-decoration:none;color:inherit" aria-label="Kembali ke HQ">
+  <a href="/hq/" class="brand" style="text-decoration:none;color:inherit" aria-label="Back to HQ">
     <img src="/assets/icon.png" alt="Capital Malaya">
     <div class="t"><b>CAPITAL MALAYA</b><span>CM DESK</span></div>
   </a>
   <div class="stats">
     <div>MARKET<i>NQ · MNQ · ES · MES</i></div>
     <div>WIN RATE<i id="hWr">–</i></div>
-    <div>STRATEGI<i id="hNs">0</i></div>
-    <div>SESI<i id="hSess" class="cy">–</i></div>
+    <div>STRATEGIES<i id="hNs">0</i></div>
+    <div>SESSION<i id="hSess" class="cy">–</i></div>
     <div><span id="hNy">NY –</span><i id="hClock" style="font-size:18px">–</i></div>
   </div>
 </header>
 
 <div class="p bar">
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-    <div class="seg" id="segFounder" role="group" aria-label="Pilih founder">
-      <button data-f="all" class="on">GABUNGAN</button><button data-f="CEO">CEO</button><button data-f="COO">COO</button><button data-f="CFO">CFO</button>
+    <div class="seg" id="segFounder" role="group" aria-label="Choose founder">
+      <button data-f="all" class="on">COMBINED</button><button data-f="CEO">CEO</button><button data-f="COO">COO</button><button data-f="CFO">CFO</button>
     </div>
-    <select id="selStrat" aria-label="Tapis strategi" style="width:auto;min-width:220px;min-height:38px"></select>
+    <select id="selStrat" aria-label="Filter strategy" style="width:auto;min-width:220px;min-height:38px"></select>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
-    <button class="btn tig" id="bNewStrat">+ STRATEGI BARU</button>
-    <button class="btn" id="bSettings">TETAPAN AKAUN</button>
-    <details class="menu"><summary class="btn" aria-label="Menu lain">⋯</summary>
-      <div><button id="bExport">Backup (JSON)</button><button id="bImport">Import backup ke akaun saya</button><button id="bClear">Padam semua data saya</button><a href="/hq/" style="padding:11px 14px;font:12px var(--num);color:var(--mute);text-decoration:none">← Kembali ke HQ</a></div>
+    <button class="btn tig" id="bNewStrat">+ NEW STRATEGY</button>
+    <button class="btn" id="bSettings">ACCOUNT SETTINGS</button>
+    <details class="menu"><summary class="btn" aria-label="More">⋯</summary>
+      <div><button id="bExport">Backup (JSON)</button><button id="bImport">Import backup to my account</button><button id="bClear">Delete all my data</button><a href="/hq/" style="padding:11px 14px;font:12px var(--num);color:var(--mute);text-decoration:none">← Back to HQ</a></div>
     </details>
     <input type="file" id="fileImport" accept="application/json" hidden>
   </div>
 </div>
 
-<div class="p tape-box" aria-label="Ticker statistik"><div class="tape" id="tape"></div></div>
+<div class="p tape-box" aria-label="Stats ticker"><div class="tape" id="tape"></div></div>
 
 <section class="g" id="combo">
   <div class="p c7">
-    <div class="h"><span>▸ Gabungan / Edge leaderboard</span><b id="lbNote">SEMUA FOUNDER</b></div>
+    <div class="h"><span>▸ Combined / Edge leaderboard</span><b id="lbNote">ALL FOUNDERS</b></div>
     <div id="lb" style="overflow-x:auto"></div>
   </div>
   <div class="p c5">
-    <div class="h"><span>▸ Equity / Ikut founder</span><b>KUMULATIF HARIAN</b></div>
+    <div class="h"><span>▸ Equity / By founder</span><b>DAILY CUMULATIVE</b></div>
     <div id="eqF"></div>
     <div id="eqLeg" class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:10.5px;margin-top:8px"></div>
   </div>
@@ -147,13 +147,13 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
 
 <section class="g">
   <div class="p c4">
-    <div class="h"><span>▸ Akaun / Equity</span><b id="accName">50K PROP</b></div>
+    <div class="h"><span>▸ Account / Equity</span><b id="accName">50K PROP</b></div>
     <div class="lbl">Net P&amp;L</div>
     <div class="big" id="aNet">$0</div>
-    <div class="mono" style="font-size:12px" id="aToday">$0 hari ini</div>
+    <div class="mono" style="font-size:12px" id="aToday">$0 today</div>
     <div id="aSpark" style="margin-top:8px"></div>
     <div class="row3 mono" style="margin-top:8px">
-      <div class="lbl">Trade<div style="font-size:15px;color:var(--ink)" id="aN">0</div></div>
+      <div class="lbl">Trades<div style="font-size:15px;color:var(--ink)" id="aN">0</div></div>
       <div class="lbl">Profit factor<div style="font-size:15px;color:var(--ink)" id="aPf">–</div></div>
       <div class="lbl">Sharpe<div style="font-size:15px;color:var(--ink)" id="aSh">–</div></div>
     </div>
@@ -161,130 +161,130 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
     <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px"><span>PROFIT TARGET</span><span id="aTgt">–</span></div>
   </div>
   <div class="p c4">
-    <div class="h"><span>▸ Urutan trade / Waterfall</span><b>KUMULATIF</b></div>
+    <div class="h"><span>▸ Trade sequence / Waterfall</span><b>CUMULATIVE</b></div>
     <div id="wf"></div>
     <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:6px;letter-spacing:1px"><span id="wfWl">–</span><span class="tg" id="wfTot">–</span></div>
   </div>
   <div class="p c4">
-    <div class="h"><span>▸ Heatmap / Strategi × hari</span><b>P&amp;L</b></div>
+    <div class="h"><span>▸ Heatmap / Strategy × day</span><b>P&amp;L</b></div>
     <div id="heat"></div>
     <div class="bars3" style="margin-top:12px"><i id="gdBar" style="width:0;background:var(--up)"></i></div>
-    <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px"><span>HARI HIJAU</span><span id="gdTxt">–</span></div>
+    <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px"><span>GREEN DAYS</span><span id="gdTxt">–</span></div>
   </div>
 </section>
 
 <section class="g">
   <div class="p c7" style="display:flex;flex-direction:column">
-    <div class="h"><span>▸ Edge field / Peta trade</span><b class="live">LIVE</b></div>
+    <div class="h"><span>▸ Edge field / Trade map</span><b class="live">LIVE</b></div>
     <div id="orb" style="flex:1"></div>
     <div class="row3 mono" style="border-top:1px solid var(--line);padding-top:10px">
-      <div class="lbl">Edge terbaik<div style="font-size:13px;color:var(--ink);margin-top:3px" id="oBest">–</div></div>
+      <div class="lbl">Best edge<div style="font-size:13px;color:var(--ink);margin-top:3px" id="oBest">–</div></div>
       <div class="lbl">Expectancy<div style="font-size:13px;margin-top:3px" class="up" id="oExp">–</div></div>
-      <div class="lbl" style="text-align:right">Trade terakhir<div style="font-size:13px;margin-top:3px" id="oLast">–</div></div>
+      <div class="lbl" style="text-align:right">Last trade<div style="font-size:13px;margin-top:3px" id="oLast">–</div></div>
     </div>
   </div>
   <div class="c5" style="display:flex;flex-direction:column;gap:10px">
-    <div class="p"><div class="h"><span>▸ Log execution / Terkini</span><b id="logN">0</b></div><div id="log"></div></div>
+    <div class="p"><div class="h"><span>▸ Execution log / Recent</span><b id="logN">0</b></div><div id="log"></div></div>
     <div class="p"><div class="h"><span>▸ Risk monitor / Prop rules</span><b id="riskTag">–</b></div><div id="risk"></div></div>
-    <div class="p"><div class="h"><span>▸ Net P&amp;L / Ikut strategi</span><b>USD</b></div><div id="pnlStrat"></div></div>
+    <div class="p"><div class="h"><span>▸ Net P&amp;L / By strategy</span><b>USD</b></div><div id="pnlStrat"></div></div>
   </div>
 </section>
 
 <section class="g">
-  <div class="p c3"><div class="h"><span>▸ Drawdown / Underwater</span><b class="dn" id="ddTxt">–</b></div><div id="uw"></div><div class="mono" style="font-size:10px;color:var(--dim);margin-top:4px">Jarak dari puncak equity</div></div>
-  <div class="p c3"><div class="h"><span>▸ Rolling expectancy / 5</span><b id="rollTxt">–</b></div><div id="roll"></div><div class="mono" style="font-size:10px;color:var(--dim);margin-top:4px">Atas garis = edge positif</div></div>
-  <div class="p c3"><div class="h"><span>▸ Taburan R / Normal</span><b style="color:var(--vio)" id="muTxt">–</b></div><div id="dist"></div></div>
-  <div class="p c3"><div class="h"><span>▸ Monte Carlo / 60 trade</span><b class="tg">40 LALUAN</b></div><div id="mc"></div>
-    <div class="row3 mono" style="margin-top:4px"><div class="lbl">P5<div class="dn" style="font-size:12px" id="mcP5">–</div></div><div class="lbl">Median<div style="font-size:12px;color:var(--ink)" id="mcP50">–</div></div><div class="lbl">Risiko blow<div class="tg" style="font-size:12px" id="mcRuin">–</div></div></div>
+  <div class="p c3"><div class="h"><span>▸ Drawdown / Underwater</span><b class="dn" id="ddTxt">–</b></div><div id="uw"></div><div class="mono" style="font-size:10px;color:var(--dim);margin-top:4px">Distance from equity peak</div></div>
+  <div class="p c3"><div class="h"><span>▸ Rolling expectancy / 5</span><b id="rollTxt">–</b></div><div id="roll"></div><div class="mono" style="font-size:10px;color:var(--dim);margin-top:4px">Above the line = positive edge</div></div>
+  <div class="p c3"><div class="h"><span>▸ R distribution / Normal</span><b style="color:var(--vio)" id="muTxt">–</b></div><div id="dist"></div></div>
+  <div class="p c3"><div class="h"><span>▸ Monte Carlo / 60 trades</span><b class="tg">40 PATHS</b></div><div id="mc"></div>
+    <div class="row3 mono" style="margin-top:4px"><div class="lbl">P5<div class="dn" style="font-size:12px" id="mcP5">–</div></div><div class="lbl">Median<div style="font-size:12px;color:var(--ink)" id="mcP50">–</div></div><div class="lbl">Blow risk<div class="tg" style="font-size:12px" id="mcRuin">–</div></div></div>
   </div>
 </section>
 
 <section class="g">
   <div class="p c6" id="labPanel">
-    <div class="h"><span>▸ Strategy lab / Banding edge</span><b>KLIK UNTUK RULES</b></div>
+    <div class="h"><span>▸ Strategy lab / Compare edge</span><b>CLICK FOR RULES</b></div>
     <div id="lab" style="overflow-x:auto"></div>
   </div>
   <div class="p c3" id="aiPanel" style="border-color:#173847;background:#08121a">
-    <div class="h"><span>▸ CM-AI / Analisa</span><b class="live">ON</b></div>
+    <div class="h"><span>▸ CM-AI / Analysis</span><b class="live">ON</b></div>
     <div id="ai"></div>
-    <div class="mono" style="font-size:10px;color:var(--dim);margin-top:6px">Analisa sahaja · tiada execution</div>
+    <div class="mono" style="font-size:10px;color:var(--dim);margin-top:6px">Analysis only · no execution</div>
   </div>
   <div class="p c3" id="logPanel">
-    <div class="h"><span>▸ Log trade / Input</span><b>AUTO KIRA</b></div>
+    <div class="h"><span>▸ Log trade / Input</span><b>AUTO CALC</b></div>
     <form id="fTrade" style="display:flex;flex-direction:column;gap:8px" autocomplete="off">
-      <label>Strategi (milik saya)<select name="stratId" required></select></label>
+      <label>Strategy (mine)<select name="stratId" required></select></label>
       <div class="row2">
-        <label>Tarikh<input type="date" name="date" required></label>
-        <label>Sesi<select name="sess"><option>NY AM</option><option>NY PM</option><option>London</option><option>Asia</option></select></label>
-        <label>Arah<select name="side"><option>LONG</option><option>SHORT</option></select></label>
-        <label>Kontrak<div style="display:flex;gap:6px"><select name="sym" style="flex:1"><option>MNQ</option><option>NQ</option><option>MES</option><option>ES</option></select><input type="number" name="qty" value="1" min="1" step="1" style="width:64px" aria-label="Bilangan kontrak"></div></label>
+        <label>Date<input type="date" name="date" required></label>
+        <label>Session<select name="sess"><option>NY AM</option><option>NY PM</option><option>London</option><option>Asia</option></select></label>
+        <label>Side<select name="side"><option>LONG</option><option>SHORT</option></select></label>
+        <label>Contract<div style="display:flex;gap:6px"><select name="sym" style="flex:1"><option>MNQ</option><option>NQ</option><option>MES</option><option>ES</option></select><input type="number" name="qty" value="1" min="1" step="1" style="width:64px" aria-label="Number of contracts"></div></label>
         <label>Entry<input type="number" name="entry" step="0.25" required></label>
         <label>Stop loss<input type="number" name="sl" step="0.25" required></label>
         <label>Take profit<input type="number" name="tp" step="0.25"></label>
         <label>Exit<input type="number" name="exit" step="0.25" required></label>
       </div>
       <label>Fee (USD)<input type="number" name="fees" value="0" step="0.01" min="0"></label>
-      <label class="chk"><input type="checkbox" name="followed" checked> Ikut rules strategi</label>
-      <div class="preview" id="tPrev">Isi entry, SL dan exit — R dan P&amp;L dikira sendiri.</div>
-      <button class="btn pri" type="submit">+ TAMBAH TRADE</button>
+      <label class="chk"><input type="checkbox" name="followed" checked> Followed strategy rules</label>
+      <div class="preview" id="tPrev">Enter entry, SL and exit — R and P&amp;L are calculated for you.</div>
+      <button class="btn pri" type="submit">+ ADD TRADE</button>
     </form>
   </div>
 </section>
 
 <footer class="p">
   <span class="live">CM DESK v0.2</span>
-  <span id="fStore">MENYAMBUNG…</span>
-  <span>TIADA EXECUTION · ANALISA SAHAJA</span>
+  <span id="fStore">CONNECTING…</span>
+  <span>NO EXECUTION · ANALYSIS ONLY</span>
 </footer>
 </div>
 
 <dialog id="dStrat">
-  <div class="dhead"><span id="dStratTitle">STRATEGI BARU</span><button class="btn sm" type="button" data-close>TUTUP</button></div>
+  <div class="dhead"><span id="dStratTitle">NEW STRATEGY</span><button class="btn sm" type="button" data-close>CLOSE</button></div>
   <form id="fStrat" autocomplete="off">
     <input type="hidden" name="id">
     <div class="row2">
-      <label>Nama strategi<input name="name" required maxlength="40" placeholder="cth: VWAP ±2SD Reversion"></label>
-      <label>Pemilik<input id="stratOwner" readonly tabindex="-1"></label>
-      <label>Market utama<select name="market"><option>MNQ</option><option>NQ</option><option>MES</option><option>ES</option></select></label>
-      <label>Timeframe<input name="tf" placeholder="cth: M1 entry, M5 konteks"></label>
-      <label>Jenis<select name="type"><option>Reversion</option><option>Trend / continuation</option><option>Breakout</option><option>Level (GEX / VWAP)</option><option>Order flow</option><option>Lain-lain</option></select></label>
-      <label>Status<select name="status"><option>Ujian</option><option>Aktif</option><option>Pause</option><option>Tamat</option></select></label>
+      <label>Strategy name<input name="name" required maxlength="40" placeholder="e.g. VWAP ±2SD Reversion"></label>
+      <label>Owner<input id="stratOwner" readonly tabindex="-1"></label>
+      <label>Main market<select name="market"><option>MNQ</option><option>NQ</option><option>MES</option><option>ES</option></select></label>
+      <label>Timeframe<input name="tf" placeholder="e.g. M1 entry, M5 context"></label>
+      <label>Type<select name="type"><option>Reversion</option><option>Trend / continuation</option><option>Breakout</option><option>Level (GEX / VWAP)</option><option>Order flow</option><option>Other</option></select></label>
+      <label>Status<select name="status"><option>Testing</option><option>Active</option><option>Paused</option><option>Retired</option></select></label>
     </div>
-    <label>Rules entry<textarea name="entryRules" placeholder="Syarat masuk, satu per baris"></textarea></label>
-    <label>Rules exit (SL / TP)<textarea name="exitRules" placeholder="Di mana SL, di mana TP, bila keluar awal"></textarea></label>
+    <label>Entry rules<textarea name="entryRules" placeholder="Entry conditions, one per line"></textarea></label>
+    <label>Exit rules (SL / TP)<textarea name="exitRules" placeholder="Where the SL goes, where the TP goes, when to exit early"></textarea></label>
     <div class="row3">
-      <label>Risiko / trade (USD)<input type="number" name="riskUsd" min="0" step="1" placeholder="cth: 200"></label>
-      <label>Maks trade / hari<input type="number" name="maxTrades" min="0" step="1" placeholder="cth: 3"></label>
-      <label>Maks rugi / hari (USD)<input type="number" name="maxDaily" min="0" step="1" placeholder="cth: 400"></label>
-      <label>Maks drawdown (USD)<input type="number" name="maxDD" min="0" step="1" placeholder="cth: 1000"></label>
-      <label>Target win rate (%)<input type="number" name="tgtWr" min="0" max="100" step="1" placeholder="pilihan"></label>
-      <label>Target R:R<input type="number" name="tgtRR" min="0" step="0.1" placeholder="pilihan"></label>
+      <label>Risk / trade (USD)<input type="number" name="riskUsd" min="0" step="1" placeholder="e.g. 200"></label>
+      <label>Max trades / day<input type="number" name="maxTrades" min="0" step="1" placeholder="e.g. 3"></label>
+      <label>Max loss / day (USD)<input type="number" name="maxDaily" min="0" step="1" placeholder="e.g. 400"></label>
+      <label>Max drawdown (USD)<input type="number" name="maxDD" min="0" step="1" placeholder="e.g. 1000"></label>
+      <label>Target win rate (%)<input type="number" name="tgtWr" min="0" max="100" step="1" placeholder="optional"></label>
+      <label>Target R:R<input type="number" name="tgtRR" min="0" step="0.1" placeholder="optional"></label>
     </div>
-    <label>Nota / peraturan lain<textarea name="notes" placeholder="Masa tak boleh trade, berita, emosi, dsb."></textarea></label>
+    <label>Notes / other rules<textarea name="notes" placeholder="No-trade times, news, emotions, etc."></textarea></label>
     <div style="display:flex;justify-content:space-between;gap:8px">
-      <button class="btn" type="button" id="bDelStrat" style="border-color:var(--dn);color:var(--dn)">PADAM</button>
-      <button class="btn pri" type="submit">SIMPAN STRATEGI</button>
+      <button class="btn" type="button" id="bDelStrat" style="border-color:var(--dn);color:var(--dn)">DELETE</button>
+      <button class="btn pri" type="submit">SAVE STRATEGY</button>
     </div>
   </form>
 </dialog>
 
 <dialog id="dView">
-  <div class="dhead"><span id="vTitle">STRATEGI</span><button class="btn sm" type="button" data-close>TUTUP</button></div>
+  <div class="dhead"><span id="vTitle">STRATEGY</span><button class="btn sm" type="button" data-close>CLOSE</button></div>
   <div class="dbody" id="vBody"></div>
 </dialog>
 
 <dialog id="dSet">
-  <div class="dhead"><span>TETAPAN AKAUN PROP</span><button class="btn sm" type="button" data-close>TUTUP</button></div>
+  <div class="dhead"><span>PROP ACCOUNT SETTINGS</span><button class="btn sm" type="button" data-close>CLOSE</button></div>
   <form id="fSet">
     <div class="row2">
-      <label>Nama akaun<input name="acct" maxlength="24" placeholder="cth: Topstep 50K"></label>
+      <label>Account name<input name="acct" maxlength="24" placeholder="e.g. Topstep 50K"></label>
       <label>Daily loss limit (USD)<input type="number" name="dl" min="0" step="1"></label>
       <label>Max drawdown (USD)<input type="number" name="md" min="0" step="1"></label>
       <label>Profit target (USD)<input type="number" name="pt" min="0" step="1"></label>
       <label>Consistency rule (%)<input type="number" name="cp" min="1" max="100" step="1"></label>
     </div>
-    <div class="mono" style="font-size:11px;color:var(--dim)">Isi ikut rules sebenar prop firm korang. Semua panel risk guna nombor ni.</div>
-    <button class="btn pri" type="submit">SIMPAN</button>
+    <div class="mono" style="font-size:11px;color:var(--dim)">Use your prop firm's real rules. Every risk panel uses these numbers.</div>
+    <button class="btn pri" type="submit">SAVE</button>
   </form>
 </dialog>
 
@@ -303,7 +303,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 
 let S = { strategies: [], trades: [], settingsBy: {}, view: { founder: 'all', strat: 'all' } };
-const DEF_SET = { acct: 'Akaun Prop', dl: 1000, md: 2000, pt: 3000, cp: 50 };
+const DEF_SET = { acct: 'Prop account', dl: 1000, md: 2000, pt: 3000, cp: 50 };
 let sb = null, ME = null, LABEL = {};
 const store = m => { $('#fStore').textContent = m; };
 const mine = o => o && o.owner === ME;
@@ -320,9 +320,9 @@ async function fetchAll() {
   S.strategies = a.data.map(r => ({ ...r.data, id: r.id, owner: r.owner, founder: LABEL[r.owner] || 'Founder' }));
   S.trades = b.data.map((r, i) => ({ ...r.data, id: r.id, owner: r.owner, stratId: r.strategy_id, ts: r.created_at }));
   S.settingsBy = {}; c.data.forEach(r => { S.settingsBy[r.owner] = r.data || {}; });
-  store('✓ LIVE · DIKONGSI DALAM CM HQ');
+  store('✓ LIVE · SHARED IN CM HQ');
 }
-async function refresh() { try { await fetchAll(); render(); } catch (e) { store('GAGAL MUAT DATA — CUBA BUKA SEMULA'); } }
+async function refresh() { try { await fetchAll(); render(); } catch (e) { store('COULDN\'T LOAD DATA — REOPEN THE PAGE'); } }
 const clean = o => { const x = { ...o }; ['id', 'owner', 'founder', 'stratId', 'ts'].forEach(k => delete x[k]); return x; };
 function calcTrade(t) {
   const risk = Math.abs(t.entry - t.sl), pts = t.side === 'LONG' ? t.exit - t.entry : t.entry - t.exit;
@@ -364,10 +364,10 @@ function strategyRows(tr) {
     const byDay = {}; t.forEach(x => { (byDay[x.date] = byDay[x.date] || []).push(x); });
     const breaches = [];
     Object.entries(byDay).forEach(([d, xs]) => {
-      if (s.maxTrades && xs.length > s.maxTrades) breaches.push(d + ': ' + xs.length + ' trade (had ' + s.maxTrades + ')');
-      const dl = xs.reduce((a, x) => a + x.pnl, 0); if (s.maxDaily && -dl > s.maxDaily) breaches.push(d + ': rugi ' + money(-dl) + ' (had ' + money(s.maxDaily) + ')');
+      if (s.maxTrades && xs.length > s.maxTrades) breaches.push(d + ': ' + xs.length + ' trades (limit ' + s.maxTrades + ')');
+      const dl = xs.reduce((a, x) => a + x.pnl, 0); if (s.maxDaily && -dl > s.maxDaily) breaches.push(d + ': lost ' + money(-dl) + ' (limit ' + money(s.maxDaily) + ')');
     });
-    if (s.maxDD && st.dd > s.maxDD) breaches.push('Drawdown ' + money(st.dd) + ' lebih had ' + money(s.maxDD));
+    if (s.maxDD && st.dd > s.maxDD) breaches.push('Drawdown ' + money(st.dd) + ' over the limit of ' + money(s.maxDD));
     return { s, st, breaches };
   });
 }
@@ -381,13 +381,13 @@ function renderCombo(tr) {
   const rows = S.strategies.map(s => ({ s, st: stats(tr.filter(t => t.stratId === s.id)) }));
   rows.sort((a, b) => ((b.st.n >= 30) - (a.st.n >= 30)) || (b.st.mu - a.st.mu) || (b.st.n - a.st.n));
   const anyQ = rows.some(r => r.st.n >= 30);
-  $('#lbNote').textContent = anyQ ? 'DISUSUN: CUKUP DATA DULU' : 'RANKING AWAL · BELUM ADA ≥30 TRADE';
+  $('#lbNote').textContent = anyQ ? 'RANKED: ENOUGH DATA FIRST' : 'EARLY RANKING · NO STRATEGY HAS ≥30 TRADES';
   $('#lbNote').style.color = anyQ ? C.up : C.tg;
   const mxE = Math.max(0.01, ...rows.map(r => Math.abs(r.st.mu)));
-  $('#lb').innerHTML = rows.length ? `<table style="min-width:620px"><thead><tr><th>#</th><th>STRATEGI</th><th>FOUNDER</th><th>N</th><th>WIN%</th><th>PF</th><th>EXP</th><th style="width:120px">EDGE</th><th>NET</th></tr></thead><tbody>${rows.map((r, i) => {
+  $('#lb').innerHTML = rows.length ? `<table style="min-width:620px"><thead><tr><th>#</th><th>STRATEGY</th><th>FOUNDER</th><th>N</th><th>WIN%</th><th>PF</th><th>EXP</th><th style="width:120px">EDGE</th><th>NET</th></tr></thead><tbody>${rows.map((r, i) => {
     const q = r.st.n >= 30, top = i === 0 && q && r.st.mu > 0, c = r.st.mu > 0 ? C.up : r.st.mu < 0 ? C.dn : C.dim;
     return `<tr class="click" data-view="${esc(r.s.id)}"><td style="color:${top ? C.gd : C.dim}">${top ? '🏆' : i + 1}</td><td style="color:${C.ink};font-family:var(--ui);font-weight:500">${esc(r.s.name)}${q ? '' : ` <span style="color:${C.dim};font-size:10px">(${r.st.n}/30)</span>`}</td><td><span class="chip" style="color:${fcol(r.s.founder)};border-color:${fcol(r.s.founder)}">${esc(r.s.founder)}</span></td><td>${r.st.n}</td><td>${r.st.n ? Math.round(r.st.wr * 100) + '%' : '–'}</td><td>${pfTxt(r.st.pf)}</td><td style="color:${c}">${r.st.n ? sgn(r.st.mu) + 'R' : '–'}</td><td><div class="bars3" style="height:6px;margin:0"><i style="height:6px;width:${Math.round(Math.abs(r.st.mu) / mxE * 100)}%;background:${c};opacity:${q ? 1 : .45}"></i></div></td><td style="color:${r.st.net >= 0 ? C.up : C.dn}">${money(r.st.net)}</td></tr>`; }).join('')}</tbody></table>`
-    : '<div class="empty">Leaderboard muncul bila founder dah tambah strategi</div>';
+    : '<div class="empty">The leaderboard appears once founders add strategies</div>';
   // founders list
   const order = ['CEO', 'COO', 'CFO'], labels = [...new Set([...order.filter(l => Object.values(LABEL).includes(l)), ...S.strategies.map(s => s.founder)])];
   const per = labels.map(l => { const ids = S.strategies.filter(s => s.founder === l).map(s => s.id), t = tr.filter(x => ids.includes(x.stratId)), st = stats(t);
@@ -398,16 +398,16 @@ function renderCombo(tr) {
   if (dates.length > 1) {
     const series = per.map(p => { let c = 0; return { l: p.l, v: dates.map(d => (c += p.t.filter(x => x.date === d).reduce((a, x) => a + x.pnl, 0))) }; });
     const all = series.flatMap(x => x.v).concat(0), lo = Math.min(...all), hi = Math.max(...all, lo + 1), Y = v => 170 - (v - lo) / (hi - lo) * 155;
-    $('#eqF').innerHTML = `<svg viewBox="0 0 360 180" role="img" aria-label="Equity setiap founder"><line x1="0" y1="${Y(0).toFixed(1)}" x2="360" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${series.map(x => `<polyline points="${x.v.map((v, i) => sx(i, dates.length, 356).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${fcol(x.l)}" stroke-width="1.8"/>`).join('')}</svg>`;
+    $('#eqF').innerHTML = `<svg viewBox="0 0 360 180" role="img" aria-label="Equity per founder"><line x1="0" y1="${Y(0).toFixed(1)}" x2="360" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${series.map(x => `<polyline points="${x.v.map((v, i) => sx(i, dates.length, 356).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${fcol(x.l)}" stroke-width="1.8"/>`).join('')}</svg>`;
     $('#eqLeg').innerHTML = series.map(x => `<span style="color:${fcol(x.l)}">━ ${esc(x.l)} <span style="color:${C.ink}">${money(x.v[x.v.length - 1])}</span></span>`).join('') + `<span style="color:${C.dim};margin-left:auto">${dates[0].slice(5)} → ${dates[dates.length - 1].slice(5)}</span>`;
-  } else { $('#eqF').innerHTML = '<div class="empty" style="padding:56px 8px">Equity setiap founder muncul bila ada trade pada ≥ 2 hari</div>'; $('#eqLeg').innerHTML = ''; }
+  } else { $('#eqF').innerHTML = '<div class="empty" style="padding:56px 8px">Founder equity appears once there are trades on ≥ 2 days</div>'; $('#eqLeg').innerHTML = ''; }
   // founder cards
   const leader = per.filter(p => p.st.n).sort((a, b) => b.st.mu - a.st.mu)[0];
   $('#fCards').innerHTML = per.map(p => { const c = fcol(p.l), st = p.st, cell = (k, v, col) => `<div class="lbl">${k}<div style="font-size:15px;color:${col || C.ink};margin-top:2px;letter-spacing:.3px">${v}</div></div>`;
-    return `<div class="p c4" style="border-top:2px solid ${c}"><div class="h"><span style="color:${c}">▸ Prestasi ${esc(p.l)}</span><b style="color:${C.gd}">${leader && leader.l === p.l && st.n ? 'EDGE TERTINGGI' : p.nS + ' STRATEGI'}</b></div>
+    return `<div class="p c4" style="border-top:2px solid ${c}"><div class="h"><span style="color:${c}">▸ ${esc(p.l)} performance</span><b style="color:${C.gd}">${leader && leader.l === p.l && st.n ? 'TOP EDGE' : p.nS + (p.nS === 1 ? ' STRATEGY' : ' STRATEGIES')}</b></div>
     <div class="big" style="font-size:26px;color:${st.net > 0 ? C.up : st.net < 0 ? C.dn : C.ink}">${money(st.net)}</div>
-    <div class="row3 mono" style="margin-top:10px;row-gap:10px">${cell('Trade', st.n)}${cell('Win rate', st.n ? Math.round(st.wr * 100) + '%' : '–')}${cell('Expectancy', st.n ? sgn(st.mu) + 'R' : '–', st.mu > 0 ? C.up : st.mu < 0 ? C.dn : null)}${cell('Profit factor', pfTxt(st.pf))}${cell('Max DD', money(-st.dd), st.dd ? C.dn : null)}${cell('Ikut rules', st.n ? pct(st.followed) : '–', C.gd)}</div>
-    <div class="mono" style="font-size:10.5px;color:${C.dim};margin-top:10px;border-top:1px solid ${C.line};padding-top:8px">TERBAIK: <span style="color:${C.ink}">${p.best ? esc(p.best.s.name) + ' · ' + sgn(p.best.st.mu) + 'R' : (p.nS ? 'belum ada trade' : 'belum ada strategi')}</span></div></div>`; }).join('') || '';
+    <div class="row3 mono" style="margin-top:10px;row-gap:10px">${cell('Trades', st.n)}${cell('Win rate', st.n ? Math.round(st.wr * 100) + '%' : '–')}${cell('Expectancy', st.n ? sgn(st.mu) + 'R' : '–', st.mu > 0 ? C.up : st.mu < 0 ? C.dn : null)}${cell('Profit factor', pfTxt(st.pf))}${cell('Max DD', money(-st.dd), st.dd ? C.dn : null)}${cell('Rules followed', st.n ? pct(st.followed) : '–', C.gd)}</div>
+    <div class="mono" style="font-size:10.5px;color:${C.dim};margin-top:10px;border-top:1px solid ${C.line};padding-top:8px">BEST: <span style="color:${C.ink}">${p.best ? esc(p.best.s.name) + ' · ' + sgn(p.best.st.mu) + 'R' : (p.nS ? 'no trades yet' : 'no strategies yet')}</span></div></div>`; }).join('') || '';
 }
 function render() {
   const tr = scoped(), st = stats(tr), set = settingsNow(), rows = strategyRows(tr);
@@ -424,35 +424,35 @@ function render() {
 
   $('#hWr').textContent = st.n ? (st.wr * 100).toFixed(1) + '%' : '–';
   $('#hNs').textContent = scopedStrats().length;
-  $('#accName').textContent = (set.acct || 'AKAUN').toUpperCase();
+  $('#accName').textContent = (set.acct || 'ACCOUNT').toUpperCase();
 
   // strategy filter + trade form selects
   const sel = $('#selStrat'), fs = S.strategies.filter(s => S.view.founder === 'all' || s.founder === S.view.founder);
-  sel.innerHTML = '<option value="all">Semua strategi</option>' + fs.map(s => `<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.founder)}</option>`).join('');
+  sel.innerHTML = '<option value="all">All strategies</option>' + fs.map(s => `<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.founder)}</option>`).join('');
   if (!fs.some(s => s.id === S.view.strat)) S.view.strat = 'all';
   sel.value = S.view.strat;
   const tsel = $('#fTrade [name=stratId]'), keep = tsel.value;
-  const own = S.strategies.filter(s => mine(s) && s.status !== 'Tamat');
-  tsel.innerHTML = own.length ? own.map(s => `<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.founder)}</option>`).join('') : '<option value="">Tambah strategi anda dulu</option>';
+  const own = S.strategies.filter(s => mine(s) && !['Tamat', 'Retired'].includes(s.status));
+  tsel.innerHTML = own.length ? own.map(s => `<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.founder)}</option>`).join('') : '<option value="">Add your strategy first</option>';
   if ([...tsel.options].some(o => o.value === keep)) tsel.value = keep;
 
   // tape
   const tape = [...ranked.map(r => ({ k: r.s.name.toUpperCase(), v: sgn(r.st.mu) + 'R · PF ' + pfTxt(r.st.pf), c: r.st.mu > 0 ? C.up : C.dn })),
     { k: 'NET P&L', v: money(st.net), c: st.net >= 0 ? C.up : C.dn }, { k: 'WIN RATE', v: st.n ? (st.wr * 100).toFixed(1) + '%' : '–', c: C.ink },
-    { k: 'MAX DD', v: money(-st.dd), c: C.dn }, { k: 'SHARPE', v: st.sharpe.toFixed(2), c: C.cy }, { k: 'IKUT RULES', v: st.n ? pct(st.followed) : '–', c: C.gd },
-    { k: 'DAILY LOSS', v: pct(dlU) + ' DIGUNA', c: col(dlU) }];
+    { k: 'MAX DD', v: money(-st.dd), c: C.dn }, { k: 'SHARPE', v: st.sharpe.toFixed(2), c: C.cy }, { k: 'RULES FOLLOWED', v: st.n ? pct(st.followed) : '–', c: C.gd },
+    { k: 'DAILY LOSS', v: pct(dlU) + ' USED', c: col(dlU) }];
   const tp = tape.map(t => `<span><span style="color:${C.dim}">${esc(t.k)}</span> <span style="color:${t.c}">${esc(t.v)}</span></span>`).join('');
   $('#tape').innerHTML = tp + tp;
 
   // account
   $('#aNet').textContent = money(st.net); $('#aNet').style.color = st.net > 0 ? C.up : st.net < 0 ? C.dn : C.ink;
-  $('#aToday').innerHTML = `<span style="color:${todayPnl >= 0 ? C.up : C.dn}">${smoney(todayPnl)}</span> <span style="color:${C.dim}">hari dagangan terakhir</span>`;
+  $('#aToday').innerHTML = `<span style="color:${todayPnl >= 0 ? C.up : C.dn}">${smoney(todayPnl)}</span> <span style="color:${C.dim}">last trading day</span>`;
   $('#aN').textContent = st.n; $('#aPf').textContent = pfTxt(st.pf); $('#aSh').textContent = st.n > 1 ? st.sharpe.toFixed(2) : '–';
   $('#aTgtBar').style.width = pct(st.net / (set.pt || 1)); $('#aTgt').textContent = money(st.net) + ' / ' + money(set.pt);
   if (st.n) {
     const lo = Math.min(...st.curve), hi = Math.max(...st.curve, lo + 1), pts = st.curve.map((v, i) => sx(i, st.curve.length, 360).toFixed(1) + ',' + (84 - (v - lo) / (hi - lo) * 76).toFixed(1)).join(' ');
     $('#aSpark').innerHTML = `<svg viewBox="0 0 360 90" aria-hidden="true"><polygon points="0,90 ${pts} 360,90" fill="${C.cy}" fill-opacity=".09"/><polyline points="${pts}" fill="none" stroke="#67e8f9" stroke-width="1.5"/></svg>`;
-  } else $('#aSpark').innerHTML = emptySvg(360, 90, 'Belum ada trade');
+  } else $('#aSpark').innerHTML = emptySvg(360, 90, 'No trades yet');
 
   // waterfall
   if (st.n) {
@@ -460,8 +460,8 @@ function render() {
     let b = tr.map((t, i) => { const a = runs[i], c = runs[i + 1]; return `<rect x="${(i * bw + 1).toFixed(1)}" y="${Y(Math.max(a, c)).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${Math.max(1.5, Math.abs(Y(a) - Y(c))).toFixed(1)}" fill="${t.pnl > 0 ? C.up : C.dn}"/>`; }).join('');
     b += `<rect x="${(st.n * bw + 1).toFixed(1)}" y="${Y(Math.max(0, st.net)).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${Math.max(1.5, Math.abs(Y(0) - Y(st.net))).toFixed(1)}" fill="${C.tg}"/>`;
     $('#wf').innerHTML = `<svg viewBox="0 0 360 190" role="img" aria-label="Waterfall P&L"><line x1="0" y1="${Y(0).toFixed(1)}" x2="360" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${b}</svg>`;
-  } else $('#wf').innerHTML = emptySvg(360, 190, 'Belum ada trade');
-  $('#wfWl').textContent = 'MENANG ' + st.wins + ' · KALAH ' + st.losses; $('#wfTot').textContent = 'JUMLAH ' + money(st.net);
+  } else $('#wf').innerHTML = emptySvg(360, 190, 'No trades yet');
+  $('#wfWl').textContent = 'WON ' + st.wins + ' · LOST ' + st.losses; $('#wfTot').textContent = 'TOTAL ' + money(st.net);
 
   // heatmap
   const dates = Object.keys(st.days).sort().slice(-7), hs = scopedStrats().slice(0, 6);
@@ -473,11 +473,11 @@ function render() {
         h += `<div style="background:${v > 0 ? `rgba(62,207,142,${(0.15 + k * 0.6).toFixed(2)})` : v < 0 ? `rgba(255,92,92,${(0.15 + k * 0.6).toFixed(2)})` : '#0c141b'};color:${k > 0.6 ? '#06080b' : '#dfe9ee'}">${v ? (v > 0 ? '+' : '') + Math.round(v) : ''}</div>`; });
     });
     $('#heat').innerHTML = h + '</div>';
-  } else $('#heat').innerHTML = '<div class="empty">Heatmap muncul bila ada trade</div>';
+  } else $('#heat').innerHTML = '<div class="empty">The heatmap appears once there are trades</div>';
   $('#gdBar').style.width = pct(green / Math.max(1, dayVals.length)); $('#gdTxt').textContent = green + ' / ' + dayVals.length;
 
   // orb
-  let o = '<svg viewBox="0 0 700 460" role="img" aria-label="Edge field: setiap titik ialah satu trade"><g class="orb">';
+  let o = '<svg viewBox="0 0 700 460" role="img" aria-label="Edge field: each dot is one trade"><g class="orb">';
   for (let i = 0; i < 14; i++) { const rx = 70 + i * 14; o += `<ellipse cx="350" cy="230" rx="${rx}" ry="${(rx * 0.56).toFixed(0)}" fill="none" stroke="#7d93a0" stroke-opacity=".16"/>`; }
   for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, cx = 350 + 175 * Math.cos(a), cy = 230 + 98 * Math.sin(a), op = 0.16 + 0.3 * (0.5 + 0.5 * Math.sin(a));
     o += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="62" ry="${(16 + 22 * Math.abs(Math.sin(a))).toFixed(1)}" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="none" stroke="${i % 8 === 0 ? C.cy : '#dfe9ee'}" stroke-opacity="${op.toFixed(2)}" stroke-width=".8"/>`; }
@@ -485,38 +485,38 @@ function render() {
     o += `<circle cx="${(350 + rr * Math.cos(a)).toFixed(1)}" cy="${(230 + rr * .56 * Math.sin(a)).toFixed(1)}" r="${(2.5 + Math.min(4, Math.abs(t.r)) * 1.6).toFixed(1)}" fill="${t.pnl > 0 ? C.up : C.dn}"><title>${esc(stratById(t.stratId)?.name)} ${sgn(t.r)}R ${money(t.pnl)}</title></circle>`; });
   const orbit = 'M 120 230 A 230 128 0 1 1 580 230 A 230 128 0 1 1 120 230';
   o += `</g><path d="${orbit}" fill="none" stroke="${C.cy}" stroke-opacity=".35" stroke-dasharray="2 6"/><circle r="5" fill="${C.tg}"><animateMotion dur="14s" repeatCount="indefinite" path="${orbit}"/></circle><circle cx="350" cy="230" r="17" fill="#06080b" stroke="${C.gd}"/><circle cx="350" cy="230" r="5" fill="${C.gd}"/>`;
-  if (!st.n) o += `<text x="350" y="440" text-anchor="middle" font-size="12" fill="${C.dim}" font-family="IBM Plex Mono, monospace">Setiap trade akan muncul sebagai titik di sini</text>`;
+  if (!st.n) o += `<text x="350" y="440" text-anchor="middle" font-size="12" fill="${C.dim}" font-family="IBM Plex Mono, monospace">Each trade will appear here as a dot</text>`;
   $('#orb').innerHTML = o + '</svg>';
   $('#oBest').textContent = ranked[0] ? ranked[0].s.name : '–'; $('#oExp').textContent = ranked[0] ? sgn(ranked[0].st.mu) + 'R / trade' : '–';
   $('#oLast').innerHTML = last ? `<span style="color:${last.pnl > 0 ? C.up : C.dn}">${smoney(last.pnl)} · ${sgn(last.r)}R</span>` : '–';
 
   // log
-  $('#logN').textContent = st.n + ' TRADE';
+  $('#logN').textContent = st.n + ' TRADES';
   $('#log').innerHTML = st.n ? tr.slice(-6).reverse().map(t => { const s = stratById(t.stratId); return `<div class="log" style="border-color:${t.pnl > 0 ? C.up : C.dn}">
-    <div><div class="mono" style="font-size:12px">${esc(s.founder)} · ${esc(t.side)} ${esc(t.qty)} ${esc(t.sym)}${t.followed ? '' : ' <span class="chip" style="color:' + C.tg + ';border-color:' + C.tg + '">LANGGAR RULES</span>'}</div><div class="mono" style="font-size:10px;color:${C.dim}">${esc(s.name)} · ${esc(t.sess)} · ${esc(t.date)} · ${esc(t.entry)}→${esc(t.exit)}</div></div>
-    <div style="display:flex;align-items:center;gap:4px"><div class="mono" style="text-align:right"><div style="font-size:13px;color:${t.pnl > 0 ? C.up : C.dn}">${smoney(t.pnl)}</div><div style="font-size:10px;color:${C.dim}">${sgn(t.r)}R</div></div>${mine(t) ? `<button class="x" data-del="${esc(t.id)}" aria-label="Padam trade">×</button>` : ''}</div></div>`; }).join('') : '<div class="empty">Belum ada trade. Guna borang Log Trade.</div>';
+    <div><div class="mono" style="font-size:12px">${esc(s.founder)} · ${esc(t.side)} ${esc(t.qty)} ${esc(t.sym)}${t.followed ? '' : ' <span class="chip" style="color:' + C.tg + ';border-color:' + C.tg + '">RULES BROKEN</span>'}</div><div class="mono" style="font-size:10px;color:${C.dim}">${esc(s.name)} · ${esc(t.sess)} · ${esc(t.date)} · ${esc(t.entry)}→${esc(t.exit)}</div></div>
+    <div style="display:flex;align-items:center;gap:4px"><div class="mono" style="text-align:right"><div style="font-size:13px;color:${t.pnl > 0 ? C.up : C.dn}">${smoney(t.pnl)}</div><div style="font-size:10px;color:${C.dim}">${sgn(t.r)}R</div></div>${mine(t) ? `<button class="x" data-del="${esc(t.id)}" aria-label="Delete trade">×</button>` : ''}</div></div>`; }).join('') : '<div class="empty">No trades yet. Use the Log trade form.</div>';
 
   // risk
-  $('#riskTag').textContent = st.n ? (worstU >= 0.8 ? 'BAHAYA' : worstU >= 0.5 ? 'BERHATI' : 'SELAMAT') : 'TIADA DATA'; $('#riskTag').style.color = st.n ? col(worstU) : C.dim;
+  $('#riskTag').textContent = st.n ? (worstU >= 0.8 ? 'DANGER' : worstU >= 0.5 ? 'CAUTION' : 'SAFE') : 'NO DATA'; $('#riskTag').style.color = st.n ? col(worstU) : C.dim;
   $('#risk').innerHTML = [['DAILY LOSS', money(Math.min(0, todayPnl)) + ' / -' + money(set.dl), dlU], ['MAX DRAWDOWN', money(-st.dd) + ' / -' + money(set.md), ddU], ['CONSISTENCY', cons.toFixed(0) + '% / ' + set.cp + '%', cU]]
     .map(([l, t, u]) => `<div style="margin-bottom:10px"><div class="mono" style="display:flex;justify-content:space-between;font-size:11px"><span style="color:#9cb6c1">${l}</span><span style="color:${col(u)}">${t}</span></div><div class="bars3" style="height:5px"><i style="height:5px;width:${pct(u)};background:${col(u)}"></i></div></div>`).join('');
 
   // pnl by strategy
   const mx = Math.max(1, ...rows.map(r => Math.abs(r.st.net)));
-  $('#pnlStrat').innerHTML = rows.length ? rows.map(r => `<div class="mono" style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:11px;padding:4px 0"><span style="color:#9cb6c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.s.name)}</span><div class="bars3" style="height:8px;margin:0"><i style="height:8px;width:${Math.round(Math.abs(r.st.net) / mx * 100)}%;background:${r.st.net >= 0 ? C.up : C.dn}"></i></div><span style="text-align:right;color:${r.st.net >= 0 ? C.up : C.dn}">${money(r.st.net)}</span></div>`).join('') : '<div class="empty">Tiada strategi lagi</div>';
+  $('#pnlStrat').innerHTML = rows.length ? rows.map(r => `<div class="mono" style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:11px;padding:4px 0"><span style="color:#9cb6c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.s.name)}</span><div class="bars3" style="height:8px;margin:0"><i style="height:8px;width:${Math.round(Math.abs(r.st.net) / mx * 100)}%;background:${r.st.net >= 0 ? C.up : C.dn}"></i></div><span style="text-align:right;color:${r.st.net >= 0 ? C.up : C.dn}">${money(r.st.net)}</span></div>`).join('') : '<div class="empty">No strategies yet</div>';
 
   // drawdown
   $('#ddTxt').textContent = money(-st.dd);
   if (st.n) { const m = Math.min(-1, ...st.under), pts = st.under.map((v, i) => sx(i, st.under.length, 300).toFixed(1) + ',' + (10 + v / m * 120).toFixed(1)).join(' ');
     $('#uw').innerHTML = `<svg viewBox="0 0 300 140" role="img" aria-label="Drawdown"><line x1="0" y1="10" x2="300" y2="10" stroke="#22303c"/><polygon points="0,10 ${pts} 300,10" fill="${C.dn}" fill-opacity=".18"/><polyline points="${pts}" fill="none" stroke="${C.dn}" stroke-width="1.3"/></svg>`;
-  } else $('#uw').innerHTML = emptySvg(300, 140, 'Tiada data');
+  } else $('#uw').innerHTML = emptySvg(300, 140, 'No data');
 
   // rolling
   const roll = []; st.rs.forEach((r, i) => { if (i >= 4) roll.push(st.rs.slice(i - 4, i + 1).reduce((a, b) => a + b, 0) / 5); });
   $('#rollTxt').textContent = roll.length ? sgn(roll[roll.length - 1]) + 'R' : '–'; $('#rollTxt').style.color = roll.length && roll[roll.length - 1] < 0 ? C.dn : C.cy;
   if (roll.length > 1) { const Y = v => 70 - Math.max(-2, Math.min(2, v)) * 30, p = roll.map((v, i) => [sx(i, roll.length, 300).toFixed(1), Y(v).toFixed(1)]);
     $('#roll').innerHTML = `<svg viewBox="0 0 300 140" role="img" aria-label="Rolling expectancy"><line x1="0" y1="70" x2="300" y2="70" stroke="#22303c" stroke-dasharray="3 3"/><polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${C.cy}" stroke-width="1.5"/>${p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="2" fill="${C.cy}"/>`).join('')}</svg>`;
-  } else $('#roll').innerHTML = emptySvg(300, 140, 'Perlu ≥ 6 trade');
+  } else $('#roll').innerHTML = emptySvg(300, 140, 'Needs ≥ 6 trades');
 
   // distribution
   $('#muTxt').textContent = st.n > 1 ? 'μ ' + st.mu.toFixed(2) + ' σ ' + st.sdR.toFixed(2) : '–';
@@ -527,8 +527,8 @@ function render() {
     const pk = Math.max(1, ...cnt, pdf(st.mu)), H = v => v / pk * 110;
     const bell = Array.from({ length: 61 }, (_, i) => { const x = -1.5 + i * 0.075; return BX(x).toFixed(1) + ',' + (124 - H(pdf(x))).toFixed(1); }).join(' ');
     const mux = BX(Math.max(-1.5, Math.min(3, st.mu))).toFixed(1);
-    $('#dist').innerHTML = `<svg viewBox="0 0 300 140" role="img" aria-label="Taburan R"><line x1="0" y1="124" x2="300" y2="124" stroke="#22303c"/>${cnt.map((c, i) => `<rect x="${(BX(e[i]) + 2).toFixed(1)}" y="${(124 - H(c)).toFixed(1)}" width="29" height="${H(c).toFixed(1)}" fill="${e[i] < 0 ? C.dn : C.up}" fill-opacity=".5"/>`).join('')}<polyline points="${bell}" fill="none" stroke="${C.vio}" stroke-width="1.6"/><line x1="${mux}" y1="10" x2="${mux}" y2="124" stroke="${C.vio}" stroke-dasharray="2 3"/><text x="0" y="137" font-size="10" fill="${C.dim}" font-family="IBM Plex Mono, monospace">≤-1.5R</text><text x="300" y="137" text-anchor="end" font-size="10" fill="${C.dim}" font-family="IBM Plex Mono, monospace">≥+3R</text></svg>`;
-  } else $('#dist').innerHTML = emptySvg(300, 140, 'Perlu ≥ 2 trade');
+    $('#dist').innerHTML = `<svg viewBox="0 0 300 140" role="img" aria-label="R distribution"><line x1="0" y1="124" x2="300" y2="124" stroke="#22303c"/>${cnt.map((c, i) => `<rect x="${(BX(e[i]) + 2).toFixed(1)}" y="${(124 - H(c)).toFixed(1)}" width="29" height="${H(c).toFixed(1)}" fill="${e[i] < 0 ? C.dn : C.up}" fill-opacity=".5"/>`).join('')}<polyline points="${bell}" fill="none" stroke="${C.vio}" stroke-width="1.6"/><line x1="${mux}" y1="10" x2="${mux}" y2="124" stroke="${C.vio}" stroke-dasharray="2 3"/><text x="0" y="137" font-size="10" fill="${C.dim}" font-family="IBM Plex Mono, monospace">≤-1.5R</text><text x="300" y="137" text-anchor="end" font-size="10" fill="${C.dim}" font-family="IBM Plex Mono, monospace">≥+3R</text></svg>`;
+  } else $('#dist').innerHTML = emptySvg(300, 140, 'Needs ≥ 2 trades');
 
   // monte carlo
   let ruin = 0, finals = [];
@@ -542,29 +542,29 @@ function render() {
     finals = paths.map(p => p[60]).sort((a, b) => a - b);
     $('#mc').innerHTML = `<svg viewBox="0 0 300 140" role="img" aria-label="Monte Carlo"><line x1="0" y1="${Y(0).toFixed(1)}" x2="300" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${paths.map(p => `<polyline points="${P(p)}" fill="none" stroke="${C.tg}" stroke-opacity=".14"/>`).join('')}<polyline points="${P(med)}" fill="none" stroke="${C.ink}" stroke-width="1.6"/></svg>`;
     $('#mcP5').textContent = money(finals[2]); $('#mcP50').textContent = money(finals[20]); $('#mcRuin').textContent = Math.round(ruin / 40 * 100) + '%';
-  } else { $('#mc').innerHTML = emptySvg(300, 140, 'Perlu ≥ 5 trade'); $('#mcP5').textContent = $('#mcP50').textContent = $('#mcRuin').textContent = '–'; }
+  } else { $('#mc').innerHTML = emptySvg(300, 140, 'Needs ≥ 5 trades'); $('#mcP5').textContent = $('#mcP50').textContent = $('#mcRuin').textContent = '–'; }
 
   // lab
-  $('#lab').innerHTML = rows.length ? `<table style="min-width:600px"><thead><tr><th>STRATEGI</th><th>FOUNDER</th><th>STATUS</th><th>N</th><th>WIN%</th><th>PF</th><th>EXP</th><th>NET</th><th>RULES</th></tr></thead><tbody>${rows.sort((a, b) => b.st.mu - a.st.mu).map(r => {
-    const tag = r.breaches.length ? `<span class="chip" style="color:${C.dn};border-color:${C.dn}">${r.breaches.length} LANGGAR</span>` : r.st.n < 30 ? `<span class="chip" style="color:${C.tg};border-color:${C.tg}">SAMPEL ${r.st.n}/30</span>` : `<span class="chip" style="color:${C.up};border-color:${C.up}">OK</span>`;
+  $('#lab').innerHTML = rows.length ? `<table style="min-width:600px"><thead><tr><th>STRATEGY</th><th>FOUNDER</th><th>STATUS</th><th>N</th><th>WIN%</th><th>PF</th><th>EXP</th><th>NET</th><th>RULES</th></tr></thead><tbody>${rows.sort((a, b) => b.st.mu - a.st.mu).map(r => {
+    const tag = r.breaches.length ? `<span class="chip" style="color:${C.dn};border-color:${C.dn}">${r.breaches.length} BROKEN</span>` : r.st.n < 30 ? `<span class="chip" style="color:${C.tg};border-color:${C.tg}">SAMPLE ${r.st.n}/30</span>` : `<span class="chip" style="color:${C.up};border-color:${C.up}">OK</span>`;
     return `<tr class="click" data-view="${esc(r.s.id)}"><td style="color:${C.ink};font-family:var(--ui);font-weight:500">${esc(r.s.name)}</td><td style="color:#9cb6c1">${esc(r.s.founder)}</td><td style="color:#9cb6c1">${esc(r.s.status)}</td><td>${r.st.n}</td><td>${r.st.n ? Math.round(r.st.wr * 100) + '%' : '–'}</td><td>${pfTxt(r.st.pf)}</td><td style="color:${r.st.mu > 0 ? C.up : r.st.mu < 0 ? C.dn : C.dim}">${r.st.n ? sgn(r.st.mu) + 'R' : '–'}</td><td style="color:${r.st.net >= 0 ? C.up : C.dn}">${money(r.st.net)}</td><td>${tag}</td></tr>`; }).join('')}</tbody></table>`
-    : `<div class="empty" style="padding:36px 12px">Belum ada strategi.<br><br><button class="btn tig" type="button" data-newstrat>+ STRATEGI BARU</button><br><br>Setiap founder isi strategi sendiri: rules entry/exit, risiko, had drawdown.</div>`;
+    : `<div class="empty" style="padding:36px 12px">No strategies yet.<br><br><button class="btn tig" type="button" data-newstrat>+ NEW STRATEGY</button><br><br>Each founder adds their own strategies: entry/exit rules, risk, drawdown limits.</div>`;
 
   // AI
   const ins = [];
-  if (!S.strategies.length) ins.push(['MULA DI SINI', C.cy, 'Tambah strategi pertama korang dengan rules dan had risiko. Lepas tu log trade, dan semua panel akan hidup.']);
-  else if (!st.n) ins.push(['TIADA TRADE', C.cy, 'Strategi dah ada. Log trade pertama, dan aku akan kira expectancy, drawdown dan Monte Carlo.']);
+  if (!S.strategies.length) ins.push(['START HERE', C.cy, 'Add your first strategy with its rules and risk limits. Then log trades and every panel comes alive.']);
+  else if (!st.n) ins.push(['NO TRADES YET', C.cy, 'Strategies are in. Log the first trade and CM-AI will work out expectancy, drawdown and Monte Carlo.']);
   else {
-    if (ranked[0]) ins.push(['EDGE TERBAIK', C.up, `${ranked[0].s.name}: ${sgn(ranked[0].st.mu)}R setiap trade, win rate ${Math.round(ranked[0].st.wr * 100)}% (${ranked[0].st.n} trade).`]);
-    const neg = ranked.filter(r => r.st.mu < 0); if (neg.length) ins.push(['AMARAN STRATEGI', C.dn, `${neg.map(r => r.s.name).join(', ')} expectancy negatif. Semak rules atau pause dulu.`]);
-    const br = rows.filter(r => r.breaches.length); if (br.length) ins.push(['LANGGAR RULES', C.dn, `${br[0].s.name}: ${br[0].breaches[0]}${br[0].breaches.length > 1 ? ' (+' + (br[0].breaches.length - 1) + ' lagi)' : ''}.`]);
+    if (ranked[0]) ins.push(['BEST EDGE', C.up, `${ranked[0].s.name}: ${sgn(ranked[0].st.mu)}R per trade, win rate ${Math.round(ranked[0].st.wr * 100)}% (${ranked[0].st.n} trades).`]);
+    const neg = ranked.filter(r => r.st.mu < 0); if (neg.length) ins.push(['STRATEGY WARNING', C.dn, `${neg.map(r => r.s.name).join(', ')}: negative expectancy. Review the rules or pause it.`]);
+    const br = rows.filter(r => r.breaches.length); if (br.length) ins.push(['RULES BROKEN', C.dn, `${br[0].s.name}: ${br[0].breaches[0]}${br[0].breaches.length > 1 ? ' (+' + (br[0].breaches.length - 1) + ' more)' : ''}.`]);
     const ok = tr.filter(t => t.followed), nok = tr.filter(t => !t.followed);
-    if (nok.length && ok.length) { const a = stats(ok).mu, b = stats(nok).mu; ins.push(['DISIPLIN', a >= b ? C.gd : C.tg, `Trade ikut rules: ${sgn(a)}R. Langgar rules: ${sgn(b)}R (${nok.length} trade).`]); }
-    ins.push(['RISK HARI INI', col(dlU), `Daily loss guna ${pct(dlU)} dari had ${money(set.dl)}. ${dlU >= 0.8 ? 'Berhenti trade hari ini.' : dlU >= 0.5 ? 'Kurangkan saiz.' : 'Masih zon selamat.'}`]);
-    if (finals.length) ins.push(['MONTE CARLO', C.tg, `${ruin} dari 40 simulasi sampai had drawdown ${money(set.md)}. Median 60 trade: ${money(finals[20])}.`]);
+    if (nok.length && ok.length) { const a = stats(ok).mu, b = stats(nok).mu; ins.push(['DISCIPLINE', a >= b ? C.gd : C.tg, `Rules followed: ${sgn(a)}R. Rules broken: ${sgn(b)}R (${nok.length} trades).`]); }
+    ins.push(['RISK TODAY', col(dlU), `Daily loss at ${pct(dlU)} of the ${money(set.dl)} limit. ${dlU >= 0.8 ? 'Stop trading today.' : dlU >= 0.5 ? 'Cut size.' : 'Still in the safe zone.'}`]);
+    if (finals.length) ins.push(['MONTE CARLO', C.tg, `${ruin} of 40 simulations hit the ${money(set.md)} drawdown limit. Median after 60 trades: ${money(finals[20])}.`]);
     const sess = {}; tr.forEach(t => { (sess[t.sess] = sess[t.sess] || []).push(t.r); }); const bs = Object.entries(sess).filter(([, v]) => v.length >= 3).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => b[1] - a[1]);
-    if (bs.length > 1) ins.push(['SESI TERBAIK', C.cy, `${bs[0][0]} paling kuat (${sgn(bs[0][1])}R/trade). Paling lemah: ${bs[bs.length - 1][0]} (${sgn(bs[bs.length - 1][1])}R).`]);
-    if (rows.some(r => r.st.n && r.st.n < 30)) ins.push(['STATISTIK', C.tg, 'Sampel masih kecil. Kumpul ≥30 trade setiap strategi sebelum yakin edge itu benar.']);
+    if (bs.length > 1) ins.push(['BEST SESSION', C.cy, `${bs[0][0]} is strongest (${sgn(bs[0][1])}R/trade). Weakest: ${bs[bs.length - 1][0]} (${sgn(bs[bs.length - 1][1])}R).`]);
+    if (rows.some(r => r.st.n && r.st.n < 30)) ins.push(['STATISTICS', C.tg, 'Samples are still small. Collect ≥30 trades per strategy before trusting an edge.']);
   }
   $('#ai').innerHTML = ins.slice(0, 6).map(([t, c, x]) => `<div class="ai"><div class="lbl" style="color:${c}">${t}</div><p>${esc(x)}</p></div>`).join('');
 }
@@ -574,7 +574,7 @@ function tick() {
   const now = new Date(), f = tz => now.toLocaleTimeString('en-GB', { timeZone: tz, hour12: false });
   const ny = Number(now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false })) % 24, nm = now.getUTCMinutes();
   $('#hClock').textContent = f('Asia/Kuala_Lumpur') + ' MYT'; $('#hNy').textContent = 'NY ' + f('America/New_York');
-  $('#hSess').textContent = (ny > 9 || (ny === 9 && nm >= 30)) && ny < 16 ? 'NY OPEN' : ny >= 3 && ny < 9 ? 'LONDON' : ny >= 16 && ny < 18 ? 'TUTUP' : 'ASIA';
+  $('#hSess').textContent = (ny > 9 || (ny === 9 && nm >= 30)) && ny < 16 ? 'NY OPEN' : ny >= 3 && ny < 9 ? 'LONDON' : ny >= 16 && ny < 18 ? 'CLOSED' : 'ASIA';
 }
 
 // trade form preview
@@ -582,27 +582,27 @@ const fT = $('#fTrade');
 function readTrade() { const d = Object.fromEntries(new FormData(fT)); return { stratId: d.stratId, date: d.date, sess: d.sess, side: d.side, sym: d.sym, qty: Math.max(1, parseInt(d.qty) || 1), entry: parseFloat(d.entry), sl: parseFloat(d.sl), tp: d.tp ? parseFloat(d.tp) : null, exit: parseFloat(d.exit), fees: parseFloat(d.fees) || 0, followed: !!d.followed }; }
 function preview() {
   const t = readTrade();
-  if ([t.entry, t.sl, t.exit].some(isNaN)) { $('#tPrev').textContent = 'Isi entry, SL dan exit — R dan P&L dikira sendiri.'; return; }
+  if ([t.entry, t.sl, t.exit].some(isNaN)) { $('#tPrev').textContent = 'Enter entry, SL and exit — R and P&L are calculated for you.'; return; }
   const wrongSl = t.side === 'LONG' ? t.sl >= t.entry : t.sl <= t.entry;
   const c = calcTrade(t), s = stratById(t.stratId);
   let msg = `<span style="color:${c.pnl >= 0 ? C.up : C.dn}">${sgn(c.r)}R · ${smoney(c.pnl)}</span> · ${c.pts.toFixed(2)} pts`;
-  if (c.plannedRR) msg += ` · R:R rancang ${c.plannedRR.toFixed(1)}`;
-  if (s && s.riskUsd) { const riskUsd = Math.abs(t.entry - t.sl) * (POINT[t.sym] || 2) * t.qty; if (riskUsd > s.riskUsd * 1.05) msg += `<br><span style="color:${C.tg}">Risiko ${money(riskUsd)} lebih had strategi ${money(s.riskUsd)}</span>`; }
-  if (wrongSl) msg += `<br><span style="color:${C.dn}">SL di sebelah salah untuk ${t.side}</span>`;
+  if (c.plannedRR) msg += ` · planned R:R ${c.plannedRR.toFixed(1)}`;
+  if (s && s.riskUsd) { const riskUsd = Math.abs(t.entry - t.sl) * (POINT[t.sym] || 2) * t.qty; if (riskUsd > s.riskUsd * 1.05) msg += `<br><span style="color:${C.tg}">Risk ${money(riskUsd)} is over the strategy limit of ${money(s.riskUsd)}</span>`; }
+  if (wrongSl) msg += `<br><span style="color:${C.dn}">SL is on the wrong side for a ${t.side}</span>`;
   $('#tPrev').innerHTML = msg;
 }
 fT.addEventListener('input', preview);
 fT.addEventListener('change', e => { if (e.target.name === 'stratId') { const s = stratById(e.target.value); if (s) fT.elements.sym.value = s.market; } preview(); });
 fT.addEventListener('submit', async e => {
   e.preventDefault(); const t = readTrade();
-  if (!stratById(t.stratId)) { alertBox('Tambah strategi dulu sebelum log trade.'); return; }
-  if ([t.entry, t.sl, t.exit].some(isNaN) || t.entry === t.sl) { alertBox('Entry, SL dan exit mesti diisi, dan SL tak boleh sama dengan entry.'); return; }
-  const st0 = stratById(t.stratId); if (!mine(st0)) { alertBox('Anda hanya boleh log trade pada strategi sendiri.'); return; }
+  if (!stratById(t.stratId)) { alertBox('Add a strategy before logging a trade.'); return; }
+  if ([t.entry, t.sl, t.exit].some(isNaN) || t.entry === t.sl) { alertBox('Entry, SL and exit are required, and the SL can\'t equal the entry.'); return; }
+  const st0 = stratById(t.stratId); if (!mine(st0)) { alertBox('You can only log trades on your own strategies.'); return; }
   const btn = fT.querySelector('[type=submit]'); btn.disabled = true;
   const { stratId, ...data } = t;
   const { error } = await sb.from('desk_trades').insert({ owner: ME, strategy_id: stratId, data });
   btn.disabled = false;
-  if (error) { alertBox('Gagal simpan: ' + error.message); return; }
+  if (error) { alertBox('Couldn\'t save: ' + error.message); return; }
   ['entry', 'sl', 'tp', 'exit'].forEach(k => fT.elements[k].value = ''); preview(); refresh();
 });
 function alertBox(m) { $('#tPrev').innerHTML = `<span style="color:${C.dn}">${esc(m)}</span>`; }
@@ -612,7 +612,7 @@ const dS = $('#dStrat'), fS = $('#fStrat');
 function openStrat(id) {
   fS.reset(); const s = id ? stratById(id) : null;
   if (s && !mine(s)) return;
-  $('#dStratTitle').textContent = s ? 'EDIT STRATEGI' : 'STRATEGI BARU'; $('#stratOwner').value = LABEL[ME] || 'Saya'; $('#bDelStrat').style.visibility = s ? 'visible' : 'hidden';
+  $('#dStratTitle').textContent = s ? 'EDIT STRATEGY' : 'NEW STRATEGY'; $('#stratOwner').value = LABEL[ME] || 'Saya'; $('#bDelStrat').style.visibility = s ? 'visible' : 'hidden';
   fS.elements.id.value = s ? s.id : '';
   if (s) Object.entries(s).forEach(([k, v]) => { if (fS.elements[k] && k !== 'id') fS.elements[k].value = v ?? ''; });
   dS.showModal();
@@ -622,14 +622,14 @@ fS.addEventListener('submit', async e => {
   const s = { name: d.name.trim(), market: d.market, tf: d.tf.trim(), type: d.type, status: d.status, entryRules: d.entryRules.trim(), exitRules: d.exitRules.trim(), riskUsd: num('riskUsd'), maxTrades: num('maxTrades'), maxDaily: num('maxDaily'), maxDD: num('maxDD'), tgtWr: num('tgtWr'), tgtRR: num('tgtRR'), notes: d.notes.trim(), created: d.id ? stratById(d.id).created : todayISO() };
   const q = d.id ? sb.from('desk_strategies').update({ data: s, updated_at: new Date().toISOString() }).eq('id', d.id).eq('owner', ME) : sb.from('desk_strategies').insert({ owner: ME, data: s });
   const { error } = await q;
-  if (error) { alert('Gagal simpan strategi: ' + error.message); return; }
+  if (error) { alert('Couldn\'t save the strategy: ' + error.message); return; }
   dS.close(); refresh();
 });
 $('#bDelStrat').addEventListener('click', async () => {
   const id = fS.elements.id.value, s = stratById(id), n = S.trades.filter(t => t.stratId === id).length;
-  if (!s || !mine(s) || !confirm(`Padam "${s.name}" dan ${n} trade di bawahnya?`)) return;
+  if (!s || !mine(s) || !confirm(`Delete "${s.name}" and its ${n} trades?`)) return;
   const { error } = await sb.from('desk_strategies').delete().eq('id', id).eq('owner', ME);
-  if (error) { alert('Gagal padam: ' + error.message); return; }
+  if (error) { alert('Couldn\'t delete: ' + error.message); return; }
   dS.close(); refresh();
 });
 
@@ -638,30 +638,30 @@ function viewStrat(id) {
   const s = stratById(id); if (!s) return;
   const tr = S.trades.map(calcTrade).filter(t => t.stratId === id).sort((a, b) => (a.date + a.ts).localeCompare(b.date + b.ts)), st = stats(tr), br = strategyRows(tr).find(r => r.s.id === id) || { breaches: [] };
   const box = (l, v, c) => `<div class="p" style="padding:10px"><div class="lbl">${l}</div><div class="mono" style="font-size:17px;color:${c || C.ink};margin-top:3px">${v}</div></div>`;
-  const lim = [['Risiko / trade', s.riskUsd != null ? money(s.riskUsd) : '–'], ['Maks trade / hari', s.maxTrades ?? '–'], ['Maks rugi / hari', s.maxDaily != null ? money(s.maxDaily) : '–'], ['Maks drawdown', s.maxDD != null ? money(s.maxDD) : '–'], ['Target win rate', s.tgtWr != null ? s.tgtWr + '%' : '–'], ['Target R:R', s.tgtRR ?? '–']];
+  const lim = [['Risk / trade', s.riskUsd != null ? money(s.riskUsd) : '–'], ['Max trades / day', s.maxTrades ?? '–'], ['Max loss / day', s.maxDaily != null ? money(s.maxDaily) : '–'], ['Max drawdown', s.maxDD != null ? money(s.maxDD) : '–'], ['Target win rate', s.tgtWr != null ? s.tgtWr + '%' : '–'], ['Target R:R', s.tgtRR ?? '–']];
   $('#vTitle').textContent = s.name.toUpperCase();
-  $('#vBody').innerHTML = `<div class="mono" style="font-size:11px;color:${C.dim}">${esc(s.founder)} · ${esc(s.market)} · ${esc(s.tf || '–')} · ${esc(s.type)} · ${esc(s.status)} · sejak ${esc(s.created || '–')}</div>
-  <div class="row3">${box('Trade', st.n)}${box('Win rate', st.n ? Math.round(st.wr * 100) + '%' : '–', s.tgtWr && st.n ? (st.wr * 100 >= s.tgtWr ? C.up : C.tg) : null)}${box('Expectancy', st.n ? sgn(st.mu) + 'R' : '–', st.mu > 0 ? C.up : st.mu < 0 ? C.dn : null)}${box('Profit factor', pfTxt(st.pf))}${box('Net P&L', money(st.net), st.net >= 0 ? C.up : C.dn)}${box('Max drawdown', money(-st.dd), s.maxDD && st.dd > s.maxDD ? C.dn : null)}${box('Purata menang', money(st.avgW), C.up)}${box('Purata kalah', money(-st.avgL), C.dn)}${box('Ikut rules', st.n ? pct(st.followed) : '–', C.gd)}</div>
-  <div class="lbl">Rules entry</div><div class="rules">${esc(s.entryRules || '–')}</div>
-  <div class="lbl">Rules exit</div><div class="rules">${esc(s.exitRules || '–')}</div>
-  <div class="lbl">Had risiko</div><table><tbody>${lim.map(([a, b]) => `<tr><td style="color:${C.dim}">${a}</td><td style="text-align:right">${esc(b)}</td></tr>`).join('')}</tbody></table>
-  ${s.notes ? `<div class="lbl">Nota</div><div class="rules">${esc(s.notes)}</div>` : ''}
-  <div class="lbl">Pelanggaran rules</div>${br.breaches.length ? br.breaches.map(b => `<div class="mono" style="font-size:12px;color:${C.dn}">• ${esc(b)}</div>`).join('') : `<div class="mono" style="font-size:12px;color:${C.up}">Tiada pelanggaran</div>`}
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" data-focus="${esc(s.id)}">TAPIS DASHBOARD</button>${mine(s) ? `<button class="btn tig" type="button" data-edit="${esc(s.id)}">EDIT STRATEGI</button>` : ''}</div>`;
+  $('#vBody').innerHTML = `<div class="mono" style="font-size:11px;color:${C.dim}">${esc(s.founder)} · ${esc(s.market)} · ${esc(s.tf || '–')} · ${esc(s.type)} · ${esc(s.status)} · since ${esc(s.created || '–')}</div>
+  <div class="row3">${box('Trades', st.n)}${box('Win rate', st.n ? Math.round(st.wr * 100) + '%' : '–', s.tgtWr && st.n ? (st.wr * 100 >= s.tgtWr ? C.up : C.tg) : null)}${box('Expectancy', st.n ? sgn(st.mu) + 'R' : '–', st.mu > 0 ? C.up : st.mu < 0 ? C.dn : null)}${box('Profit factor', pfTxt(st.pf))}${box('Net P&L', money(st.net), st.net >= 0 ? C.up : C.dn)}${box('Max drawdown', money(-st.dd), s.maxDD && st.dd > s.maxDD ? C.dn : null)}${box('Average win', money(st.avgW), C.up)}${box('Average loss', money(-st.avgL), C.dn)}${box('Rules followed', st.n ? pct(st.followed) : '–', C.gd)}</div>
+  <div class="lbl">Entry rules</div><div class="rules">${esc(s.entryRules || '–')}</div>
+  <div class="lbl">Exit rules</div><div class="rules">${esc(s.exitRules || '–')}</div>
+  <div class="lbl">Risk limits</div><table><tbody>${lim.map(([a, b]) => `<tr><td style="color:${C.dim}">${a}</td><td style="text-align:right">${esc(b)}</td></tr>`).join('')}</tbody></table>
+  ${s.notes ? `<div class="lbl">Notes</div><div class="rules">${esc(s.notes)}</div>` : ''}
+  <div class="lbl">Rule breaches</div>${br.breaches.length ? br.breaches.map(b => `<div class="mono" style="font-size:12px;color:${C.dn}">• ${esc(b)}</div>`).join('') : `<div class="mono" style="font-size:12px;color:${C.up}">No breaches</div>`}
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" data-focus="${esc(s.id)}">FILTER DASHBOARD</button>${mine(s) ? `<button class="btn tig" type="button" data-edit="${esc(s.id)}">EDIT STRATEGY</button>` : ''}</div>`;
   $('#dView').showModal();
 }
 
 // settings
 const dSet = $('#dSet'), fSet = $('#fSet');
 $('#bSettings').addEventListener('click', () => { Object.entries({ ...DEF_SET, ...(S.settingsBy[ME] || {}) }).forEach(([k, v]) => { if (fSet.elements[k]) fSet.elements[k].value = v; }); dSet.showModal(); });
-fSet.addEventListener('submit', async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(fSet)); const data = { acct: d.acct.trim() || 'Akaun', dl: +d.dl || 0, md: +d.md || 0, pt: +d.pt || 0, cp: +d.cp || 50 };
-  const { error } = await sb.from('desk_settings').upsert({ owner: ME, data, updated_at: new Date().toISOString() }); if (error) { alert('Gagal simpan tetapan: ' + error.message); return; } dSet.close(); refresh(); });
+fSet.addEventListener('submit', async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(fSet)); const data = { acct: d.acct.trim() || 'Account', dl: +d.dl || 0, md: +d.md || 0, pt: +d.pt || 0, cp: +d.cp || 50 };
+  const { error } = await sb.from('desk_settings').upsert({ owner: ME, data, updated_at: new Date().toISOString() }); if (error) { alert('Couldn\'t save the settings: ' + error.message); return; } dSet.close(); refresh(); });
 
 // global clicks
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-close],[data-del],[data-view],[data-edit],[data-focus],[data-newstrat]'); if (!t) return;
   if (t.dataset.close !== undefined) t.closest('dialog').close();
-  else if (t.dataset.del) { const id = t.dataset.del; if (!confirm('Padam trade ini?')) return; sb.from('desk_trades').delete().eq('id', id).eq('owner', ME).then(({ error }) => { if (error) alert('Gagal padam: ' + error.message); refresh(); }); }
+  else if (t.dataset.del) { const id = t.dataset.del; if (!confirm('Delete this trade?')) return; sb.from('desk_trades').delete().eq('id', id).eq('owner', ME).then(({ error }) => { if (error) alert('Couldn\'t delete: ' + error.message); refresh(); }); }
   else if (t.dataset.view) viewStrat(t.dataset.view);
   else if (t.dataset.edit) { $('#dView').close(); openStrat(t.dataset.edit); }
   else if (t.dataset.focus) { const s = stratById(t.dataset.focus); S.view.founder = 'all'; S.view.strat = s.id; syncSeg(); $('#dView').close(); render(); }
@@ -683,18 +683,18 @@ $('#fileImport').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const d = JSON.parse(await f.text()); if (!Array.isArray(d.strategies) || !Array.isArray(d.trades)) throw 0;
-    if (!confirm(`Import ${d.strategies.length} strategi dan ${d.trades.length} trade ke akaun anda?`)) return;
-    store('MENGIMPORT…');
+    if (!confirm(`Import ${d.strategies.length} strategies and ${d.trades.length} trades to your account?`)) return;
+    store('IMPORTING…');
     for (const st0 of d.strategies) {
       const { data: row, error } = await sb.from('desk_strategies').insert({ owner: ME, data: clean(st0) }).select('id').single(); if (error) throw error;
       const ts = d.trades.filter(t => t.stratId === st0.id).map(t => ({ owner: ME, strategy_id: row.id, data: clean(t) }));
       if (ts.length) { const r2 = await sb.from('desk_trades').insert(ts); if (r2.error) throw r2.error; }
     }
     refresh();
-  } catch (_) { store('IMPORT GAGAL — FAIL TIDAK SAH'); }
+  } catch (_) { store('IMPORT FAILED — INVALID FILE'); }
 });
-$('#bClear').addEventListener('click', async () => { closeMenu(); const n = S.strategies.filter(mine).length; if (!n || !confirm(`Padam ${n} strategi anda dan semua trade di bawahnya? Data founder lain tidak terjejas.`)) return;
-  const { error } = await sb.from('desk_strategies').delete().eq('owner', ME); if (error) alert('Gagal padam: ' + error.message); refresh(); });
+$('#bClear').addEventListener('click', async () => { closeMenu(); const n = S.strategies.filter(mine).length; if (!n || !confirm(`Delete your ${n} strategies and all their trades? Other founders' data is not affected.`)) return;
+  const { error } = await sb.from('desk_strategies').delete().eq('owner', ME); if (error) alert('Couldn\'t delete: ' + error.message); refresh(); });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 fT.elements.date.value = todayISO(); syncSeg(); tick(); setInterval(tick, 1000);
 /* CM Desk: owner-only preview while HQ is in maintenance. Set true here AND in /hq/index.html (deskBtn) to release to all founders. */
@@ -718,7 +718,7 @@ const DESK_FOR_ALL = false;
       .on('postgres_changes', { event: '*', schema: 'public', table: 'desk_strategies' }, () => refresh()).subscribe();
     let hiddenAt = 0;
     document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); return; } if (hiddenAt && Date.now() - hiddenAt > 120000) { hiddenAt = 0; sb.auth.signOut().finally(() => location.replace('/')); return; } refresh(); });
-  } catch (e) { $('#gate').textContent = 'Tak dapat semak log masuk. Kembali ke HQ dan cuba lagi.'; }
+  } catch (e) { $('#gate').textContent = "Couldn't check your sign-in. Go back to HQ and try again."; }
 })();
 })();
 </script>
