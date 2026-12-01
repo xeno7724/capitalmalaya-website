@@ -113,6 +113,19 @@ main{padding:16px 18px 24px}
 .about h3{margin:18px 0 6px;font-size:15px;color:var(--gold2)}
 .about li{margin:6px 0;color:var(--ink);line-height:1.5}.about li span{color:var(--mute)}
 @media(max-width:600px){.arow{grid-template-columns:96px minmax(0,1fr) 70px}}
+.globe{position:relative;height:560px;background:radial-gradient(ellipse at center,#14161c 0%,#0b0c0f 70%);overflow:hidden}
+.globe canvas{display:block}
+.gload{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px;pointer-events:none}
+.gtip{position:absolute;left:12px;bottom:12px;font-size:11px;color:var(--dim);pointer-events:none}
+.nlist{flex:1;min-height:0;overflow:auto}
+.nitem{display:block;padding:10px 14px;border-bottom:1px solid #1b1e24;text-decoration:none;color:var(--ink)}
+.nitem:hover{background:#191c23}
+.nitem b{display:block;font-weight:500;font-size:14px;line-height:1.35}
+.nitem span{font-size:11px;color:var(--dim)}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cchips button{background:var(--panel2);border:1px solid var(--line);color:var(--mute);border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.cchips button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+@media(max-width:600px){.globe{height:380px}}
 .note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mute);font-size:13px}
 .note b{color:var(--gold)}
 footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
@@ -154,9 +167,16 @@ body.authed #gate{display:none}
   <div class="clocks" id="clocks"></div>
 </header>
 <div class="tape"><div class="tv" id="w-tape"></div></div>
-<nav id="nav"><a href="#my" data-v="my">🇲🇾 Malaysia</a><a href="#us" data-v="us">🇺🇸 United States</a><a href="#global" data-v="global">🌏 Global</a><a href="#portfolio" data-v="portfolio">📁 Portfolio</a><a href="#watchlist" data-v="watchlist">⭐ Watchlist</a><a href="#about" data-v="about">ℹ️ About</a></nav>
+<nav id="nav"><a href="#world" data-v="world">🌐 World</a><a href="#my" data-v="my">🇲🇾 Malaysia</a><a href="#us" data-v="us">🇺🇸 United States</a><a href="#global" data-v="global">🌏 Global</a><a href="#portfolio" data-v="portfolio">📁 Portfolio</a><a href="#watchlist" data-v="watchlist">⭐ Watchlist</a><a href="#about" data-v="about">ℹ️ About</a></nav>
 
 <main>
+  <section class="view" id="v-world">
+    <div class="grid c2">
+      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">economy &amp; markets · last 24h</span></div><div class="globe" id="globe"><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
+      <div class="pane" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
+    </div>
+    <div class="note"><b>About this map.</b> Headlines come from the <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener" style="color:var(--gold2)">GDELT Project</a> (open data), placed by the country of the publisher, refreshed about every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Some stories are general news picked up by economic keywords.</div>
+  </section>
   <div class="limbar" id="limbar" hidden>⚠️ <span><b>Known limitations:</b> no Bursa Malaysia data · US stocks delayed ~15 min · world indices are CFDs · OPR updated by hand · profit/loss not automatic. <a href="#about">Read all in About →</a></span><button type="button" id="limok">Got it</button></div>
   <section class="view" id="v-my">
     <div class="cards">
@@ -341,7 +361,7 @@ $('#hmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if
 
 /* ---------- build each tab once, when first shown ---------- */
 const built={};
-function build(v){if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist'){loadWatchlist();return}if(built[v])return;built[v]=1;
+function build(v){if(v==='world'){buildWorld();return}if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist'){loadWatchlist();return}if(built[v])return;built[v]=1;
   if(v==='my'){quote('#q-usdmyr','FX_IDC:USDMYR');quote('#q-xaumyr','FX_IDC:XAUMYR');quote('#q-ewm','AMEX:EWM');myChart();
     tv($('#w-myfx'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Ringgit',symbols:[{name:'FX_IDC:USDMYR',displayName:'USD / MYR'},{name:'FX_IDC:SGDMYR',displayName:'SGD / MYR'},{name:'FX_IDC:EURMYR',displayName:'EUR / MYR'},{name:'FX_IDC:GBPMYR',displayName:'GBP / MYR'},{name:'FX_IDC:CNYMYR',displayName:'CNY / MYR'},{name:'FX_IDC:JPYMYR',displayName:'JPY / MYR'},{name:'FX_IDC:AUDMYR',displayName:'AUD / MYR'}]},
       {name:'Gold in RM',symbols:[{name:'FX_IDC:XAUMYR',displayName:'Gold · RM per ounce'}]}]});
@@ -366,7 +386,7 @@ function build(v){if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist')
 }
 
 /* ---------- tabs & search ---------- */
-function show(v){if(!['my','us','global','portfolio','watchlist','about'].includes(v))v='my';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));build(v);store.set('tab',v)}
+function show(v){if(!['world','my','us','global','portfolio','watchlist','about'].includes(v))v='my';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));build(v);store.set('tab',v)}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function run(raw){const u=raw.trim().toUpperCase();if(!u)return;
   if(['MY','MALAYSIA'].includes(u)){location.hash='my';return}if(u==='US'){location.hash='us';return}if(['GLOBAL','DUNIA'].includes(u)){location.hash='global';return}
@@ -375,6 +395,46 @@ function run(raw){const u=raw.trim().toUpperCase();if(!u)return;
 $('#cmdF').addEventListener('submit',e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value='';$('#cmd').blur()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#cmd').focus()}if(e.key==='Escape')$('#help').classList.remove('show')});
 $('#help').addEventListener('click',()=>$('#help').classList.remove('show'));
+
+/* ---------- World: 3D globe + GDELT headlines via the CM 'news' function ---------- */
+const CC={'United States':[39.8,-98.6],'Canada':[56.1,-106.3],'Mexico':[23.6,-102.5],'Brazil':[-14.2,-51.9],'Argentina':[-38.4,-63.6],'Chile':[-35.7,-71.5],'Colombia':[4.6,-74.3],'Peru':[-9.2,-75],'Venezuela':[6.4,-66.6],'Jamaica':[18.1,-77.3],'Trinidad and Tobago':[10.7,-61.2],
+ 'United Kingdom':[54,-2],'Ireland':[53.4,-8.2],'France':[46.2,2.2],'Germany':[51.2,10.4],'Spain':[40.5,-3.7],'Portugal':[39.4,-8.2],'Italy':[41.9,12.6],'Netherlands':[52.1,5.3],'Belgium':[50.5,4.5],'Switzerland':[46.8,8.2],'Austria':[47.5,14.6],'Sweden':[60.1,18.6],'Norway':[60.5,8.5],'Denmark':[56.3,9.5],'Finland':[61.9,25.7],'Poland':[51.9,19.1],'Czech Republic':[49.8,15.5],'Hungary':[47.2,19.5],'Romania':[45.9,25],'Greece':[39.1,21.8],'Ukraine':[48.4,31.2],'Russia':[61.5,105.3],'Turkey':[39,35.2],
+ 'Israel':[31,34.9],'Jordan':[30.6,36.2],'Lebanon':[33.9,35.9],'Saudi Arabia':[23.9,45.1],'United Arab Emirates':[23.4,53.8],'Qatar':[25.4,51.2],'Kuwait':[29.3,47.5],'Bahrain':[26,50.6],'Oman':[21.5,55.9],'Iran':[32.4,53.7],'Iraq':[33.2,43.7],'Egypt':[26.8,30.8],'Morocco':[31.8,-7.1],'Nigeria':[9.1,8.7],'Ghana':[7.9,-1],'Kenya':[0,37.9],'Ethiopia':[9.1,40.5],'Uganda':[1.4,32.3],'Tanzania':[-6.4,34.9],'Zimbabwe':[-19,29.2],'South Africa':[-30.6,22.9],
+ 'Pakistan':[30.4,69.3],'Afghanistan':[33.9,67.7],'India':[20.6,78.9],'Nepal':[28.4,84.1],'Bangladesh':[23.7,90.4],'Sri Lanka':[7.9,80.8],'Kazakhstan':[48,66.9],'Uzbekistan':[41.4,64.6],'China':[35.9,104.2],'Hong Kong':[22.3,114.2],'Taiwan':[23.7,121],'Japan':[36.2,138.3],'South Korea':[35.9,127.8],'North Korea':[40.3,127.5],
+ 'Vietnam':[14.1,108.3],'Thailand':[15.9,101],'Malaysia':[4.2,102],'Singapore':[1.35,103.8],'Indonesia':[-0.8,113.9],'Philippines':[12.9,121.8],'Cambodia':[12.6,105],'Myanmar':[21.9,96],'Brunei':[4.5,114.7],'Australia':[-25.3,133.8],'New Zealand':[-40.9,174.9]};
+let NEWS=[],wSel=null,G=null,wLoaded=false;
+const ago=s=>{const m=/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/.exec(s||'');if(!m)return'';const t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]),d=Math.max(0,Date.now()-t)/60000;return d<60?Math.round(d)+'m ago':d<1440?Math.round(d/60)+'h ago':Math.round(d/1440)+'d ago'};
+function loadScript(src){return new Promise((ok,no)=>{if(window.Globe)return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('script'));document.head.appendChild(sc)})}
+async function fetchNews(){const C=window.CM_CONFIG||{};const r=await fetch(C.SUPABASE_URL+'/functions/v1/news',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));NEWS=j.articles||[];
+  $('#wUpd').textContent='economy & markets · last 24h'+(j.updated?' · updated '+new Date(j.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')}
+function wPoints(){const by={};NEWS.forEach(a=>{if(CC[a.c])(by[a.c]=by[a.c]||[]).push(a)});return Object.entries(by).map(([c,l])=>({c,n:l.length,lat:CC[c][0],lng:CC[c][1]}))}
+function wRender(){
+  const pts=wPoints().sort((a,b)=>b.n-a.n),list=wSel?NEWS.filter(a=>a.c===wSel):NEWS;
+  $('#wTitle').textContent=wSel?'Headlines · '+wSel:'Top headlines';$('#wCount').textContent=list.length+' stories';
+  $('#wChips').innerHTML=`<button type="button" data-c="" class="${wSel?'':'on'}">All</button>`+pts.slice(0,12).map(p=>`<button type="button" data-c="${esc(p.c)}" class="${wSel===p.c?'on':''}">${esc(p.c)} ${p.n}</button>`).join('');
+  $('#wList').innerHTML=list.length?list.slice(0,80).map(a=>`<a class="nitem" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(a.t)}</b><span>${esc(a.d)} · ${esc(a.c)} · ${esc(ago(a.s))}</span></a>`).join(''):'<div class="empty">No stories for this country right now.</div>';
+  if(G){const mx=Math.max(1,...pts.map(p=>p.n));G.pointsData(pts).ringsData(pts.filter(p=>p.c==='Malaysia'||p.c===wSel))}
+}
+async function buildWorld(){
+  if(wLoaded){return}wLoaded=true;
+  try{await fetchNews();wRender()}catch(e){$('#wList').innerHTML=`<div class="empty">Couldn't load news: ${esc(e.message)}</div>`}
+  try{await loadScript('https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js');
+    const el=$('#globe'),w=el.clientWidth,h=el.clientHeight;
+    G=Globe()(el).width(w).height(h).backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl('https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg')
+      .atmosphereColor('#c9a45c').atmosphereAltitude(0.16)
+      .pointLat('lat').pointLng('lng').pointColor(()=>'#e2c07e').pointAltitude(d=>0.02+Math.min(0.35,d.n/120)).pointRadius(d=>0.35+Math.min(1.4,Math.sqrt(d.n)/5))
+      .pointLabel(d=>`<div style="background:#0b0c0f;border:1px solid #23262d;border-radius:6px;padding:6px 8px;font:12px 'Inter Tight',sans-serif;color:#f3f1eb"><b>${esc(d.c)}</b><br>${d.n} stories · tap to read</div>`)
+      .onPointClick(d=>{wSel=d.c;wRender();G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.8},900)})
+      .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(201,164,92,${1-t})`).ringMaxRadius(4).ringPropagationSpeed(1.5).ringRepeatPeriod(1400);
+    G.controls().autoRotate=true;G.controls().autoRotateSpeed=0.45;G.pointOfView({lat:8,lng:102,altitude:1.9},0);
+    $('#gload').remove();wRender();
+    const gro=new ResizeObserver(()=>{if(G)G.width(el.clientWidth).height(el.clientHeight)});gro.observe(el);
+    el.addEventListener('pointerdown',()=>{G.controls().autoRotate=false},{once:true});
+  }catch(e){$('#gload').textContent="Couldn't load the globe. The headlines still work."}
+  setInterval(async()=>{try{await fetchNews();wRender()}catch(e){}},15*60*1000);
+}
+$('#wChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;wSel=b.dataset.c||null;wRender();if(G&&wSel&&CC[wSel])G.pointOfView({lat:CC[wSel][0],lng:CC[wSel][1],altitude:1.8},900)});
 
 /* ---------- Portfolio & Watchlist: CM HQ data (hq_docs) ---------- */
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -511,7 +571,7 @@ document.addEventListener('cm-authed',()=>{const H=window.cmHQ;if(!H)return;
   H.sb.channel('term-company').on('postgres_changes',{event:'*',schema:'public',table:'hq_docs',filter:'collection=eq.company'},hqChanged).subscribe();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)hqChanged()})},{once:true});
 /* widgets are built only after the HQ sign-in check passes */
-document.addEventListener('cm-authed',()=>{buildTape();show(location.hash.slice(1)||store.get('tab','my'))},{once:true});
+document.addEventListener('cm-authed',()=>{buildTape();show(location.hash.slice(1)||store.get('tab','world'))},{once:true});
 }
 </script>
 <script type="module">
