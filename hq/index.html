@@ -93,6 +93,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",
 .termcard b{font-weight:600}.termcard small{color:var(--mut);font-size:12px}
 .termcard .tc-go{color:#c9a45c;font-weight:600;font-size:14px;white-space:nowrap}
 @media(max-width:640px){.termcard{margin:12px 12px 2px}}
+.termcard.desk{border-color:#22d3ee;background:light-dark(#eefbfd,#0a1418)}.termcard.desk:hover{background:light-dark(#dff6fa,#0f1d23)}.termcard.desk .tc-dot{background:#22d3ee;box-shadow:0 0 0 4px rgba(34,211,238,.18)}.termcard.desk .tc-go{color:#22d3ee}
 .bell{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0}
 .bell[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
@@ -277,6 +278,7 @@ body.authed .topbar{display:flex}
 <header class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
 <div class="np" id="np" hidden></div>
 <a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
+<a class="termcard desk" id="deskBtn" href="/hq/desk.html"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
 <nav class="tabs" aria-label="Sections">
   <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button>
 </nav>
