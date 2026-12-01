@@ -127,6 +127,16 @@ main{padding:16px 18px 24px}
 .cchips button{background:var(--panel2);border:1px solid var(--line);color:var(--mute);border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
 .cchips button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
 @media(max-width:600px){.globe{height:380px}}
+@media(max-width:600px){
+header{position:relative;gap:10px}
+nav{position:sticky;top:0;z-index:5;background:#0b0c0f;padding:8px 12px 0}
+.clocks{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:16px;font-size:11px;scrollbar-width:none;padding-bottom:2px}
+.clocks::-webkit-scrollbar{display:none}.clocks>*{flex:none}
+.shb{flex-wrap:wrap;gap:8px}.shb .sp{margin-left:0}
+.pane.wnews{height:480px!important}
+.arow{grid-template-columns:88px minmax(0,1fr) 84px;padding:7px 12px}
+}
+
 .note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mute);font-size:13px}
 .note b{color:var(--gold)}
 footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
@@ -174,7 +184,7 @@ body.authed #gate{display:none}
   <section class="view" id="v-world">
     <div class="grid c2">
       <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div id="globeGL" style="position:absolute;inset:0"></div><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div><div class="gsun" id="gsun"></div></div></div>
-      <div class="pane" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
+      <div class="pane wnews" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
     </div>
     <div class="note"><b>About this map.</b> Business and markets headlines from publishers' public RSS feeds (Malay Mail, Free Malaysia Today, CNA, CNBC, MarketWatch, BBC, The Guardian, Economic Times, Mint, SCMP, DW, ABC News, The National, Inquirer, VnExpress, Bangkok Post, CGTN, Nikkei Asia, Korea Times, Saudi Gazette, France 24, Premium Times, BusinessDay, Moneyweb, Daily Sabah, The Daily Star, RNZ, Agência Brasil, Antara, CNBC Indonesia), placed on the countries each headline mentions (or the publisher's country), refreshed every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Canada and a few others have no working feed yet.</div>
   </section>
