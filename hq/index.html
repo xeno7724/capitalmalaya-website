@@ -278,7 +278,7 @@ body.authed .topbar{display:flex}
 <header class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
 <div class="np" id="np" hidden></div>
 <a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
-<a class="termcard desk" id="deskBtn" href="/hq/desk.html"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
+<a class="termcard desk" id="deskBtn" href="/hq/desk.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
 <nav class="tabs" aria-label="Sections">
   <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button>
 </nav>
@@ -806,6 +806,8 @@ show(location.hash.slice(1));renderAll();
   if(user){try{me=await user.id()}catch(e){}try{owner=!!(await user.isOwner())}catch(e){}}
   /* CM Investment Terminal: owner-only preview. Set TERMINAL_FOR_ALL to true here and in /hq/terminal.html to open it to every founder. */
   {const TERMINAL_FOR_ALL=false,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL))tb.style.display=""}
+  /* CM Desk: owner-only preview. Set DESK_FOR_ALL to true here and in /hq/desk.html to open it to every founder. */
+  {const DESK_FOR_ALL=false,db2=document.getElementById("deskBtn");if(db2&&(owner||DESK_FOR_ALL))db2.style.display=""}
   if(!db){msg("Sign in to see the team's live data.");renderAll();return}
   const tm=setTimeout(()=>msg("Still connecting to the team data…"),10000);
   db.collection("roles").onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const p="roles/"+d.id;if(!(d.id in D)||pend[p]||busy[p])return;D[d.id]=JSON.parse(JSON.stringify(d.data()))});refreshNames();renderAll(true);msg("✓ Live. Updates from the team appear here as they happen.")},

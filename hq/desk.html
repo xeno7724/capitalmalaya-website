@@ -200,16 +200,16 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
 </section>
 
 <section class="g">
-  <div class="p c6">
+  <div class="p c6" id="labPanel">
     <div class="h"><span>▸ Strategy lab / Banding edge</span><b>KLIK UNTUK RULES</b></div>
     <div id="lab" style="overflow-x:auto"></div>
   </div>
-  <div class="p c3" style="border-color:#173847;background:#08121a">
+  <div class="p c3" id="aiPanel" style="border-color:#173847;background:#08121a">
     <div class="h"><span>▸ CM-AI / Analisa</span><b class="live">ON</b></div>
     <div id="ai"></div>
     <div class="mono" style="font-size:10px;color:var(--dim);margin-top:6px">Analisa sahaja · tiada execution</div>
   </div>
-  <div class="p c3">
+  <div class="p c3" id="logPanel">
     <div class="h"><span>▸ Log trade / Input</span><b>AUTO KIRA</b></div>
     <form id="fTrade" style="display:flex;flex-direction:column;gap:8px" autocomplete="off">
       <label>Strategi (milik saya)<select name="stratId" required></select></label>
@@ -418,6 +418,9 @@ function render() {
   const dlU = Math.max(0, -todayPnl) / (set.dl || 1), ddU = st.dd / (set.md || 1), cU = cons / (set.cp || 100), worstU = Math.max(dlU, ddU, cU);
   const ranked = rows.filter(r => r.st.n).sort((a, b) => b.st.mu - a.st.mu);
   renderCombo(tr);
+  const canLog = !!ME && S.view.founder === LABEL[ME];
+  $('#logPanel').style.display = canLog ? '' : 'none';
+  $('#labPanel').className = 'p ' + (canLog ? 'c6' : 'c7'); $('#aiPanel').className = 'p ' + (canLog ? 'c3' : 'c5');
 
   $('#hWr').textContent = st.n ? (st.wr * 100).toFixed(1) + '%' : '–';
   $('#hNs').textContent = scopedStrats().length;
@@ -694,7 +697,8 @@ $('#bClear').addEventListener('click', async () => { closeMenu(); const n = S.st
   const { error } = await sb.from('desk_strategies').delete().eq('owner', ME); if (error) alert('Gagal padam: ' + error.message); refresh(); });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 fT.elements.date.value = todayISO(); syncSeg(); tick(); setInterval(tick, 1000);
-const DESK_FOR_ALL = true;
+/* CM Desk: owner-only preview while HQ is in maintenance. Set true here AND in /hq/index.html (deskBtn) to release to all founders. */
+const DESK_FOR_ALL = false;
 (async () => {
   const C0 = window.CM_CONFIG || {}, out = () => location.replace('/hq/');
   try {
