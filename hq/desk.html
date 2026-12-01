@@ -132,6 +132,19 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
 
 <div class="p tape-box" aria-label="Ticker statistik"><div class="tape" id="tape"></div></div>
 
+<section class="g" id="combo">
+  <div class="p c7">
+    <div class="h"><span>▸ Gabungan / Edge leaderboard</span><b id="lbNote">SEMUA FOUNDER</b></div>
+    <div id="lb" style="overflow-x:auto"></div>
+  </div>
+  <div class="p c5">
+    <div class="h"><span>▸ Equity / Ikut founder</span><b>KUMULATIF HARIAN</b></div>
+    <div id="eqF"></div>
+    <div id="eqLeg" class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:10.5px;margin-top:8px"></div>
+  </div>
+  <div class="c12"><div class="g" id="fCards"></div></div>
+</section>
+
 <section class="g">
   <div class="p c4">
     <div class="h"><span>▸ Akaun / Equity</span><b id="accName">50K PROP</b></div>
@@ -359,6 +372,43 @@ function strategyRows(tr) {
   });
 }
 
+const FCOL = { CEO: '#22d3ee', COO: '#f28c28', CFO: '#8b7cf6' };
+const fcol = l => FCOL[l] || '#c9a45c';
+function renderCombo(tr) {
+  const box = $('#combo'), show = S.view.founder === 'all' && S.view.strat === 'all';
+  box.style.display = show ? '' : 'none'; if (!show) return;
+  // leaderboard
+  const rows = S.strategies.map(s => ({ s, st: stats(tr.filter(t => t.stratId === s.id)) }));
+  rows.sort((a, b) => ((b.st.n >= 30) - (a.st.n >= 30)) || (b.st.mu - a.st.mu) || (b.st.n - a.st.n));
+  const anyQ = rows.some(r => r.st.n >= 30);
+  $('#lbNote').textContent = anyQ ? 'DISUSUN: CUKUP DATA DULU' : 'RANKING AWAL · BELUM ADA ≥30 TRADE';
+  $('#lbNote').style.color = anyQ ? C.up : C.tg;
+  const mxE = Math.max(0.01, ...rows.map(r => Math.abs(r.st.mu)));
+  $('#lb').innerHTML = rows.length ? `<table style="min-width:620px"><thead><tr><th>#</th><th>STRATEGI</th><th>FOUNDER</th><th>N</th><th>WIN%</th><th>PF</th><th>EXP</th><th style="width:120px">EDGE</th><th>NET</th></tr></thead><tbody>${rows.map((r, i) => {
+    const q = r.st.n >= 30, top = i === 0 && q && r.st.mu > 0, c = r.st.mu > 0 ? C.up : r.st.mu < 0 ? C.dn : C.dim;
+    return `<tr class="click" data-view="${esc(r.s.id)}"><td style="color:${top ? C.gd : C.dim}">${top ? '🏆' : i + 1}</td><td style="color:${C.ink};font-family:var(--ui);font-weight:500">${esc(r.s.name)}${q ? '' : ` <span style="color:${C.dim};font-size:10px">(${r.st.n}/30)</span>`}</td><td><span class="chip" style="color:${fcol(r.s.founder)};border-color:${fcol(r.s.founder)}">${esc(r.s.founder)}</span></td><td>${r.st.n}</td><td>${r.st.n ? Math.round(r.st.wr * 100) + '%' : '–'}</td><td>${pfTxt(r.st.pf)}</td><td style="color:${c}">${r.st.n ? sgn(r.st.mu) + 'R' : '–'}</td><td><div class="bars3" style="height:6px;margin:0"><i style="height:6px;width:${Math.round(Math.abs(r.st.mu) / mxE * 100)}%;background:${c};opacity:${q ? 1 : .45}"></i></div></td><td style="color:${r.st.net >= 0 ? C.up : C.dn}">${money(r.st.net)}</td></tr>`; }).join('')}</tbody></table>`
+    : '<div class="empty">Leaderboard muncul bila founder dah tambah strategi</div>';
+  // founders list
+  const order = ['CEO', 'COO', 'CFO'], labels = [...new Set([...order.filter(l => Object.values(LABEL).includes(l)), ...S.strategies.map(s => s.founder)])];
+  const per = labels.map(l => { const ids = S.strategies.filter(s => s.founder === l).map(s => s.id), t = tr.filter(x => ids.includes(x.stratId)), st = stats(t);
+    const best = S.strategies.filter(s => s.founder === l).map(s => ({ s, st: stats(t.filter(x => x.stratId === s.id)) })).filter(x => x.st.n).sort((a, b) => b.st.mu - a.st.mu)[0];
+    return { l, t, st, nS: ids.length, best }; });
+  // equity overlay by date
+  const dates = [...new Set(tr.map(t => t.date))].sort();
+  if (dates.length > 1) {
+    const series = per.map(p => { let c = 0; return { l: p.l, v: dates.map(d => (c += p.t.filter(x => x.date === d).reduce((a, x) => a + x.pnl, 0))) }; });
+    const all = series.flatMap(x => x.v).concat(0), lo = Math.min(...all), hi = Math.max(...all, lo + 1), Y = v => 170 - (v - lo) / (hi - lo) * 155;
+    $('#eqF').innerHTML = `<svg viewBox="0 0 360 180" role="img" aria-label="Equity setiap founder"><line x1="0" y1="${Y(0).toFixed(1)}" x2="360" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${series.map(x => `<polyline points="${x.v.map((v, i) => sx(i, dates.length, 356).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${fcol(x.l)}" stroke-width="1.8"/>`).join('')}</svg>`;
+    $('#eqLeg').innerHTML = series.map(x => `<span style="color:${fcol(x.l)}">━ ${esc(x.l)} <span style="color:${C.ink}">${money(x.v[x.v.length - 1])}</span></span>`).join('') + `<span style="color:${C.dim};margin-left:auto">${dates[0].slice(5)} → ${dates[dates.length - 1].slice(5)}</span>`;
+  } else { $('#eqF').innerHTML = emptySvg(360, 180, 'Perlu trade pada ≥ 2 hari'); $('#eqLeg').innerHTML = ''; }
+  // founder cards
+  const leader = per.filter(p => p.st.n).sort((a, b) => b.st.mu - a.st.mu)[0];
+  $('#fCards').innerHTML = per.map(p => { const c = fcol(p.l), st = p.st, cell = (k, v, col) => `<div class="lbl">${k}<div style="font-size:15px;color:${col || C.ink};margin-top:2px;letter-spacing:.3px">${v}</div></div>`;
+    return `<div class="p c4" style="border-top:2px solid ${c}"><div class="h"><span style="color:${c}">▸ Prestasi ${esc(p.l)}</span><b style="color:${C.gd}">${leader && leader.l === p.l && st.n ? 'EDGE TERTINGGI' : p.nS + ' STRATEGI'}</b></div>
+    <div class="big" style="font-size:26px;color:${st.net > 0 ? C.up : st.net < 0 ? C.dn : C.ink}">${money(st.net)}</div>
+    <div class="row3 mono" style="margin-top:10px;row-gap:10px">${cell('Trade', st.n)}${cell('Win rate', st.n ? Math.round(st.wr * 100) + '%' : '–')}${cell('Expectancy', st.n ? sgn(st.mu) + 'R' : '–', st.mu > 0 ? C.up : st.mu < 0 ? C.dn : null)}${cell('Profit factor', pfTxt(st.pf))}${cell('Max DD', money(-st.dd), st.dd ? C.dn : null)}${cell('Ikut rules', st.n ? pct(st.followed) : '–', C.gd)}</div>
+    <div class="mono" style="font-size:10.5px;color:${C.dim};margin-top:10px;border-top:1px solid ${C.line};padding-top:8px">TERBAIK: <span style="color:${C.ink}">${p.best ? esc(p.best.s.name) + ' · ' + sgn(p.best.st.mu) + 'R' : (p.nS ? 'belum ada trade' : 'belum ada strategi')}</span></div></div>`; }).join('') || '';
+}
 function render() {
   const tr = scoped(), st = stats(tr), set = settingsNow(), rows = strategyRows(tr);
   const last = tr[tr.length - 1], lastDate = last ? last.date : null;
@@ -367,6 +417,7 @@ function render() {
   const bestDay = Math.max(0, ...dayVals), cons = st.net > 0 ? bestDay / st.net * 100 : 0;
   const dlU = Math.max(0, -todayPnl) / (set.dl || 1), ddU = st.dd / (set.md || 1), cU = cons / (set.cp || 100), worstU = Math.max(dlU, ddU, cU);
   const ranked = rows.filter(r => r.st.n).sort((a, b) => b.st.mu - a.st.mu);
+  renderCombo(tr);
 
   $('#hWr').textContent = st.n ? (st.wr * 100).toFixed(1) + '%' : '–';
   $('#hNs').textContent = scopedStrats().length;
