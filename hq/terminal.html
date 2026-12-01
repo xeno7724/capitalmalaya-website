@@ -431,7 +431,7 @@ async function buildWorld(){
     G=Globe()(el).width(w).height(h).backgroundColor('rgba(0,0,0,0)')
       .globeImageUrl('https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg')
       .atmosphereColor('#c9a45c').atmosphereAltitude(0.16)
-      .pointLat('lat').pointLng('lng').pointColor(()=>'#e2c07e').pointAltitude(d=>0.02+Math.min(0.35,d.n/120)).pointRadius(d=>0.35+Math.min(1.4,Math.sqrt(d.n)/5))
+      .pointLat('lat').pointLng('lng').pointColor(()=>'#e2c07e').pointAltitude(d=>0.015+Math.min(0.18,d.n/300)).pointRadius(d=>0.22+Math.min(0.6,Math.sqrt(d.n)/12))
       .pointLabel(d=>`<div style="background:#0b0c0f;border:1px solid #23262d;border-radius:6px;padding:6px 8px;font:12px 'Inter Tight',sans-serif;color:#f3f1eb"><b>${esc(d.c)}</b><br>${d.n} stories · tap to read</div>`)
       .onPointClick(d=>{wSel=d.c;wRender();G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.8},900)})
       .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(201,164,92,${1-t})`).ringMaxRadius(4).ringPropagationSpeed(1.5).ringRepeatPeriod(1400);
