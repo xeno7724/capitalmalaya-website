@@ -184,7 +184,7 @@ body.authed #gate{display:none}
     </div>
     <div class="grid g2">
       <div class="pane h460"><div class="ph">Fundamental · <span id="finSym">QQQ</span><span class="r">revenue, margins, valuation</span></div><div class="pb"><div class="tv" id="w-fin"></div></div></div>
-      <div class="pane h460"><div class="ph">US watchlist<span class="r">Shariah ETFs first</span></div><div class="pb"><div class="tv" id="w-usq"></div></div></div>
+      <div class="pane h460"><div class="ph">US watchlist<span class="r">Shariah first · conventional labelled</span></div><div class="pb"><div class="tv" id="w-usq"></div></div></div>
     </div>
   </section>
 
@@ -246,6 +246,7 @@ body.authed #gate{display:none}
         <li><b>Capital Malaya invests 100% Shariah-compliant.</b> <span>Every holding must be Shariah-screened before it is bought. Mark each holding's status in Portfolio; anything not "Compliant" is flagged.</span></li>
         <li><b>Market information is not an investment list.</b> <span>Some panels show conventional instruments for awareness only: index CFDs, interest rates (OPR, Fed, bond yields), conventional stocks in heatmaps, and crypto. CFDs and interest-bearing products are not Shariah-compliant investments.</span></li>
         <li><b>Shariah ETFs are listed first</b> <span>(SPUS, HLAL, UMMA, SPWO, SPTE, SPSK sukuk, SPRE REIT). Shariah status of individual stocks such as the Mag 7 changes over time: screen them with a recognised Shariah screener before investing.</span></li>
+        <li><b>Conventional ETFs are shown for comparison only.</b> <span>VOO, QQQ, VTI, SCHD and GLD are labelled "not Shariah-compliant (info only)". They help benchmark the market; they are not on Capital Malaya's investment list.</span></li>
         <li><b>This terminal is a tool, not a fatwa.</b> <span>For doubtful cases, refer to a qualified Shariah adviser.</span></li>
       </ul>
       <h3>Data sources</h3>
@@ -351,7 +352,8 @@ function build(v){if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist')
     usHeat();usChart();tv($('#w-usq'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[
     {name:'Shariah ETFs',symbols:[{name:'AMEX:SPUS',displayName:'SP Funds S&P 500 Sharia'},{name:'NASDAQ:HLAL',displayName:'Wahed FTSE USA Shariah'},{name:'NASDAQ:UMMA',displayName:'Wahed Dow Jones Islamic World'},{name:'AMEX:SPWO',displayName:'SP Funds World ex-US Sharia'},{name:'AMEX:SPTE',displayName:'SP Funds Technology Sharia'}]},
     {name:'Sukuk & REIT (Shariah)',symbols:[{name:'AMEX:SPSK',displayName:'SP Funds Global Sukuk'},{name:'AMEX:SPRE',displayName:'SP Funds Global REIT Sharia'}]},
-    {name:'Mag 7 · screen before investing',symbols:[{name:'NASDAQ:AAPL'},{name:'NASDAQ:MSFT'},{name:'NASDAQ:NVDA'},{name:'NASDAQ:GOOGL'},{name:'NASDAQ:AMZN'},{name:'NASDAQ:META'},{name:'NASDAQ:TSLA'}]}]})}
+    {name:'Mag 7 · screen before investing',symbols:[{name:'NASDAQ:AAPL'},{name:'NASDAQ:MSFT'},{name:'NASDAQ:NVDA'},{name:'NASDAQ:GOOGL'},{name:'NASDAQ:AMZN'},{name:'NASDAQ:META'},{name:'NASDAQ:TSLA'}]},
+    {name:'Conventional ETFs · not Shariah-compliant (info only)',symbols:[{name:'AMEX:VOO',displayName:'Vanguard S&P 500'},{name:'NASDAQ:QQQ',displayName:'Invesco QQQ'},{name:'AMEX:VTI',displayName:'Vanguard Total Market'},{name:'AMEX:SCHD',displayName:'Schwab Dividend'},{name:'AMEX:GLD',displayName:'SPDR Gold Trust'}]}]})}
   if(v==='global'){
     tv($('#w-gidx'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Asia',symbols:[{name:'OANDA:JP225USD',displayName:'Japan 225'},{name:'OANDA:HK33HKD',displayName:'Hong Kong 33'},{name:'OANDA:CN50USD',displayName:'China A50'},{name:'OANDA:SG30SGD',displayName:'Singapore 30'},{name:'OANDA:AU200AUD',displayName:'Australia 200'}]},
       {name:'Europe',symbols:[{name:'OANDA:UK100GBP',displayName:'UK 100'},{name:'OANDA:DE30EUR',displayName:'Germany 40'},{name:'OANDA:FR40EUR',displayName:'France 40'}]},
