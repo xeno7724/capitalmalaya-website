@@ -400,7 +400,7 @@ function renderCombo(tr) {
     const all = series.flatMap(x => x.v).concat(0), lo = Math.min(...all), hi = Math.max(...all, lo + 1), Y = v => 170 - (v - lo) / (hi - lo) * 155;
     $('#eqF').innerHTML = `<svg viewBox="0 0 360 180" role="img" aria-label="Equity setiap founder"><line x1="0" y1="${Y(0).toFixed(1)}" x2="360" y2="${Y(0).toFixed(1)}" stroke="#22303c" stroke-dasharray="3 3"/>${series.map(x => `<polyline points="${x.v.map((v, i) => sx(i, dates.length, 356).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${fcol(x.l)}" stroke-width="1.8"/>`).join('')}</svg>`;
     $('#eqLeg').innerHTML = series.map(x => `<span style="color:${fcol(x.l)}">━ ${esc(x.l)} <span style="color:${C.ink}">${money(x.v[x.v.length - 1])}</span></span>`).join('') + `<span style="color:${C.dim};margin-left:auto">${dates[0].slice(5)} → ${dates[dates.length - 1].slice(5)}</span>`;
-  } else { $('#eqF').innerHTML = emptySvg(360, 180, 'Perlu trade pada ≥ 2 hari'); $('#eqLeg').innerHTML = ''; }
+  } else { $('#eqF').innerHTML = '<div class="empty" style="padding:56px 8px">Equity setiap founder muncul bila ada trade pada ≥ 2 hari</div>'; $('#eqLeg').innerHTML = ''; }
   // founder cards
   const leader = per.filter(p => p.st.n).sort((a, b) => b.st.mu - a.st.mu)[0];
   $('#fCards').innerHTML = per.map(p => { const c = fcol(p.l), st = p.st, cell = (k, v, col) => `<div class="lbl">${k}<div style="font-size:15px;color:${col || C.ink};margin-top:2px;letter-spacing:.3px">${v}</div></div>`;
