@@ -315,7 +315,7 @@ const sum=(a,f=()=>true)=>(a||[]).filter(f).reduce((t,x)=>t+(+x.a||0),0);
 const dmy=d=>{const x=new Date((d||'')+'T00:00:00');return isNaN(x)?(d||'—'):x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 async function getDocs(ids){const {data,error}=await window.cmHQ.sb.from('hq_docs').select('id,data').eq('collection','company').in('id',ids);if(error)throw error;const o={};(data||[]).forEach(r=>o[r.id]=r.data||{});return o}
 async function putDoc(id,data){const {error}=await window.cmHQ.sb.from('hq_docs').upsert({collection:'company',id,data,updated_by:window.cmHQ.uid,updated_at:new Date().toISOString()});if(error)throw error}
-let PF={holdings:[]},pfConfirm=null;
+let PF={holdings:[]},pfConfirm=null,pfEdit=null;
 async function loadPortfolio(){
   const H=window.cmHQ;if(!H)return;
   try{const d=await getDocs(['main','portfolio']);const m=d.main||{};PF=d.portfolio&&Array.isArray(d.portfolio.holdings)?d.portfolio:{holdings:[]};
@@ -332,7 +332,9 @@ async function loadPortfolio(){
 }
 function renderHoldings(H){
   const can=H.canEditMoney,L=PF.holdings||[];$('#pfAdd').hidden=!can;$('#pfWho').textContent=can?'you can edit':'edited by the CFO';
-  $('#pfRows').innerHTML=L.length?L.map(h=>`<tr><td><b>${esc(h.sym)}</b><small>${esc(h.name||'')}</small></td><td style="font-family:var(--num)">${num(h.units,4).replace(/\.?0+$/,'')}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.cost)}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.units*h.cost)}</td><td>${esc(dmy(h.d))}</td><td>${can?`<button type="button" class="mini ${pfConfirm===h.id?'warn':'ghost'}" data-del="${esc(h.id)}">${pfConfirm===h.id?'Confirm':'Remove'}</button>`:''}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No holdings yet.${can?' Add the first one below.':''}</td></tr>`;
+  const ein='style="width:100%;min-width:70px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:16px;color:var(--ink)"';
+  $('#pfRows').innerHTML=L.length?L.map(h=>pfEdit===h.id&&can?`<tr data-row="${esc(h.id)}"><td><b>${esc(h.sym)}</b><input data-f="name" value="${esc(h.name||'')}" placeholder="Name" aria-label="Name" ${ein}></td><td><input data-f="units" value="${esc(h.units)}" inputmode="decimal" aria-label="Units" ${ein}></td><td><input data-f="cost" value="${esc(h.cost)}" inputmode="decimal" aria-label="Average cost" ${ein}><select data-f="cur" aria-label="Currency" ${ein}><option${h.cur==='USD'?' selected':''}>USD</option><option${h.cur==='MYR'?' selected':''}>MYR</option></select></td><td></td><td><input data-f="d" type="date" value="${esc(h.d||'')}" aria-label="Date bought" ${ein}></td><td><button type="button" class="mini" data-save="${esc(h.id)}">Save</button> <button type="button" class="mini ghost" data-cancel>Cancel</button></td></tr>`
+    :`<tr><td><b>${esc(h.sym)}</b><small>${esc(h.name||'')}</small></td><td style="font-family:var(--num)">${num(h.units,4).replace(/\.?0+$/,'')}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.cost)}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.units*h.cost)}</td><td>${esc(dmy(h.d))}</td><td>${can?`<button type="button" class="mini ghost" data-edit="${esc(h.id)}">Edit</button> <button type="button" class="mini ${pfConfirm===h.id?'warn':'ghost'}" data-del="${esc(h.id)}">${pfConfirm===h.id?'Confirm':'Remove'}</button>`:''}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No holdings yet.${can?' Add the first one below.':''}</td></tr>`;
   const by={};L.forEach(h=>by[h.cur]=(by[h.cur]||0)+h.units*h.cost);
   $('#pfFoot').innerHTML=L.length?`<tr><td>Total invested</td><td></td><td></td><td style="font-family:var(--num)">${Object.entries(by).map(([c,v])=>esc(c)+' '+num(v)).join('<br>')}</td><td></td><td></td></tr>`:'';
   const syms=[...new Set(L.map(h=>h.sym))];
@@ -345,7 +347,15 @@ $('#pfAdd').addEventListener('submit',async e=>{e.preventDefault();const H=windo
   try{const cur=(await getDocs(['portfolio'])).portfolio;const hs=cur&&Array.isArray(cur.holdings)?cur.holdings:[];
     hs.push({id:'h'+Date.now(),sym,name:$('#pfName').value.trim(),units,cost,cur:$('#pfCur').value,d:$('#pfDate').value||new Date().toISOString().slice(0,10)});
     await putDoc('portfolio',{holdings:hs});e.target.reset();$('#pfMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}});
-$('#pfRows').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
+$('#pfRows').addEventListener('click',async e=>{
+  const eb=e.target.closest('[data-edit]');if(eb){pfEdit=eb.dataset.edit;pfConfirm=null;renderHoldings(window.cmHQ);return}
+  if(e.target.closest('[data-cancel]')){pfEdit=null;renderHoldings(window.cmHQ);return}
+  const sb2=e.target.closest('[data-save]');if(sb2){const id=sb2.dataset.save,row=sb2.closest('tr'),g=f=>row.querySelector(`[data-f="${f}"]`).value;
+    const units=parseFloat(g('units')),cost=parseFloat(g('cost'));if(!(units>0)||!(cost>=0)){$('#pfMsg').textContent='Units must be above 0 and cost 0 or more.';return}
+    $('#pfMsg').textContent='Saving…';
+    try{const cur=(await getDocs(['portfolio'])).portfolio||{holdings:[]};const hs=(cur.holdings||[]).map(h=>h.id===id?{...h,name:g('name').trim(),units,cost,cur:g('cur'),d:g('d')||h.d}:h);
+      await putDoc('portfolio',{holdings:hs});pfEdit=null;$('#pfMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}return}
+  const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
   if(pfConfirm!==id){pfConfirm=id;renderHoldings(window.cmHQ);return}
   pfConfirm=null;$('#pfMsg').textContent='Removing…';
   try{const cur=(await getDocs(['portfolio'])).portfolio||{holdings:[]};await putDoc('portfolio',{holdings:(cur.holdings||[]).filter(h=>h.id!==id)});$('#pfMsg').textContent='Removed.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't remove: "+err.message}});
@@ -364,6 +374,14 @@ $('#wlAdd').addEventListener('submit',e=>{e.preventDefault();const sym=$('#wlSym
   if(WL.length>=30){$('#wlMsg').textContent='Up to 30 symbols.';return}WL.push({sym,name:$('#wlName').value.trim()});e.target.reset();saveWL()});
 $('#wlChips').addEventListener('click',e=>{const b=e.target.closest('[data-wi]');if(!b)return;WL.splice(+b.dataset.wi,1);saveWL()});
 
+/* live HQ data: reload Portfolio / Watchlist when anyone changes them (same realtime feed HQ uses) */
+let rtT=null;
+function hqChanged(){clearTimeout(rtT);rtT=setTimeout(()=>{const v=(document.querySelector('.view.on')||{}).id;
+  if(v==='v-portfolio'&&!pfEdit&&!document.activeElement.closest?.('#pfAdd'))loadPortfolio();
+  if(v==='v-watchlist'&&!document.activeElement.closest?.('#wlAdd'))loadWatchlist()},400)}
+document.addEventListener('cm-authed',()=>{const H=window.cmHQ;if(!H)return;
+  H.sb.channel('term-company').on('postgres_changes',{event:'*',schema:'public',table:'hq_docs',filter:'collection=eq.company'},hqChanged).subscribe();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)hqChanged()})},{once:true});
 /* widgets are built only after the HQ sign-in check passes */
 document.addEventListener('cm-authed',()=>{buildTape();show(location.hash.slice(1)||store.get('tab','my'))},{once:true});
 }
