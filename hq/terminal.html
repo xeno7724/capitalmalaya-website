@@ -147,7 +147,9 @@ footer .sp{margin-left:auto}
 footer a{color:var(--mute)}
 .help{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:9}
 .help.show{display:grid}
-.help>div{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:20px 24px;max-width:540px;width:92%}
+.help>div{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:20px 24px;max-width:680px;width:92%;max-height:86vh;overflow:auto}
+.help .gs{border-top:1px solid var(--line);padding:10px 0}.help .gs b.n{color:var(--gold);font-family:var(--num);margin-right:8px}.help ul{margin:6px 0 0;padding-left:20px}.help li{margin:4px 0;line-height:1.5}.help .hx{float:right;background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:6px 10px;cursor:pointer}
+.guideb{color:var(--gold);background:none;font-size:13px;border:1px solid var(--gold);border-radius:6px;padding:7px 10px;white-space:nowrap;cursor:pointer}
 .help h3{margin:0 0 10px;color:var(--gold)}
 .help code{color:var(--gold2);font-family:var(--num)}
 .help p{margin:6px 0}
@@ -175,6 +177,7 @@ body.authed #gate{display:none}
 <div id="gate">Checking your HQ sign-in…</div>
 <header>
   <a class="back" href="/hq/">← HQ</a>
+  <button type="button" class="guideb" id="guideBtn" aria-label="How to use the terminal">? Guide</button>
   <div class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya"><div class="t"><b>CM INVESTMENT TERMINAL</b><span>Malaysia · US · Global</span></div></div>
   <form class="cmd" id="cmdF" autocomplete="off"><span>⌕</span><input id="cmd" placeholder="AAPL, NVDA, VOO, EWM, MY, US, GLOBAL…  ( / )" aria-label="Search symbol or command"><button>GO</button></form>
   <div class="clocks" id="clocks"></div>
@@ -311,11 +314,27 @@ body.authed #gate{display:none}
   <span class="sp">Market data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · OPR: Bank Negara Malaysia · For internal use only. Not investment advice.</span>
 </footer>
 
-<div class="help" id="help"><div>
-  <h3>How to use</h3>
-  <p>Type a symbol: <code>AAPL</code> <code>NVDA</code> <code>VOO</code> <code>EWM</code> → chart + fundamental</p>
-  <p><code>MY</code> <code>US</code> <code>GLOBAL</code> switch tabs · <code>/</code> focus search · <code>Esc</code> close</p>
-  <p style="color:var(--dim)">All prices update automatically via TradingView. Stocks & ETFs are delayed ~15 min; currencies, gold & CFDs are near real-time.</p>
+<div class="help" id="help"><div role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <button type="button" class="hx" id="helpX">Close</button>
+  <h3 id="helpT">How to use CM Investment Terminal</h3>
+  <p style="color:var(--mute)">A calm, long-horizon market desk for Capital Malaya: Malaysia first, then the US, then the world. Information only — no trading here (trading analysis lives in CM Desk).</p>
+  <div class="gs"><b class="n">01</b><b>Search bar</b><ul>
+    <li>Type a symbol — <code>AAPL</code> <code>NVDA</code> <code>VOO</code> <code>EWM</code> — and press GO: the United States tab opens its chart and fundamentals.</li>
+    <li>Type <code>MY</code> <code>US</code> <code>GLOBAL</code> to jump to a tab. Press <code>/</code> to jump to search, <code>Esc</code> to close this guide.</li></ul></div>
+  <div class="gs"><b class="n">02</b><b>The tabs</b><ul>
+    <li><b>🌐 World</b> — news globe. Drag to spin, scroll to zoom, tap a gold dot for that country's business headlines. Refreshed every 15 minutes.</li>
+    <li><b>🇲🇾 Malaysia</b> — USD/MYR, gold in ringgit, the MSCI Malaysia ETF, Bank Negara's OPR, ringgit vs major currencies, Malaysia's economic calendar, ASEAN.</li>
+    <li><b>🇺🇸 United States</b> — index cards, heatmap (Nasdaq 100 / S&amp;P 500), chart and fundamentals for the symbol you searched, US watchlist.</li>
+    <li><b>🌏 Global</b> — world indices, commodities, market hours in your local time, crypto heatmap, economic calendar, market news.</li>
+    <li><b>📁 Portfolio</b> — our 100% Shariah-compliant policy, company capital and net worth straight from HQ, allocation vs target, holdings and the investment log.</li>
+    <li><b>⭐ Watchlist</b> — one team watchlist shared by all founders. Add or remove symbols under <i>Edit watchlist</i>.</li>
+    <li><b>ℹ️ About</b> — known limitations and where every number comes from.</li></ul></div>
+  <div class="gs"><b class="n">03</b><b>Who can change what</b><ul>
+    <li>The <b>OPR</b> and the portfolio <b>targets</b> are updated by the CEO or the CFO. Everyone else sees them read-only.</li>
+    <li>The <b>team watchlist</b> is shared: changes show for every founder.</li></ul></div>
+  <div class="gs"><b class="n">04</b><b>About the data</b><ul>
+    <li>Prices update automatically through TradingView. US stocks and ETFs are delayed about 15 minutes; currencies, gold and CFDs are near real-time.</li>
+    <li>No Bursa Malaysia data yet, world indices are CFDs, and the OPR is entered by hand after each MPC decision.</li></ul></div>
 </div></div>
 
 <script>
@@ -408,7 +427,9 @@ function run(raw){const u=raw.trim().toUpperCase();if(!u)return;
   usSym=u;location.hash='us';show('us');usChart()}
 $('#cmdF').addEventListener('submit',e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value='';$('#cmd').blur()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#cmd').focus()}if(e.key==='Escape')$('#help').classList.remove('show')});
-$('#help').addEventListener('click',()=>$('#help').classList.remove('show'));
+$('#help').addEventListener('click',e=>{if(e.target.id==='help')$('#help').classList.remove('show')});
+$('#helpX').addEventListener('click',()=>$('#help').classList.remove('show'));
+$('#guideBtn').addEventListener('click',()=>$('#help').classList.add('show'));
 
 /* ---------- World: 3D globe + GDELT headlines via the CM 'news' function ---------- */
 const CC={'United States':[39.8,-98.6],'Canada':[56.1,-106.3],'Mexico':[23.6,-102.5],'Brazil':[-14.2,-51.9],'Argentina':[-38.4,-63.6],'Chile':[-35.7,-71.5],'Colombia':[4.6,-74.3],'Peru':[-9.2,-75],'Venezuela':[6.4,-66.6],'Jamaica':[18.1,-77.3],'Trinidad and Tobago':[10.7,-61.2],

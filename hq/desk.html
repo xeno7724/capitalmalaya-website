@@ -92,6 +92,7 @@ details.menu div{position:absolute;right:0;top:44px;z-index:9;background:var(--p
 details.menu div button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:11px 14px;cursor:pointer;font:12px var(--num);color:var(--mute)}
 details.menu div button:hover{color:var(--ink);background:var(--p2)}
 footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:10px var(--num);letter-spacing:1.4px;color:var(--dim);padding:8px 14px}
+.gd-s{border:1px solid var(--line);background:var(--p2);padding:12px 14px}.gd-s h4{margin:0 0 6px;font:600 11px var(--num);letter-spacing:1.6px;color:var(--cy)}.gd-s h4 i{font-style:normal;color:var(--tiger);margin-right:8px}.gd-s ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#cfe0e7}.gd-s b{color:var(--ink)}.gd-k{font:500 11px var(--num);padding:1px 6px;border:1px solid var(--line2);border-radius:3px;color:var(--cy);white-space:nowrap}
 .rules{font-size:12.5px;line-height:1.55;color:#cfe0e7;white-space:pre-wrap;background:var(--p2);border:1px solid var(--line);padding:10px}
 </style>
 </head>
@@ -123,6 +124,7 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
   <div style="display:flex;gap:8px;align-items:center">
     <button class="btn tig" id="bNewStrat">+ NEW STRATEGY</button>
     <button class="btn" id="bSettings">ACCOUNT SETTINGS</button>
+    <button class="btn" id="bGuide" aria-label="How to use CM Desk">? GUIDE</button>
     <details class="menu"><summary class="btn" aria-label="More">⋯</summary>
       <div><button id="bExport">Backup (JSON)</button><button id="bImport">Import backup to my account</button><button id="bClear">Delete all my data</button><a href="/hq/" style="padding:11px 14px;font:12px var(--num);color:var(--mute);text-decoration:none">← Back to HQ</a></div>
     </details>
@@ -273,6 +275,44 @@ footer.p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font
 <dialog id="dView">
   <div class="dhead"><span id="vTitle">STRATEGY</span><button class="btn sm" type="button" data-close>CLOSE</button></div>
   <div class="dbody" id="vBody"></div>
+</dialog>
+
+<dialog id="dGuide" style="width:min(760px,94vw)">
+  <div class="dhead"><span>HOW TO USE CM DESK</span><button class="btn sm" type="button" data-close>CLOSE</button></div>
+  <div class="dbody">
+    <div class="mono" style="font-size:11.5px;color:var(--mute)">CM Desk is where the founders record strategies and trades, and find which edge really works. Analysis only — no orders are ever sent.</div>
+    <div class="gd-s"><h4><i>01</i>PICK A VIEW</h4><ul>
+      <li><span class="gd-k">COMBINED</span> the whole team: edge leaderboard, equity by founder, performance cards. Read-only.</li>
+      <li><span class="gd-k">CEO</span> <span class="gd-k">COO</span> <span class="gd-k">CFO</span> one founder's strategies and trades. Every panel recalculates for that founder.</li>
+      <li>Use <b>All strategies</b> to focus the whole dashboard on one strategy.</li></ul></div>
+    <div class="gd-s"><h4><i>02</i>ADD YOUR STRATEGY</h4><ul>
+      <li>Tap <span class="gd-k">+ NEW STRATEGY</span>. Give it a name, market, timeframe and type.</li>
+      <li>Write the <b>entry rules</b> and <b>exit rules</b> (where the SL and TP go).</li>
+      <li>Set its limits: risk per trade, max trades a day, max loss a day, max drawdown. CM Desk flags every breach.</li>
+      <li>Status: <b>Testing</b> → <b>Active</b> when it proves itself, <b>Paused</b> or <b>Retired</b> when it doesn't.</li></ul></div>
+    <div class="gd-s"><h4><i>03</i>LOG EVERY TRADE</h4><ul>
+      <li>Open <b>your own tab</b> (the CEO opens CEO, and so on). The <b>Log trade</b> form only appears there; on a phone it sits at the top.</li>
+      <li>Pick the strategy, then enter date, session, side, contract and size, <b>entry, stop loss, take profit, exit</b> and fees.</li>
+      <li><b>R and P&amp;L are calculated for you</b> (MNQ $2/pt · NQ $20/pt · MES $5/pt · ES $50/pt). It warns if the SL is on the wrong side or the risk is over the strategy limit.</li>
+      <li>Tick <b>Followed strategy rules</b> honestly. CM-AI compares rule-following trades with rule-breaking ones.</li></ul></div>
+    <div class="gd-s"><h4><i>04</i>SET YOUR PROP RULES</h4><ul>
+      <li>Tap <span class="gd-k">ACCOUNT SETTINGS</span> and enter your prop firm's real daily loss limit, max drawdown, profit target and consistency rule.</li>
+      <li>The <b>Risk monitor</b> turns <span style="color:var(--up)">SAFE</span> → <span style="color:var(--tiger)">CAUTION</span> → <span style="color:var(--dn)">DANGER</span> as you get closer to a limit.</li></ul></div>
+    <div class="gd-s"><h4><i>05</i>READ THE PANELS</h4><ul>
+      <li><b>Account / Waterfall / Heatmap</b> — net P&amp;L, each trade's effect, and green vs red days per strategy.</li>
+      <li><b>Edge field</b> — every dot is a trade: green won, red lost; further from the ring = bigger R.</li>
+      <li><b>Drawdown · Rolling expectancy · R distribution</b> — how deep the dips are, whether the edge is holding, and the spread of results.</li>
+      <li><b>Monte Carlo</b> — 40 simulated futures of 60 trades from your own results, and the chance of hitting the drawdown limit.</li>
+      <li><b>Strategy lab</b> — tap a strategy to see its rules, stats and breaches, or to edit it.</li>
+      <li><b>CM-AI</b> — plain-English notes: best edge, warnings, discipline, risk today, best session.</li></ul></div>
+    <div class="gd-s"><h4><i>06</i>FIND THE EDGE</h4><ul>
+      <li>An edge = <b>positive expectancy (R per trade)</b> over enough trades. The leaderboard ranks strategies with <b>30+ trades</b> first, so a lucky few trades can't top it.</li>
+      <li>Under 30 trades a strategy shows <b>SAMPLE n/30</b>: keep logging before trusting it.</li></ul></div>
+    <div class="gd-s"><h4><i>07</i>YOUR DATA</h4><ul>
+      <li>Everything is saved to CM HQ and <b>updates live</b> for every founder.</li>
+      <li>You can <b>see</b> every founder's work, but you can only <b>add, edit or delete your own</b>. Entries are tied to your login.</li>
+      <li>The <span class="gd-k">⋯</span> menu: backup to a file, import a backup to your account, or delete all your own data.</li></ul></div>
+  </div>
 </dialog>
 
 <dialog id="dSet">
@@ -681,6 +721,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.newstrat !== undefined) openStrat();
 });
 $('#bNewStrat').addEventListener('click', () => openStrat());
+$('#bGuide').addEventListener('click', () => $('#dGuide').showModal());
 function syncSeg() { document.querySelectorAll('#segFounder button').forEach(b => b.classList.toggle('on', b.dataset.f === S.view.founder)); }
 $('#segFounder').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.view.founder = b.dataset.f; S.view.strat = 'all'; syncSeg(); render(); });
 $('#selStrat').addEventListener('change', e => { S.view.strat = e.target.value; render(); });
@@ -727,6 +768,7 @@ const DESK_FOR_ALL = false;
     (roles || []).forEach(r => { if (r.data && r.data.uid) LABEL[r.data.uid] = r.id.toUpperCase(); });
     document.body.classList.add('authed');
     await refresh();
+    try { if (!localStorage.getItem('cmdesk.guideSeen')) { localStorage.setItem('cmdesk.guideSeen', '1'); $('#dGuide').showModal(); } } catch (_) {}
     sb.channel('cm-desk').on('postgres_changes', { event: '*', schema: 'public', table: 'desk_trades' }, () => refresh())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'desk_strategies' }, () => refresh()).subscribe();
     let hiddenAt = 0;
