@@ -116,7 +116,7 @@ main{padding:16px 18px 24px}
 .globe{position:relative;height:560px;background:radial-gradient(ellipse at center,#14161c 0%,#0b0c0f 70%);overflow:hidden}
 .globe canvas{display:block}
 .gload{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px;pointer-events:none}
-.gtip{position:absolute;left:12px;bottom:12px;font-size:11px;color:var(--dim);pointer-events:none}
+.gtip{position:absolute;z-index:2;left:12px;bottom:12px;font-size:11px;color:var(--dim);pointer-events:none}
 .nlist{flex:1;min-height:0;overflow:auto}
 .nitem{display:block;padding:10px 14px;border-bottom:1px solid #1b1e24;text-decoration:none;color:var(--ink)}
 .nitem:hover{background:#191c23}
@@ -172,10 +172,10 @@ body.authed #gate{display:none}
 <main>
   <section class="view" id="v-world">
     <div class="grid c2">
-      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
+      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div id="globeGL" style="position:absolute;inset:0"></div><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
       <div class="pane" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
     </div>
-    <div class="note"><b>About this map.</b> Business and markets headlines from publishers' public RSS feeds (Malay Mail, Free Malaysia Today, CNA, CNBC, MarketWatch, BBC, The Guardian, Economic Times, Mint, SCMP, DW, ABC News, The National, Inquirer, VnExpress, Bangkok Post, CGTN), placed by the publisher's country and refreshed every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Japan, Indonesia and a few others have no working feed yet.</div>
+    <div class="note"><b>About this map.</b> Business and markets headlines from publishers' public RSS feeds (Malay Mail, Free Malaysia Today, CNA, CNBC, MarketWatch, BBC, The Guardian, Economic Times, Mint, SCMP, DW, ABC News, The National, Inquirer, VnExpress, Bangkok Post, CGTN), placed on the countries each headline mentions (or the publisher's country), refreshed every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Japan, Indonesia and a few others have no working feed yet.</div>
   </section>
   <div class="limbar" id="limbar" hidden>⚠️ <span><b>Known limitations:</b> no Bursa Malaysia data · US stocks delayed ~15 min · world indices are CFDs · OPR updated by hand · profit/loss not automatic. <a href="#about">Read all in About →</a></span><button type="button" id="limok">Got it</button></div>
   <section class="view" id="v-my">
@@ -404,23 +404,30 @@ const CC={'United States':[39.8,-98.6],'Canada':[56.1,-106.3],'Mexico':[23.6,-10
  'Pakistan':[30.4,69.3],'Afghanistan':[33.9,67.7],'India':[20.6,78.9],'Nepal':[28.4,84.1],'Bangladesh':[23.7,90.4],'Sri Lanka':[7.9,80.8],'Kazakhstan':[48,66.9],'Uzbekistan':[41.4,64.6],'China':[35.9,104.2],'Hong Kong':[22.3,114.2],'Taiwan':[23.7,121],'Japan':[36.2,138.3],'South Korea':[35.9,127.8],'North Korea':[40.3,127.5],
  'Vietnam':[14.1,108.3],'Thailand':[15.9,101],'Malaysia':[4.2,102],'Singapore':[1.35,103.8],'Indonesia':[-0.8,113.9],'Philippines':[12.9,121.8],'Cambodia':[12.6,105],'Myanmar':[21.9,96],'Brunei':[4.5,114.7],'Australia':[-25.3,133.8],'New Zealand':[-40.9,174.9]};
 let NEWS=[],wSel=null,G=null,wLoaded=false;
+/* place a story by the countries its headline mentions; fall back to the publisher's country */
+const KW={'Malaysia':/\b(Malaysia|Malaysian|Kuala Lumpur|Bursa Malaysia|ringgit|Bank Negara|Anwar|Petronas|Penang|Johor|Sabah|Sarawak)\b/i,'Singapore':/\b(Singapore|Singaporean|SGX|Temasek|GIC|MAS)\b/,'Indonesia':/\b(Indonesia|Indonesian|Jakarta|rupiah|Prabowo)\b/i,'Thailand':/\b(Thailand|Thai|Bangkok|baht)\b/i,'Vietnam':/\b(Vietnam|Vietnamese|Hanoi|Ho Chi Minh)\b/i,'Philippines':/\b(Philippines|Philippine|Filipino|Manila)\b/i,
+ 'China':/\b(China|Chinese|Beijing|Shanghai|Shenzhen|yuan|PBOC|Xi Jinping)\b/i,'Hong Kong':/\b(Hong Kong|HKEX|Hang Seng)\b/i,'Taiwan':/\b(Taiwan|Taiwanese|Taipei|TSMC)\b/i,'Japan':/\b(Japan|Japanese|Tokyo|yen|BOJ|Nikkei|Toyota|SoftBank|Sony)\b/i,'South Korea':/\b(South Korea|Korean|Seoul|KOSPI|Samsung|Hyundai)\b/i,'India':/\b(India|Indian|Mumbai|Delhi|rupee|RBI|Sensex|Nifty|Modi)\b/i,'Pakistan':/\b(Pakistan|Pakistani|Karachi)\b/i,'Bangladesh':/\b(Bangladesh|Dhaka)\b/i,'Australia':/\b(Australia|Australian|Sydney|Melbourne|ASX|RBA)\b/i,'New Zealand':/\b(New Zealand|Auckland)\b/i,
+ 'Saudi Arabia':/\b(Saudi|Riyadh|Aramco)\b/i,'United Arab Emirates':/\b(UAE|Emirati|Dubai|Abu Dhabi)\b/,'Qatar':/\b(Qatar|Doha)\b/i,'Iran':/\b(Iran|Iranian|Tehran)\b/i,'Israel':/\b(Israel|Israeli|Tel Aviv)\b/i,'Turkey':/\b(Turkey|Turkish|Türkiye|Ankara|Istanbul)\b/i,'Egypt':/\b(Egypt|Egyptian|Cairo)\b/i,'Nigeria':/\b(Nigeria|Nigerian|Lagos)\b/i,'South Africa':/\b(South Africa|Johannesburg)\b/i,'Kenya':/\b(Kenya|Nairobi)\b/i,
+ 'United Kingdom':/\b(UK|U\.K\.|Britain|British|London|Bank of England|FTSE|sterling)\b/,'Germany':/\b(Germany|German|Berlin|Frankfurt|Bundesbank|DAX)\b/i,'France':/\b(France|French|Paris|Macron)\b/i,'Italy':/\b(Italy|Italian|Rome|Milan)\b/i,'Spain':/\b(Spain|Spanish|Madrid)\b/i,'Netherlands':/\b(Netherlands|Dutch|Amsterdam)\b/i,'Switzerland':/\b(Switzerland|Swiss|Zurich)\b/i,'Poland':/\b(Poland|Polish|Warsaw)\b/i,'Ukraine':/\b(Ukraine|Ukrainian|Kyiv)\b/i,'Russia':/\b(Russia|Russian|Moscow|Kremlin|Putin)\b/i,
+ 'United States':/\b(US|U\.S\.|United States|American|Wall Street|Fed|Federal Reserve|Nasdaq|S&P 500|Dow|Trump|Washington|New York|Silicon Valley)\b/,'Canada':/\b(Canada|Canadian|Toronto|Ottawa)\b/i,'Mexico':/\b(Mexico|Mexican)\b/i,'Brazil':/\b(Brazil|Brazilian|São Paulo|Sao Paulo)\b/i,'Argentina':/\b(Argentina|Argentine|Buenos Aires)\b/i,'Chile':/\b(Chile|Chilean)\b/i};
+const countriesOf=a=>{const m=Object.keys(KW).filter(k=>KW[k].test(a.t||''));return m.length?m:[a.c]};
 const ago=s=>{const t=Date.parse(s||'');if(isNaN(t))return'';const d=Math.max(0,Date.now()-t)/60000;return d<60?Math.round(d)+'m ago':d<1440?Math.round(d/60)+'h ago':Math.round(d/1440)+'d ago'};
 function loadScript(src){return new Promise((ok,no)=>{if(window.Globe)return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('script'));document.head.appendChild(sc)})}
-async function fetchNews(){const C=window.CM_CONFIG||{};const r=await fetch(C.SUPABASE_URL+'/functions/v1/news',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));NEWS=j.articles||[];
+async function fetchNews(){const C=window.CM_CONFIG||{};const r=await fetch(C.SUPABASE_URL+'/functions/v1/news',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));NEWS=(j.articles||[]).map(a=>({...a,cs:countriesOf(a)}));
   $('#wUpd').textContent='business & markets'+(j.stale?' · showing last saved':'')+(j.updated?' · updated '+new Date(j.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')}
-function wPoints(){const by={};NEWS.forEach(a=>{if(CC[a.c])(by[a.c]=by[a.c]||[]).push(a)});return Object.entries(by).map(([c,l])=>({c,n:l.length,lat:CC[c][0],lng:CC[c][1]}))}
+function wPoints(){const by={};NEWS.forEach(a=>a.cs.forEach(c=>{if(CC[c])(by[c]=by[c]||[]).push(a)}));return Object.entries(by).map(([c,l])=>({c,n:l.length,lat:CC[c][0],lng:CC[c][1]}))}
 function wRender(){
-  const pts=wPoints().sort((a,b)=>b.n-a.n),list=wSel?NEWS.filter(a=>a.c===wSel):NEWS;
+  const pts=wPoints().sort((a,b)=>b.n-a.n),list=wSel?NEWS.filter(a=>a.cs.includes(wSel)):NEWS;
   $('#wTitle').textContent=wSel?'Headlines · '+wSel:'Top headlines';$('#wCount').textContent=list.length+' stories';
   $('#wChips').innerHTML=`<button type="button" data-c="" class="${wSel?'':'on'}">All</button>`+pts.slice(0,12).map(p=>`<button type="button" data-c="${esc(p.c)}" class="${wSel===p.c?'on':''}">${esc(p.c)} ${p.n}</button>`).join('');
-  $('#wList').innerHTML=list.length?list.slice(0,80).map(a=>`<a class="nitem" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(a.t)}</b><span>${esc(a.d)} · ${esc(a.c)} · ${esc(ago(a.s))}</span></a>`).join(''):'<div class="empty">No stories for this country right now.</div>';
+  $('#wList').innerHTML=list.length?list.slice(0,80).map(a=>`<a class="nitem" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(a.t)}</b><span>${esc(a.d)} · ${esc(a.c)}${a.cs.join()!==a.c?' · about '+esc(a.cs.join(', ')):''} · ${esc(ago(a.s))}</span></a>`).join(''):'<div class="empty">No stories for this country right now.</div>';
   if(G){const mx=Math.max(1,...pts.map(p=>p.n));G.pointsData(pts).ringsData(pts.filter(p=>p.c==='Malaysia'||p.c===wSel))}
 }
 async function buildWorld(){
   if(wLoaded){return}wLoaded=true;
   try{await fetchNews();wRender()}catch(e){$('#wList').innerHTML=`<div class="empty">Couldn't load news: ${esc(e.message)}</div>`}
   try{await loadScript('https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js');
-    const el=$('#globe'),w=el.clientWidth,h=el.clientHeight;
+    const box=$('#globe'),el=$('#globeGL'),w=box.clientWidth,h=box.clientHeight;
     G=Globe()(el).width(w).height(h).backgroundColor('rgba(0,0,0,0)')
       .globeImageUrl('https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg')
       .atmosphereColor('#c9a45c').atmosphereAltitude(0.16)
@@ -429,10 +436,10 @@ async function buildWorld(){
       .onPointClick(d=>{wSel=d.c;wRender();G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.8},900)})
       .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(201,164,92,${1-t})`).ringMaxRadius(4).ringPropagationSpeed(1.5).ringRepeatPeriod(1400);
     G.controls().autoRotate=true;G.controls().autoRotateSpeed=0.45;G.pointOfView({lat:8,lng:102,altitude:1.9},0);
-    $('#gload').remove();wRender();
-    const gro=new ResizeObserver(()=>{if(G)G.width(el.clientWidth).height(el.clientHeight)});gro.observe(el);
-    el.addEventListener('pointerdown',()=>{G.controls().autoRotate=false},{once:true});
-  }catch(e){$('#gload').textContent="Couldn't load the globe. The headlines still work."}
+    const gl=$('#gload');if(gl)gl.remove();wRender();
+    const gro=new ResizeObserver(()=>{if(G)G.width(box.clientWidth).height(box.clientHeight)});gro.observe(box);
+    box.addEventListener('pointerdown',()=>{G.controls().autoRotate=false},{once:true});
+  }catch(e){const gl=$('#gload');if(gl)gl.textContent="Couldn't load the globe. The headlines still work."}
   setInterval(async()=>{try{await fetchNews();wRender()}catch(e){}},15*60*1000);
 }
 $('#wChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;wSel=b.dataset.c||null;wRender();if(G&&wSel&&CC[wSel])G.pointOfView({lat:CC[wSel][0],lng:CC[wSel][1],altitude:1.8},900)});
