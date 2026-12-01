@@ -751,8 +751,8 @@ $('#bClear').addEventListener('click', async () => { closeMenu(); const n = S.st
   const { error } = await sb.from('desk_strategies').delete().eq('owner', ME); if (error) alert('Couldn\'t delete: ' + error.message); refresh(); });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 fT.elements.date.value = todayISO(); syncSeg(); tick(); setInterval(tick, 1000);
-/* CM Desk: owner-only preview while HQ is in maintenance. Set true here AND in /hq/index.html (deskBtn) to release to all founders. */
-const DESK_FOR_ALL = false;
+/* CM Desk: released to all founders 1 Dec 2026. Set false here AND in /hq/index.html (deskBtn) to make it owner-only again. */
+const DESK_FOR_ALL = true;
 (async () => {
   const C0 = window.CM_CONFIG || {}, out = () => location.replace('/hq/');
   try {

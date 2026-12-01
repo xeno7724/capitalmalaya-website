@@ -25,7 +25,7 @@
       const {data:f}=await sb.from("founders").select("email,is_owner").eq("email",email).maybeSingle();
       if(!f){document.getElementById("gate-msg").textContent="This account isn't on the founders list. Ask Aqid to add your email.";started=false;await sb.auth.signOut();return}
       /* Maintenance mode: true = only the owner can use HQ; other founders see a maintenance screen. */
-      const MAINTENANCE=true;
+      const MAINTENANCE=false;
       if(MAINTENANCE&&!f.is_owner){gate().hidden=true;const m=document.createElement("div");m.id="maint";m.setAttribute("role","status");
         m.style.cssText="position:fixed;inset:0;z-index:9999;background:#0b0c0f;color:#f3f1eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:'Inter Tight',system-ui,sans-serif";
         m.innerHTML='<img src="/assets/logo.jpg" alt="Capital Malaya" style="width:200px;max-width:60vw;border-radius:4px"><h1 style="margin:8px 0 0;font-size:28px;font-weight:800">Under maintenance</h1><p style="margin:0;color:#9a9ca3;max-width:340px;line-height:1.5">CM HQ is being upgraded. It will be back shortly. You will get a notification when it is ready.</p><button type="button" id="maint-out" style="margin-top:10px;background:none;border:1px solid #23262d;color:#9a9ca3;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer">Sign out</button>';
@@ -804,10 +804,10 @@ show(location.hash.slice(1));renderAll();
   const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   [db,user,assets]=await Promise.all([use("db"),use("user"),use("assets")]);
   if(user){try{me=await user.id()}catch(e){}try{owner=!!(await user.isOwner())}catch(e){}}
-  /* CM Investment Terminal: owner-only preview. Set TERMINAL_FOR_ALL to true here and in /hq/terminal.html to open it to every founder. */
-  {const TERMINAL_FOR_ALL=false,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL))tb.style.display=""}
-  /* CM Desk: owner-only preview. Set DESK_FOR_ALL to true here and in /hq/desk.html to open it to every founder. */
-  {const DESK_FOR_ALL=false,db2=document.getElementById("deskBtn");if(db2&&(owner||DESK_FOR_ALL))db2.style.display=""}
+  /* CM Investment Terminal: released to all founders 1 Dec 2026. Set TERMINAL_FOR_ALL to false here and in /hq/terminal.html to open it to every founder. */
+  {const TERMINAL_FOR_ALL=true,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL))tb.style.display=""}
+  /* CM Desk: released to all founders 1 Dec 2026. Set DESK_FOR_ALL to false here and in /hq/desk.html to open it to every founder. */
+  {const DESK_FOR_ALL=true,db2=document.getElementById("deskBtn");if(db2&&(owner||DESK_FOR_ALL))db2.style.display=""}
   if(!db){msg("Sign in to see the team's live data.");renderAll();return}
   const tm=setTimeout(()=>msg("Still connecting to the team data…"),10000);
   db.collection("roles").onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const p="roles/"+d.id;if(!(d.id in D)||pend[p]||busy[p])return;D[d.id]=JSON.parse(JSON.stringify(d.data()))});refreshNames();renderAll(true);msg("✓ Live. Updates from the team appear here as they happen.")},

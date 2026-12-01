@@ -661,7 +661,7 @@ document.addEventListener('cm-authed',()=>{buildTape();show(location.hash.slice(
 </script>
 <script type="module">
 /* HQ sign-in gate. Same Supabase session as /hq/ (sessionStorage, same tab). */
-const TERMINAL_FOR_ALL=false;
+const TERMINAL_FOR_ALL=true;
 const C=window.CM_CONFIG||{};
 const out=()=>location.replace('/hq/');
 try{
