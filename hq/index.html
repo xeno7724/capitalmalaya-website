@@ -263,7 +263,7 @@ body.authed .topbar{display:flex}
 <header class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
 <div class="np" id="np" hidden></div>
 <nav class="tabs" aria-label="Sections">
-  <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button>
+  <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button><button type="button" id="termBtn" style="display:none" aria-label="Open the CM Investment Terminal">Terminal ↗</button>
 </nav>
 <nav class="subtabs" aria-label="Founders"><button type="button" data-tab="ceo">CEO</button><button type="button" data-tab="cfo">CFO</button><button type="button" data-tab="coo">COO</button></nav>
 <p class="conn" id="conn">Connecting to the team…</p>
@@ -787,6 +787,8 @@ show(location.hash.slice(1));renderAll();
   const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   [db,user,assets]=await Promise.all([use("db"),use("user"),use("assets")]);
   if(user){try{me=await user.id()}catch(e){}try{owner=!!(await user.isOwner())}catch(e){}}
+  /* CM Investment Terminal: owner-only preview. Set TERMINAL_FOR_ALL to true here and in /hq/terminal.html to open it to every founder. */
+  {const TERMINAL_FOR_ALL=false,tb=document.getElementById("termBtn");if(tb&&(owner||TERMINAL_FOR_ALL)){tb.style.display="";tb.onclick=()=>location.href="/hq/terminal.html"}}
   if(!db){msg("Sign in to see the team's live data.");renderAll();return}
   const tm=setTimeout(()=>msg("Still connecting to the team data…"),10000);
   db.collection("roles").onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const p="roles/"+d.id;if(!(d.id in D)||pend[p]||busy[p])return;D[d.id]=JSON.parse(JSON.stringify(d.data()))});refreshNames();renderAll(true);msg("✓ Live. Updates from the team appear here as they happen.")},

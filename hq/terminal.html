@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CM Investment Terminal</title>
+<script src="/config.js"></script>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* CM Investment Terminal (Capital Malaya) - HQ edition at /hq/terminal.html
+   VOICE: calm, long-horizon, institutional. No trading tools.
+   IDEA: a private-bank market desk: Malaysia first, then US, then the world.
+   COLOUR: Capital Malaya brand: night #0b0c0f, panels #14161c, gold #c9a45c.
+   TYPE: Inter Tight (brand) for UI, IBM Plex Mono for figures.
+   DATA: ONLY TradingView's free, officially embeddable widgets (branding kept, as their terms require).
+         OPR is a public figure from Bank Negara Malaysia, kept in hq_docs company/macro (CFO or owner updates it here).
+   ACCESS: needs an HQ sign-in; while TERMINAL_FOR_ALL is false only the owner gets in (same switch in /hq/index.html). */
+:root{--bg:#0b0c0f;--panel:#14161c;--panel2:#111318;--line:#23262d;--gold:#c9a45c;--gold2:#e2c07e;--ink:#f3f1eb;--mute:#9a9ca3;--dim:#6f727a;--up:#3ecf8e;--dn:#ff5c5c;
+  --ui:'Inter Tight',system-ui,sans-serif;--num:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--ui)}
+button,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:#0b0c0f;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:40px;border-radius:3px;display:block}
+.brand .t{border-left:1px solid var(--gold);padding-left:12px;line-height:1.15}
+.brand .t b{display:block;font-weight:600;letter-spacing:.3px}
+.brand .t span{color:var(--gold);font-size:12px}
+.cmd{display:flex;align-items:center;flex:1;max-width:460px;height:36px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+.cmd:focus-within{border-color:var(--gold)}
+.cmd span{color:var(--gold);padding:0 10px}
+.cmd input{flex:1;background:none;border:0;outline:0;height:100%}
+.cmd button{height:100%;border:0;background:var(--gold);color:#111;font-weight:600;padding:0 14px;border-radius:0 5px 5px 0;cursor:pointer}
+.clocks{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap;font-size:12px}
+.clk{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.clk b{font-family:var(--num);font-weight:500;font-size:13px}
+.clk i{font-style:normal;color:var(--dim);font-size:11px}
+.clk.open i{color:var(--up)}
+.tape{border-bottom:1px solid var(--line);background:var(--panel2);height:46px;position:relative}
+nav{display:flex;gap:4px;padding:10px 18px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{flex:none;white-space:nowrap;padding:9px 16px;color:var(--mute);text-decoration:none;border-radius:6px 6px 0 0;font-weight:500;border:1px solid transparent;border-bottom:0}
+nav a.on{color:var(--ink);background:var(--panel);border-color:var(--line);box-shadow:inset 0 2px 0 var(--gold)}
+main{padding:16px 18px 24px}
+.view{display:none;gap:14px}
+.view.on{display:grid}
+.grid{display:grid;gap:14px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:13px;flex-wrap:wrap}
+.ph .r{margin-left:auto;color:var(--dim);font-weight:400;font-size:12px;display:flex;gap:8px;align-items:center}
+.pb{position:relative;flex:1;min-height:0}
+.tv{position:absolute;inset:0}
+.tv .tradingview-widget-container,.tv .tradingview-widget-container__widget{height:100%;width:100%}
+.seg{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--mute);padding:3px 9px;border-radius:4px;cursor:pointer;font-size:12px}
+.seg button.on{background:var(--gold);color:#111;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.qc .l{padding:10px 14px 0;color:var(--mute);font-size:12px}
+.qc .w{position:relative;height:96px}
+.opr{padding:10px 14px 14px}
+.opr .v{font-family:var(--num);font-size:30px;font-weight:500;margin:6px 0 2px}
+.opr .s{font-size:12px;color:var(--dim)}
+.opr a{color:var(--gold)}
+.note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mute);font-size:13px}
+.note b{color:var(--gold)}
+footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+footer img{height:22px;border-radius:2px}
+footer .sp{margin-left:auto}
+footer a{color:var(--mute)}
+.help{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:9}
+.help.show{display:grid}
+.help>div{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:20px 24px;max-width:540px;width:92%}
+.help h3{margin:0 0 10px;color:var(--gold)}
+.help code{color:var(--gold2);font-family:var(--num)}
+.help p{margin:6px 0}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.c2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.us2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h560{height:560px}.h520{height:520px}.h460{height:460px}.h420{height:420px}
+@media(max-width:1100px){.c2,.us2,.g3,.g2{grid-template-columns:1fr}.clocks{margin-left:0}}
+@media(max-width:600px){header{padding:10px 12px}main{padding:12px}.brand img{height:32px}.cmd{max-width:none;flex-basis:100%;order:3}.h560,.h520{height:440px}}
+body:not(.authed)>*:not(#gate){display:none!important}
+#gate{min-height:100vh;display:grid;place-items:center;color:var(--mute);font-size:14px}
+body.authed #gate{display:none}
+.back{color:var(--mute);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;white-space:nowrap}
+.back:hover{border-color:var(--gold);color:var(--ink)}
+.opr .e{margin-top:8px;display:none;gap:6px;flex-wrap:wrap}
+.opr .e.show{display:flex}
+.opr input{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:110px;font-size:16px}
+.opr button{background:none;border:1px solid var(--line);border-radius:6px;color:var(--gold);padding:5px 10px;cursor:pointer;font-size:12px}
+.opr button.p{background:var(--gold);color:#111;border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="gate">Checking your HQ sign-in…</div>
+<header>
+  <a class="back" href="/hq/">← HQ</a>
+  <div class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya"><div class="t"><b>CM INVESTMENT TERMINAL</b><span>Malaysia · US · Global</span></div></div>
+  <form class="cmd" id="cmdF" autocomplete="off"><span>⌕</span><input id="cmd" placeholder="AAPL, NVDA, VOO, EWM, MY, US, GLOBAL…  ( / )" aria-label="Search symbol or command"><button>GO</button></form>
+  <div class="clocks" id="clocks"></div>
+</header>
+<div class="tape"><div class="tv" id="w-tape"></div></div>
+<nav id="nav"><a href="#my" data-v="my">🇲🇾 Malaysia</a><a href="#us" data-v="us">🇺🇸 United States</a><a href="#global" data-v="global">🌏 Global</a></nav>
+
+<main>
+  <section class="view" id="v-my">
+    <div class="cards">
+      <div class="qc"><div class="l">USD / MYR</div><div class="w" id="q-usdmyr"></div></div>
+      <div class="qc"><div class="l">Gold · RM per ounce</div><div class="w" id="q-xaumyr"></div></div>
+      <div class="qc"><div class="l">iShares MSCI Malaysia ETF · Malaysia market proxy (USD)</div><div class="w" id="q-ewm"></div></div>
+      <div class="qc"><div class="l">OPR · Bank Negara Malaysia</div><div class="opr"><div class="v" id="oprV">—</div><div class="s" id="oprS"></div><button type="button" id="oprEdit" hidden>Update OPR</button><form class="e" id="oprF"><input id="oprR" placeholder="2.75" inputmode="decimal" aria-label="OPR rate in percent"><input id="oprD" type="date" aria-label="MPC decision date"><button class="p">Save</button><button type="button" id="oprX">Cancel</button></form></div></div>
+    </div>
+    <div class="grid c2">
+      <div class="pane h560"><div class="ph">Chart<span class="r"><span class="seg" id="mySeg"></span></span></div><div class="pb"><div class="tv" id="w-mychart"></div></div></div>
+      <div class="pane h560"><div class="ph">Ringgit vs major currencies<span class="r">TradingView</span></div><div class="pb"><div class="tv" id="w-myfx"></div></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="pane h460"><div class="ph">Malaysia economic calendar<span class="r">OPR, GDP, inflation, trade</span></div><div class="pb"><div class="tv" id="w-mycal"></div></div></div>
+      <div class="pane h460"><div class="ph">ASEAN &amp; region<span class="r">Country ETFs · regional indices</span></div><div class="pb"><div class="tv" id="w-asean"></div></div></div>
+    </div>
+    <div class="note"><b>Bursa Malaysia data</b> (KLCI, individual stocks, Bursa heatmap) requires a data licence from Bursa or a licensed vendor. It will be added once Capital Malaya subscribes to a licensed data source.</div>
+  </section>
+
+  <section class="view" id="v-us">
+    <div class="cards" id="usCards"></div>
+    <div class="grid us2">
+      <div class="pane h520"><div class="ph">Heatmap<span class="r"><span class="seg" id="hmSeg"><button data-h="NASDAQ100">Nasdaq 100</button><button data-h="SPX500">S&amp;P 500</button><button data-h="ETF">ETF</button></span></span></div><div class="pb"><div class="tv" id="w-hm"></div></div></div>
+      <div class="pane h520"><div class="ph">Chart · <span id="usSym">QQQ</span><span class="r">daily · TradingView</span></div><div class="pb"><div class="tv" id="w-chart"></div></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="pane h460"><div class="ph">Fundamental · <span id="finSym">QQQ</span><span class="r">revenue, margins, valuation</span></div><div class="pb"><div class="tv" id="w-fin"></div></div></div>
+      <div class="pane h460"><div class="ph">Watchlist US</div><div class="pb"><div class="tv" id="w-usq"></div></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-global">
+    <div class="grid g3">
+      <div class="pane h460"><div class="ph">World indices<span class="r">Index CFDs · TradingView</span></div><div class="pb"><div class="tv" id="w-gidx"></div></div></div>
+      <div class="pane h460"><div class="ph">Commodities &amp; other assets</div><div class="pb"><div class="tv" id="w-gcom"></div></div></div>
+      <div class="pane h460"><div class="ph">Market hours<span class="r">local time</span></div><div class="pb" style="overflow:auto"><div id="mkts" style="padding:6px 0"></div></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="pane h460"><div class="ph">Crypto heatmap<span class="r">market cap</span></div><div class="pb"><div class="tv" id="w-crypto"></div></div></div>
+      <div class="pane h460"><div class="ph">Economic calendar<span class="r">MY · US · CN · JP · EU · SG</span></div><div class="pb"><div class="tv" id="w-cal"></div></div></div>
+    </div>
+    <div class="pane h420"><div class="ph">Market news<span class="r">live</span></div><div class="pb"><div class="tv" id="w-news"></div></div></div>
+  </section>
+</main>
+
+<footer>
+  <img src="/assets/logo.jpg" alt="">
+  <span>© <span id="yr">2026</span> Capital Malaya. All rights reserved.</span>
+  <span class="sp">Market data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · OPR: Bank Negara Malaysia · For internal use only. Not investment advice.</span>
+</footer>
+
+<div class="help" id="help"><div>
+  <h3>How to use</h3>
+  <p>Type a symbol: <code>AAPL</code> <code>NVDA</code> <code>VOO</code> <code>EWM</code> → chart + fundamental</p>
+  <p><code>MY</code> <code>US</code> <code>GLOBAL</code> switch tabs · <code>/</code> focus search · <code>Esc</code> close</p>
+  <p style="color:var(--dim)">All prices update automatically via TradingView. Stocks & ETFs are delayed ~15 min; currencies, gold & CFDs are near real-time.</p>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('cmi.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cmi.'+k,JSON.stringify(v))}catch(e){}}};
+$('#yr').textContent=new Date().getFullYear();
+
+/* OPR: public figure from Bank Negara Malaysia (bnm.gov.my). Update by hand after each MPC decision. */
+let OPR={rate:2.75,date:'2026-11-05',prev:2.75};
+function showOpr(){const d=new Date(OPR.date+'T00:00:00'),ds=isNaN(d)?OPR.date:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const ch=OPR.prev==null?'':OPR.rate>OPR.prev?`raised from ${OPR.prev.toFixed(2)}% · `:OPR.rate<OPR.prev?`cut from ${OPR.prev.toFixed(2)}% · `:'unchanged · ';
+  $('#oprV').textContent=Number(OPR.rate).toFixed(2)+'%';
+  $('#oprS').innerHTML=`${ch}MPC decision ${ds}<br><a href="https://www.bnm.gov.my/monetary-stability/opr-decisions" target="_blank" rel="noopener">Source: bnm.gov.my</a>`}
+showOpr();
+document.addEventListener('cm-opr',e=>{const d=e.detail||{};OPR={rate:+d.opr,date:d.oprDate||OPR.date,prev:d.oprPrev==null?null:+d.oprPrev};showOpr()});
+
+/* ---------- TradingView widgets (free, embeddable, branding kept) ---------- */
+function tv(el,name,cfg){if(!el)return;el.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';const s=document.createElement('script');
+  s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.async=true;s.innerHTML=JSON.stringify(Object.assign({colorTheme:'dark',isTransparent:true,locale:'en',width:'100%',height:'100%'},cfg));el.firstChild.appendChild(s)}
+const quote=(id,symbol)=>tv($(id),'single-quote',{symbol,height:'100%'});
+
+function buildTape(){tv($('#w-tape'),'ticker-tape',{displayMode:'adaptive',showSymbolLogo:true,symbols:[
+  {proName:'FX_IDC:USDMYR',title:'USD/MYR'},{proName:'FX_IDC:SGDMYR',title:'SGD/MYR'},{proName:'FX_IDC:XAUMYR',title:'Gold RM/oz'},{proName:'AMEX:EWM',title:'MSCI Malaysia'},
+  {proName:'OANDA:SPX500USD',title:'S&P 500'},{proName:'OANDA:NAS100USD',title:'Nasdaq 100'},{proName:'OANDA:US30USD',title:'Dow 30'},{proName:'OANDA:JP225USD',title:'Japan 225'},
+  {proName:'OANDA:HK33HKD',title:'Hong Kong 33'},{proName:'OANDA:SG30SGD',title:'Singapore 30'},{proName:'OANDA:UK100GBP',title:'UK 100'},{proName:'OANDA:DE30EUR',title:'Germany 40'},
+  {proName:'OANDA:XAUUSD',title:'Gold'},{proName:'OANDA:BCOUSD',title:'Brent'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'CAPITALCOM:VIX',title:'VIX'}]})}
+
+/* ---------- clocks & market status ---------- */
+const ZT=tz=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return{wd:g('weekday'),h:+g('hour')%24,m:+g('minute')}};
+function isOpen(tz,ss){const t=ZT(tz);if(t.wd==='Sat'||t.wd==='Sun')return false;const mn=t.h*60+t.m;return ss.some(([a,b])=>mn>=a&&mn<b)}
+const pad=n=>String(n).padStart(2,'0');
+const MK=[['KL','Asia/Kuala_Lumpur','Bursa',[[540,750],[870,1020]]],['New York','America/New_York','NYSE',[[570,960]]],['London','Europe/London','LSE',[[480,990]]],['Tokyo','Asia/Tokyo','TSE',[[540,690],[750,930]]],['Hong Kong','Asia/Hong_Kong','HKEX',[[570,720],[780,960]]]];
+const ALLMK=[['Bursa Malaysia','Asia/Kuala_Lumpur',[[540,750],[870,1020]]],['SGX Singapura','Asia/Singapore',[[540,720],[780,1020]]],['IDX Indonesia','Asia/Jakarta',[[540,720],[810,960]]],['SET Thailand','Asia/Bangkok',[[600,750],[870,1020]]],['Tokyo','Asia/Tokyo',[[540,690],[750,930]]],['Hong Kong','Asia/Hong_Kong',[[570,720],[780,960]]],['Shanghai','Asia/Shanghai',[[570,690],[780,900]]],['London','Europe/London',[[480,990]]],['Frankfurt','Europe/Berlin',[[540,1050]]],['New York','America/New_York',[[570,960]]]];
+function clocks(){
+  $('#clocks').innerHTML=MK.map(([c,tz,x,s])=>{const t=ZT(tz),o=isOpen(tz,s);return `<div class="clk${o?' open':''}"><b>${pad(t.h)}:${pad(t.m)}</b><i>${c} · ${x} ${o?'open':'closed'}</i></div>`}).join('');
+  $('#mkts').innerHTML=ALLMK.map(([n,tz,s])=>{const t=ZT(tz),o=isOpen(tz,s);return `<div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #1b1e24"><span>${n}</span><span style="font-family:var(--num);color:var(--dim)">${pad(t.h)}:${pad(t.m)} <span style="margin-left:8px;color:${o?'var(--up)':'var(--dim)'}">${o?'● open':'○ closed'}</span></span></div>`}).join('');
+}
+clocks();setInterval(clocks,15000);
+
+/* ---------- Malaysia ---------- */
+const MYC=[['AMEX:EWM','MSCI Malaysia'],['FX_IDC:USDMYR','USD/MYR'],['FX_IDC:XAUMYR','Gold RM'],['FX_IDC:SGDMYR','SGD/MYR'],['FX_IDC:CNYMYR','CNY/MYR']];
+let mySym=store.get('mySym2','AMEX:EWM');
+function myChart(){$('#mySeg').innerHTML=MYC.map(([s,l])=>`<button data-m="${s}" class="${s===mySym?'on':''}">${l}</button>`).join('');
+  tv($('#w-mychart'),'advanced-chart',{autosize:true,symbol:mySym,interval:'D',range:'12M',timezone:'Asia/Kuala_Lumpur',theme:'dark',style:'3',backgroundColor:'rgba(20,22,28,1)',gridColor:'rgba(255,255,255,0.04)',allow_symbol_change:false,hide_side_toolbar:true,save_image:false,support_host:'https://www.tradingview.com'});store.set('mySym2',mySym)}
+$('#mySeg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mySym=b.dataset.m;myChart()}});
+
+/* ---------- US ---------- */
+let usSym=store.get('usSym','NASDAQ:QQQ'),hmSrc=store.get('hmSrc','NASDAQ100');
+const USQ=[['OANDA:SPX500USD','S&P 500 (CFD)'],['OANDA:NAS100USD','Nasdaq 100 (CFD)'],['OANDA:US30USD','Dow 30 (CFD)'],['CAPITALCOM:VIX','VIX · fear index']];
+function usChart(){tv($('#w-chart'),'advanced-chart',{autosize:true,symbol:usSym,interval:'D',range:'12M',timezone:'Asia/Kuala_Lumpur',theme:'dark',style:'3',backgroundColor:'rgba(20,22,28,1)',gridColor:'rgba(255,255,255,0.04)',allow_symbol_change:true,hide_side_toolbar:true,save_image:false,support_host:'https://www.tradingview.com'});
+  tv($('#w-fin'),'financials',{symbol:usSym,displayMode:'regular',largeChartUrl:''});const n=usSym.split(':').pop();$('#usSym').textContent=n;$('#finSym').textContent=n;store.set('usSym',usSym)}
+function usHeat(){document.querySelectorAll('#hmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.h===hmSrc));store.set('hmSrc',hmSrc);
+  if(hmSrc==='ETF')tv($('#w-hm'),'etf-heatmap',{dataSource:'AllUSEtf',blockSize:'aum',blockColor:'change',grouping:'asset_class',hasTopBar:false,isZoomEnabled:true,hasSymbolTooltip:true});
+  else tv($('#w-hm'),'stock-heatmap',{dataSource:hmSrc,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false})}
+$('#hmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){hmSrc=b.dataset.h;usHeat()}});
+
+/* ---------- build each tab once, when first shown ---------- */
+const built={};
+function build(v){if(built[v])return;built[v]=1;
+  if(v==='my'){quote('#q-usdmyr','FX_IDC:USDMYR');quote('#q-xaumyr','FX_IDC:XAUMYR');quote('#q-ewm','AMEX:EWM');myChart();
+    tv($('#w-myfx'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Ringgit',symbols:[{name:'FX_IDC:USDMYR',displayName:'USD / MYR'},{name:'FX_IDC:SGDMYR',displayName:'SGD / MYR'},{name:'FX_IDC:EURMYR',displayName:'EUR / MYR'},{name:'FX_IDC:GBPMYR',displayName:'GBP / MYR'},{name:'FX_IDC:CNYMYR',displayName:'CNY / MYR'},{name:'FX_IDC:JPYMYR',displayName:'JPY / MYR'},{name:'FX_IDC:AUDMYR',displayName:'AUD / MYR'}]},
+      {name:'Gold in RM',symbols:[{name:'FX_IDC:XAUMYR',displayName:'Gold · RM per ounce'}]}]});
+    tv($('#w-mycal'),'events',{importanceFilter:'-1,0,1',countryFilter:'my'});
+    tv($('#w-asean'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Country ETFs (USD)',symbols:[{name:'AMEX:EWM',displayName:'MSCI Malaysia'},{name:'AMEX:EWS',displayName:'MSCI Singapore'},{name:'AMEX:EIDO',displayName:'MSCI Indonesia'},{name:'AMEX:THD',displayName:'MSCI Thailand'},{name:'AMEX:EPHE',displayName:'MSCI Philippines'},{name:'AMEX:VNM',displayName:'Vietnam'}]},
+      {name:'Regional indices (CFD)',symbols:[{name:'OANDA:SG30SGD',displayName:'Singapore 30'},{name:'OANDA:HK33HKD',displayName:'Hong Kong 33'},{name:'OANDA:CN50USD',displayName:'China A50'},{name:'OANDA:JP225USD',displayName:'Japan 225'}]}]})}
+  if(v==='us'){$('#usCards').innerHTML=USQ.map(([s,l],i)=>`<div class="qc"><div class="l">${l}</div><div class="w" id="uq${i}"></div></div>`).join('');USQ.forEach(([s],i)=>quote('#uq'+i,s));
+    usHeat();usChart();tv($('#w-usq'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[
+    {name:'Mag 7',symbols:[{name:'NASDAQ:AAPL'},{name:'NASDAQ:MSFT'},{name:'NASDAQ:NVDA'},{name:'NASDAQ:GOOGL'},{name:'NASDAQ:AMZN'},{name:'NASDAQ:META'},{name:'NASDAQ:TSLA'}]},
+    {name:'Shariah ETFs',symbols:[{name:'AMEX:SPUS',displayName:'SP Funds S&P 500 Sharia'},{name:'NASDAQ:HLAL',displayName:'Wahed FTSE USA Shariah'},{name:'NASDAQ:UMMA',displayName:'Wahed Dow Jones Islamic World'},{name:'AMEX:SPSK',displayName:'SP Funds Global Sukuk'}]},
+    {name:'Core ETFs',symbols:[{name:'AMEX:VOO',displayName:'Vanguard S&P 500'},{name:'NASDAQ:QQQ',displayName:'Invesco QQQ'},{name:'AMEX:VTI',displayName:'Vanguard Total Market'},{name:'AMEX:SCHD',displayName:'Schwab Dividend'},{name:'AMEX:GLD',displayName:'SPDR Gold'}]},
+    {name:'Others',symbols:[{name:'NYSE:BRK.B'},{name:'NYSE:JPM'},{name:'NYSE:V'},{name:'NASDAQ:AVGO'},{name:'NYSE:LLY'},{name:'NASDAQ:COST'}]}]})}
+  if(v==='global'){
+    tv($('#w-gidx'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Asia',symbols:[{name:'OANDA:JP225USD',displayName:'Japan 225'},{name:'OANDA:HK33HKD',displayName:'Hong Kong 33'},{name:'OANDA:CN50USD',displayName:'China A50'},{name:'OANDA:SG30SGD',displayName:'Singapore 30'},{name:'OANDA:AU200AUD',displayName:'Australia 200'}]},
+      {name:'Europe',symbols:[{name:'OANDA:UK100GBP',displayName:'UK 100'},{name:'OANDA:DE30EUR',displayName:'Germany 40'},{name:'OANDA:FR40EUR',displayName:'France 40'}]},
+      {name:'Americas',symbols:[{name:'OANDA:SPX500USD',displayName:'S&P 500'},{name:'OANDA:NAS100USD',displayName:'Nasdaq 100'},{name:'OANDA:US30USD',displayName:'Dow 30'},{name:'OANDA:US2000USD',displayName:'Russell 2000'}]}]});
+    tv($('#w-gcom'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Metals',symbols:[{name:'FX_IDC:XAUMYR',displayName:'Gold · RM/oz'},{name:'OANDA:XAUUSD',displayName:'Gold · USD/oz'},{name:'OANDA:XAGUSD',displayName:'Silver · USD/oz'}]},
+      {name:'Energy',symbols:[{name:'OANDA:BCOUSD',displayName:'Brent crude'},{name:'OANDA:WTICOUSD',displayName:'WTI crude'}]},
+      {name:'Crypto',symbols:[{name:'BITSTAMP:BTCUSD',displayName:'Bitcoin'},{name:'BITSTAMP:ETHUSD',displayName:'Ethereum'}]}]});
+    tv($('#w-crypto'),'crypto-coins-heatmap',{dataSource:'Crypto',blockSize:'market_cap_calc',blockColor:'change',hasTopBar:false,isZoomEnabled:true,hasSymbolTooltip:true});
+    tv($('#w-cal'),'events',{importanceFilter:'0,1',countryFilter:'my,us,cn,jp,eu,sg'});tv($('#w-news'),'timeline',{feedMode:'all_symbols',displayMode:'regular'})}
+}
+
+/* ---------- tabs & search ---------- */
+function show(v){if(!['my','us','global'].includes(v))v='my';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));build(v);store.set('tab',v)}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function run(raw){const u=raw.trim().toUpperCase();if(!u)return;
+  if(['MY','MALAYSIA'].includes(u)){location.hash='my';return}if(u==='US'){location.hash='us';return}if(['GLOBAL','DUNIA'].includes(u)){location.hash='global';return}
+  if(u==='HELP'||u==='?'){$('#help').classList.add('show');return}
+  usSym=u;location.hash='us';show('us');usChart()}
+$('#cmdF').addEventListener('submit',e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value='';$('#cmd').blur()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#cmd').focus()}if(e.key==='Escape')$('#help').classList.remove('show')});
+$('#help').addEventListener('click',()=>$('#help').classList.remove('show'));
+
+/* widgets are built only after the HQ sign-in check passes */
+document.addEventListener('cm-authed',()=>{buildTape();show(location.hash.slice(1)||store.get('tab','my'))},{once:true});
+}
+</script>
+<script type="module">
+/* HQ sign-in gate. Same Supabase session as /hq/ (sessionStorage, same tab). */
+const TERMINAL_FOR_ALL=false;
+const C=window.CM_CONFIG||{};
+const out=()=>location.replace('/hq/');
+try{
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  const sb=createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){out()}else{
+    const u=session.user,email=(u.email||'').toLowerCase();
+    const {data:f}=await sb.from('founders').select('is_owner').eq('email',email).maybeSingle();
+    if(!f||!(f.is_owner||TERMINAL_FOR_ALL)){out()}else{
+      document.body.classList.add('authed');document.dispatchEvent(new Event('cm-authed'));
+      let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}if(hiddenAt&&Date.now()-hiddenAt>120000){hiddenAt=0;sb.auth.signOut().finally(()=>location.replace('/'))}});
+      /* OPR from HQ: company/macro */
+      const $=s=>document.querySelector(s);
+      const {data:docs}=await sb.from('hq_docs').select('id,data').in('collection',['company','roles']).in('id',['macro','cfo']);
+      const macro=(docs||[]).find(d=>d.id==='macro'),cfo=(docs||[]).find(d=>d.id==='cfo');
+      if(macro&&macro.data&&macro.data.opr!=null){document.dispatchEvent(new CustomEvent('cm-opr',{detail:macro.data}))}
+      const canEdit=f.is_owner||(cfo&&cfo.data&&cfo.data.uid===u.id);
+      if(canEdit){const eb=$('#oprEdit'),fm=$('#oprF');eb.hidden=false;
+        eb.onclick=()=>{fm.classList.add('show');eb.hidden=true;$('#oprR').value=($('#oprV').textContent||'').replace('%','');$('#oprD').value=new Date().toISOString().slice(0,10);$('#oprR').focus()};
+        $('#oprX').onclick=()=>{fm.classList.remove('show');eb.hidden=false};
+        fm.onsubmit=async e=>{e.preventDefault();const r=parseFloat($('#oprR').value),d=$('#oprD').value;if(!(r>=0&&r<25)||!d){$('#oprS').textContent='Enter a rate like 2.75 and a date.';return}
+          const prev=parseFloat(($('#oprV').textContent||'').replace('%',''));const data={opr:r,oprDate:d,oprPrev:isNaN(prev)?null:prev};
+          const {error}=await sb.from('hq_docs').upsert({collection:'company',id:'macro',data,updated_by:u.id,updated_at:new Date().toISOString()});
+          if(error){$('#oprS').textContent="Couldn't save: "+error.message;return}
+          document.dispatchEvent(new CustomEvent('cm-opr',{detail:data}));fm.classList.remove('show');eb.hidden=false};
+      }
+    }
+  }
+}catch(e){document.getElementById('gate').textContent="Couldn't check your sign-in. Go back to HQ and try again."}
+</script>
+</body>
+</html>
