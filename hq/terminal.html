@@ -117,6 +117,7 @@ main{padding:16px 18px 24px}
 .globe canvas{display:block}
 .gload{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px;pointer-events:none}
 .gtip{position:absolute;z-index:2;left:12px;bottom:12px;font-size:11px;color:var(--dim);pointer-events:none}
+.gsun{position:absolute;z-index:2;right:12px;bottom:12px;font-size:11px;color:var(--dim);pointer-events:none;text-align:right}
 .nlist{flex:1;min-height:0;overflow:auto}
 .nitem{display:block;padding:10px 14px;border-bottom:1px solid #1b1e24;text-decoration:none;color:var(--ink)}
 .nitem:hover{background:#191c23}
@@ -172,7 +173,7 @@ body.authed #gate{display:none}
 <main>
   <section class="view" id="v-world">
     <div class="grid c2">
-      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div id="globeGL" style="position:absolute;inset:0"></div><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
+      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div id="globeGL" style="position:absolute;inset:0"></div><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div><div class="gsun" id="gsun"></div></div></div>
       <div class="pane" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
     </div>
     <div class="note"><b>About this map.</b> Business and markets headlines from publishers' public RSS feeds (Malay Mail, Free Malaysia Today, CNA, CNBC, MarketWatch, BBC, The Guardian, Economic Times, Mint, SCMP, DW, ABC News, The National, Inquirer, VnExpress, Bangkok Post, CGTN, Nikkei Asia, Korea Times, Saudi Gazette, France 24, Premium Times, BusinessDay, Moneyweb, Daily Sabah, The Daily Star, RNZ, Agência Brasil, Antara, CNBC Indonesia), placed on the countries each headline mentions (or the publisher's country), refreshed every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Canada and a few others have no working feed yet.</div>
@@ -423,13 +424,56 @@ function wRender(){
   $('#wList').innerHTML=list.length?list.slice(0,80).map(a=>`<a class="nitem" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(a.t)}</b><span>${esc(a.d)} · ${esc(a.c)}${a.cs.join()!==a.c?' · about '+esc(a.cs.join(', ')):''} · ${esc(ago(a.s))}</span></a>`).join(''):'<div class="empty">No stories for this country right now.</div>';
   if(G){const mx=Math.max(1,...pts.map(p=>p.n));G.pointsData(pts).ringsData(pts.filter(p=>p.c==='Malaysia'||p.c===wSel))}
 }
+
+/* Day / night: real sun position, day texture blended with city lights */
+function sunLL(d=new Date()){
+  const y0=Date.UTC(d.getUTCFullYear(),0,0),doy=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-y0)/864e5;
+  const g=2*Math.PI/365*(doy-1+(d.getUTCHours()-12)/24);
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const mins=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
+  let lng=-(mins+eot-720)/4;lng=((lng+540)%360)-180;
+  return [dec*180/Math.PI,lng];
+}
+const SUN={x:1,y:0,z:0};
+function sunTick(){
+  if(!G)return;const [la,ln]=sunLL(),c=G.getCoords(la,ln,0),m=Math.hypot(c.x,c.y,c.z)||1;
+  SUN.x=c.x/m;SUN.y=c.y/m;SUN.z=c.z/m;
+  const my=(()=>{const [a,b]=CC.Malaysia||[4,102];const p=G.getCoords(a,b,0),q=Math.hypot(p.x,p.y,p.z)||1;return (p.x*SUN.x+p.y*SUN.y+p.z*SUN.z)/q})();
+  const t=new Date().toISOString().slice(11,16);
+  const g=$('#gsun');if(g)g.innerHTML=`<span style="color:#e2c07e">●</span> Live day / night · ${t} UTC<br>Malaysia: ${my>0.1?'🌞 day':my>-0.1?'🌇 dusk / dawn':'🌙 night'}`;
+}
+function dayNight(){
+  try{
+    const mat=G.globeMaterial(),day=mat.map;if(!day||mat.userData.dn)return;mat.userData.dn=1;
+    const img=new Image();img.crossOrigin='anonymous';
+    img.onload=()=>{
+      const night=new day.constructor(img);if('colorSpace' in day)night.colorSpace=day.colorSpace;night.needsUpdate=true;
+      mat.onBeforeCompile=sh=>{
+        sh.uniforms.nightTex={value:night};sh.uniforms.sunDir={value:SUN};
+        sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;')
+          .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvWN=normalize(mat3(modelMatrix)*objectNormal);');
+        const uv=sh.fragmentShader.includes('vMapUv')||/#include <uv_pars_fragment>/.test(sh.fragmentShader)?'vMapUv':'vUv';
+        sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;\nuniform sampler2D nightTex;\nuniform vec3 sunDir;')
+          .replace('#include <map_fragment>',`#ifdef USE_MAP
+  vec4 dC=texture2D(map,${uv});vec4 nC=texture2D(nightTex,${uv});
+  float k=smoothstep(-0.10,0.14,dot(normalize(vWN),normalize(sunDir)));
+  diffuseColor*=mix(nC*1.15,dC*0.72,k);
+#endif`);
+      };
+      mat.needsUpdate=true;sunTick();
+    };
+    img.src='https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg';
+    sunTick();setInterval(sunTick,60*1000);
+  }catch(e){console.warn('day/night off',e)}
+}
 async function buildWorld(){
   if(wLoaded){return}wLoaded=true;
   try{await fetchNews();wRender()}catch(e){$('#wList').innerHTML=`<div class="empty">Couldn't load news: ${esc(e.message)}</div>`}
   try{await loadScript('https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js');
     const box=$('#globe'),el=$('#globeGL'),w=box.clientWidth,h=box.clientHeight;
     G=Globe()(el).width(w).height(h).backgroundColor('rgba(0,0,0,0)')
-      .globeImageUrl('https://unpkg.com/three-globe@2.45.7/example/img/earth-night.jpg')
+      .globeImageUrl('https://unpkg.com/three-globe@2.45.7/example/img/earth-blue-marble.jpg').onGlobeReady(()=>dayNight())
       .atmosphereColor('#c9a45c').atmosphereAltitude(0.16)
       .pointLat('lat').pointLng('lng').pointColor(()=>'#e2c07e').pointAltitude(d=>0.015+Math.min(0.18,d.n/300)).pointRadius(d=>0.22+Math.min(0.6,Math.sqrt(d.n)/12))
       .pointLabel(d=>`<div style="background:#0b0c0f;border:1px solid #23262d;border-radius:6px;padding:6px 8px;font:12px 'Inter Tight',sans-serif;color:#f3f1eb"><b>${esc(d.c)}</b><br>${d.n} stories · tap to read</div>`)
