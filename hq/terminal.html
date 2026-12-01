@@ -172,10 +172,10 @@ body.authed #gate{display:none}
 <main>
   <section class="view" id="v-world">
     <div class="grid c2">
-      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">economy &amp; markets · last 24h</span></div><div class="globe" id="globe"><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
+      <div class="pane"><div class="ph">World news map<span class="r" id="wUpd">business &amp; markets</span></div><div class="globe" id="globe"><div class="gload" id="gload">Loading the globe…</div><div class="gtip">Drag to spin · scroll to zoom · tap a gold dot</div></div></div>
       <div class="pane" style="height:601px"><div class="ph"><span id="wTitle">Top headlines</span><span class="r" id="wCount"></span></div><div class="cchips" id="wChips"></div><div class="nlist" id="wList"><div class="empty">Loading news…</div></div></div>
     </div>
-    <div class="note"><b>About this map.</b> Headlines come from the <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener" style="color:var(--gold2)">GDELT Project</a> (open data), placed by the country of the publisher, refreshed about every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Some stories are general news picked up by economic keywords.</div>
+    <div class="note"><b>About this map.</b> Business and markets headlines from publishers' public RSS feeds (Malay Mail, Free Malaysia Today, CNA, CNBC, MarketWatch, BBC, The Guardian, Economic Times, Mint, SCMP, DW, ABC News, The National, Inquirer, VnExpress, Bangkok Post, CGTN), placed by the publisher's country and refreshed every 15 minutes. Tap a headline to read it on the publisher's site. Globe imagery: NASA. Japan, Indonesia and a few others have no working feed yet.</div>
   </section>
   <div class="limbar" id="limbar" hidden>⚠️ <span><b>Known limitations:</b> no Bursa Malaysia data · US stocks delayed ~15 min · world indices are CFDs · OPR updated by hand · profit/loss not automatic. <a href="#about">Read all in About →</a></span><button type="button" id="limok">Got it</button></div>
   <section class="view" id="v-my">
@@ -272,6 +272,7 @@ body.authed #gate{display:none}
       <h3>Data sources</h3>
       <ul>
         <li><b>Market data:</b> <span>TradingView's free embeddable widgets, used as TradingView allows (their branding stays visible).</span></li>
+        <li><b>World news map:</b> <span>headlines and links from publishers' public RSS feeds, refreshed every 15 minutes. Globe imagery: NASA.</span></li>
         <li><b>Company figures, holdings, watchlist, OPR:</b> <span>CM HQ (our own database).</span></li>
         <li><b>For internal use only. Not investment advice.</b></li>
       </ul>
@@ -403,10 +404,10 @@ const CC={'United States':[39.8,-98.6],'Canada':[56.1,-106.3],'Mexico':[23.6,-10
  'Pakistan':[30.4,69.3],'Afghanistan':[33.9,67.7],'India':[20.6,78.9],'Nepal':[28.4,84.1],'Bangladesh':[23.7,90.4],'Sri Lanka':[7.9,80.8],'Kazakhstan':[48,66.9],'Uzbekistan':[41.4,64.6],'China':[35.9,104.2],'Hong Kong':[22.3,114.2],'Taiwan':[23.7,121],'Japan':[36.2,138.3],'South Korea':[35.9,127.8],'North Korea':[40.3,127.5],
  'Vietnam':[14.1,108.3],'Thailand':[15.9,101],'Malaysia':[4.2,102],'Singapore':[1.35,103.8],'Indonesia':[-0.8,113.9],'Philippines':[12.9,121.8],'Cambodia':[12.6,105],'Myanmar':[21.9,96],'Brunei':[4.5,114.7],'Australia':[-25.3,133.8],'New Zealand':[-40.9,174.9]};
 let NEWS=[],wSel=null,G=null,wLoaded=false;
-const ago=s=>{const m=/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/.exec(s||'');if(!m)return'';const t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]),d=Math.max(0,Date.now()-t)/60000;return d<60?Math.round(d)+'m ago':d<1440?Math.round(d/60)+'h ago':Math.round(d/1440)+'d ago'};
+const ago=s=>{const t=Date.parse(s||'');if(isNaN(t))return'';const d=Math.max(0,Date.now()-t)/60000;return d<60?Math.round(d)+'m ago':d<1440?Math.round(d/60)+'h ago':Math.round(d/1440)+'d ago'};
 function loadScript(src){return new Promise((ok,no)=>{if(window.Globe)return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('script'));document.head.appendChild(sc)})}
 async function fetchNews(){const C=window.CM_CONFIG||{};const r=await fetch(C.SUPABASE_URL+'/functions/v1/news',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));NEWS=j.articles||[];
-  $('#wUpd').textContent='economy & markets · last 24h'+(j.updated?' · updated '+new Date(j.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')}
+  $('#wUpd').textContent='business & markets'+(j.stale?' · showing last saved':'')+(j.updated?' · updated '+new Date(j.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')}
 function wPoints(){const by={};NEWS.forEach(a=>{if(CC[a.c])(by[a.c]=by[a.c]||[]).push(a)});return Object.entries(by).map(([c,l])=>({c,n:l.length,lat:CC[c][0],lng:CC[c][1]}))}
 function wRender(){
   const pts=wPoints().sort((a,b)=>b.n-a.n),list=wSel?NEWS.filter(a=>a.c===wSel):NEWS;
