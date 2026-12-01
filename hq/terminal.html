@@ -79,6 +79,8 @@ main{padding:16px 18px 24px}
 .addf{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel2)}
 .addf input,.addf select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:16px;min-width:0;flex:1 1 90px;color:var(--ink)}
 .addf button,.mini{background:var(--gold);color:#111;border:0;border-radius:6px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:13px}
+.tbl .mini{padding:4px 8px;font-size:12px}
+.tbl td:last-child{white-space:normal;min-width:120px}
 .mini.ghost{background:none;color:var(--mute);border:1px solid var(--line)}
 .mini.warn{background:var(--dn);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -86,6 +88,31 @@ main{padding:16px 18px 24px}
 .chip button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:14px;line-height:1;padding:2px 4px}
 .chip button:hover{color:var(--dn)}
 .msgl{font-size:12px;color:var(--mute);padding:0 14px 10px;min-height:16px}
+.limbar{display:flex;gap:12px;align-items:flex-start;background:#1d1708;border:1px solid #6b5420;border-radius:10px;padding:10px 14px;font-size:13px;color:#e9dcc0}
+.limbar a{color:var(--gold2)}.limbar button{margin-left:auto;background:none;border:1px solid #6b5420;color:#e9dcc0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;flex:none}
+.shb{display:flex;gap:12px;align-items:center;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;background:#14120d;font-size:13px}
+.shb b{color:var(--gold2)}.shb .sp{margin-left:auto;font-size:12px}
+.bdg{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.bdg.ok{color:var(--up);border-color:rgba(62,207,142,.5)}.bdg.rv{color:#f2c14e;border-color:rgba(242,193,78,.5)}.bdg.no{color:var(--dn);border-color:rgba(255,92,92,.5)}
+.fig{position:relative;height:260px;margin:8px 10px 10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:#0b0c0f;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.tip b{font-family:var(--num)}
+.arow{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 14px;font-size:13px}
+.abar{position:relative;height:14px;background:#1b1e24;border-radius:3px}
+.abar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:0 4px 4px 0}
+.abar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.75}
+.arow .n{font-family:var(--num);text-align:right;font-size:12px;color:var(--mute)}
+.alegend{display:flex;gap:16px;padding:4px 14px 10px;font-size:11px;color:var(--dim)}
+.alegend i{display:inline-block;width:12px;height:8px;background:var(--gold);border-radius:2px;margin-right:5px;vertical-align:middle}
+.alegend s{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.75;margin-right:5px;vertical-align:middle}
+.tgf{display:none;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel2)}
+.tgf.show{display:flex}
+.tgf label{display:flex;flex-direction:column;font-size:11px;color:var(--dim);gap:3px;width:110px}
+.tgf input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:16px;color:var(--ink)}
+.about{padding:6px 18px 18px;max-width:900px}
+.about h3{margin:18px 0 6px;font-size:15px;color:var(--gold2)}
+.about li{margin:6px 0;color:var(--ink);line-height:1.5}.about li span{color:var(--mute)}
+@media(max-width:600px){.arow{grid-template-columns:96px minmax(0,1fr) 70px}}
 .note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mute);font-size:13px}
 .note b{color:var(--gold)}
 footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
@@ -127,14 +154,15 @@ body.authed #gate{display:none}
   <div class="clocks" id="clocks"></div>
 </header>
 <div class="tape"><div class="tv" id="w-tape"></div></div>
-<nav id="nav"><a href="#my" data-v="my">🇲🇾 Malaysia</a><a href="#us" data-v="us">🇺🇸 United States</a><a href="#global" data-v="global">🌏 Global</a><a href="#portfolio" data-v="portfolio">📁 Portfolio</a><a href="#watchlist" data-v="watchlist">⭐ Watchlist</a></nav>
+<nav id="nav"><a href="#my" data-v="my">🇲🇾 Malaysia</a><a href="#us" data-v="us">🇺🇸 United States</a><a href="#global" data-v="global">🌏 Global</a><a href="#portfolio" data-v="portfolio">📁 Portfolio</a><a href="#watchlist" data-v="watchlist">⭐ Watchlist</a><a href="#about" data-v="about">ℹ️ About</a></nav>
 
 <main>
+  <div class="limbar" id="limbar" hidden>⚠️ <span><b>Known limitations:</b> no Bursa Malaysia data · US stocks delayed ~15 min · world indices are CFDs · OPR updated by hand · profit/loss not automatic. <a href="#about">Read all in About →</a></span><button type="button" id="limok">Got it</button></div>
   <section class="view" id="v-my">
     <div class="cards">
       <div class="qc"><div class="l">USD / MYR</div><div class="w" id="q-usdmyr"></div></div>
       <div class="qc"><div class="l">Gold · RM per ounce</div><div class="w" id="q-xaumyr"></div></div>
-      <div class="qc"><div class="l">iShares MSCI Malaysia ETF · Malaysia market proxy (USD)</div><div class="w" id="q-ewm"></div></div>
+      <div class="qc"><div class="l">MSCI Malaysia ETF · market proxy (USD), not Shariah-screened</div><div class="w" id="q-ewm"></div></div>
       <div class="qc"><div class="l">OPR · Bank Negara Malaysia</div><div class="opr"><div class="v" id="oprV">—</div><div class="s" id="oprS"></div><button type="button" id="oprEdit" hidden>Update OPR</button><form class="e" id="oprF"><input id="oprR" placeholder="2.75" inputmode="decimal" aria-label="OPR rate in percent"><input id="oprD" type="date" aria-label="MPC decision date"><button class="p">Save</button><button type="button" id="oprX">Cancel</button></form></div></div>
     </div>
     <div class="grid c2">
@@ -156,7 +184,7 @@ body.authed #gate{display:none}
     </div>
     <div class="grid g2">
       <div class="pane h460"><div class="ph">Fundamental · <span id="finSym">QQQ</span><span class="r">revenue, margins, valuation</span></div><div class="pb"><div class="tv" id="w-fin"></div></div></div>
-      <div class="pane h460"><div class="ph">Watchlist US</div><div class="pb"><div class="tv" id="w-usq"></div></div></div>
+      <div class="pane h460"><div class="ph">US watchlist<span class="r">Shariah ETFs first</span></div><div class="pb"><div class="tv" id="w-usq"></div></div></div>
     </div>
   </section>
 
@@ -167,17 +195,27 @@ body.authed #gate{display:none}
       <div class="pane h460"><div class="ph">Market hours<span class="r">local time</span></div><div class="pb" style="overflow:auto"><div id="mkts" style="padding:6px 0"></div></div></div>
     </div>
     <div class="grid g2">
-      <div class="pane h460"><div class="ph">Crypto heatmap<span class="r">market cap</span></div><div class="pb"><div class="tv" id="w-crypto"></div></div></div>
+      <div class="pane h460"><div class="ph">Crypto heatmap<span class="r">market info only · Shariah views differ</span></div><div class="pb"><div class="tv" id="w-crypto"></div></div></div>
       <div class="pane h460"><div class="ph">Economic calendar<span class="r">MY · US · CN · JP · EU · SG</span></div><div class="pb"><div class="tv" id="w-cal"></div></div></div>
     </div>
     <div class="pane h420"><div class="ph">Market news<span class="r">live</span></div><div class="pb"><div class="tv" id="w-news"></div></div></div>
   </section>
   <section class="view" id="v-portfolio">
+    <div class="shb" id="pfShariah"><span><b>100% Shariah-compliant policy.</b> Every holding must be Shariah-screened before purchase.</span><span class="sp" id="pfShStat"></span></div>
     <div class="cards" id="pfCards"></div>
     <div class="grid c2">
+      <div class="pane"><div class="ph">Net worth over time<span class="r">month-end · from CM HQ ledger (USD)</span></div><div class="fig" id="nwFig"><svg id="nwSvg" role="img" aria-label="Net worth by month"></svg><div class="tip" id="nwTip"></div></div><div class="msgl" id="nwMsg"></div></div>
+      <div class="pane"><div class="ph">Allocation vs target<span class="r"><button type="button" class="mini ghost" id="tgEdit" hidden>Edit targets</button></span></div>
+        <div id="alloc"></div>
+        <div class="alegend"><span><i></i>Actual (cost basis, USD)</span><span><s></s>Target</span></div>
+        <form class="tgf" id="tgF" autocomplete="off"></form>
+        <div class="msgl" id="tgMsg"></div>
+      </div>
+    </div>
+    <div class="grid c2">
       <div class="pane"><div class="ph">Holdings<span class="r" id="pfWho">from CM HQ</span></div>
-        <div class="pb" style="flex:none"><div class="scroll" style="max-height:420px"><table class="tbl"><thead><tr><th>HOLDING</th><th>UNITS</th><th>AVG COST</th><th>INVESTED</th><th>BOUGHT</th><th></th></tr></thead><tbody id="pfRows"></tbody><tfoot id="pfFoot"></tfoot></table></div></div>
-        <form class="addf" id="pfAdd" hidden autocomplete="off"><input id="pfSym" placeholder="Symbol e.g. AMEX:VOO" required aria-label="Symbol"><input id="pfName" placeholder="Name" aria-label="Name"><input id="pfUnits" placeholder="Units" inputmode="decimal" required aria-label="Units"><input id="pfCost" placeholder="Avg cost" inputmode="decimal" required aria-label="Average cost per unit"><select id="pfCur" aria-label="Currency"><option>USD</option><option>MYR</option></select><input id="pfDate" type="date" aria-label="Date bought"><button>Add holding</button></form>
+        <div class="pb" style="flex:none"><div class="scroll" style="max-height:420px"><table class="tbl"><thead><tr><th>HOLDING</th><th>SHARIAH</th><th>UNITS</th><th>AVG COST</th><th>INVESTED</th><th>BOUGHT</th><th></th></tr></thead><tbody id="pfRows"></tbody><tfoot id="pfFoot"></tfoot></table></div></div>
+        <form class="addf" id="pfAdd" hidden autocomplete="off"><input id="pfSym" placeholder="Symbol e.g. AMEX:VOO" required aria-label="Symbol"><input id="pfName" placeholder="Name" aria-label="Name"><input id="pfUnits" placeholder="Units" inputmode="decimal" required aria-label="Units"><input id="pfCost" placeholder="Avg cost" inputmode="decimal" required aria-label="Average cost per unit"><select id="pfCur" aria-label="Currency"><option>USD</option><option>MYR</option></select><select id="pfType" aria-label="Type"></select><select id="pfSh" aria-label="Shariah status"><option value="ok">Compliant</option><option value="rv" selected>Needs review</option><option value="no">Not compliant</option></select><input id="pfDate" type="date" aria-label="Date bought"><button>Add holding</button></form>
         <div class="msgl" id="pfMsg"></div>
       </div>
       <div class="pane h460"><div class="ph">Live prices<span class="r">your holdings · TradingView</span></div><div class="pb"><div class="tv" id="w-pf"></div></div></div>
@@ -187,6 +225,36 @@ body.authed #gate{display:none}
       <div class="pane"><div class="ph">Investment money log<span class="r">income &amp; spending</span></div><div class="scroll" style="max-height:360px"><div id="pfLog"></div></div></div>
     </div>
     <div class="note"><b>How this works.</b> Company figures come straight from the CM HQ ledger (USD), using the same formulas as HQ. Holdings are entered by the CFO or CEO. Live prices are shown next to them; automatic profit and loss needs a licensed price feed and will be added with it.</div>
+  </section>
+
+  <section class="view" id="v-about">
+    <div class="pane"><div class="about">
+      <h3>Known limitations</h3>
+      <ul>
+        <li><b>No Bursa Malaysia data.</b> <span>KLCI, Malaysian stocks and a Bursa heatmap need a data licence from Bursa or a licensed vendor. The Malaysia tab uses the MSCI Malaysia ETF (EWM) as a market proxy until then.</span></li>
+        <li><b>US stocks and ETFs are delayed ~15 minutes.</b> <span>This is the exchanges' licensing rule for free data. Fine for long-term investing, not for trading.</span></li>
+        <li><b>World indices are CFDs.</b> <span>Values track the real indices closely but are not the official index levels. Shown for information only.</span></li>
+        <li><b>Profit and loss is not automatic.</b> <span>Live prices are shown next to holdings, but the terminal cannot read them to calculate gains. A licensed price feed will add this.</span></li>
+        <li><b>Portfolio totals use one USD/MYR rate set by the CFO.</b> <span>It is not live. Update it when needed in Portfolio → Allocation → Edit targets.</span></li>
+        <li><b>OPR is updated by hand.</b> <span>The CFO or CEO updates it after each Bank Negara MPC decision.</span></li>
+        <li><b>The team watchlist can be edited by any founder.</b> <span>There is no change history yet.</span></li>
+        <li><b>HQ signs you out after 2 minutes away.</b> <span>Switching apps on a phone may ask you to sign in again.</span></li>
+        <li><b>Depends on TradingView widgets.</b> <span>If TradingView changes a widget, a panel may go blank until we fix it.</span></li>
+      </ul>
+      <h3>Shariah policy</h3>
+      <ul>
+        <li><b>Capital Malaya invests 100% Shariah-compliant.</b> <span>Every holding must be Shariah-screened before it is bought. Mark each holding's status in Portfolio; anything not "Compliant" is flagged.</span></li>
+        <li><b>Market information is not an investment list.</b> <span>Some panels show conventional instruments for awareness only: index CFDs, interest rates (OPR, Fed, bond yields), conventional stocks in heatmaps, and crypto. CFDs and interest-bearing products are not Shariah-compliant investments.</span></li>
+        <li><b>Shariah ETFs are listed first</b> <span>(SPUS, HLAL, UMMA, SPWO, SPTE, SPSK sukuk, SPRE REIT). Shariah status of individual stocks such as the Mag 7 changes over time: screen them with a recognised Shariah screener before investing.</span></li>
+        <li><b>This terminal is a tool, not a fatwa.</b> <span>For doubtful cases, refer to a qualified Shariah adviser.</span></li>
+      </ul>
+      <h3>Data sources</h3>
+      <ul>
+        <li><b>Market data:</b> <span>TradingView's free embeddable widgets, used as TradingView allows (their branding stays visible).</span></li>
+        <li><b>Company figures, holdings, watchlist, OPR:</b> <span>CM HQ (our own database).</span></li>
+        <li><b>For internal use only. Not investment advice.</b></li>
+      </ul>
+    </div></div>
   </section>
 
   <section class="view" id="v-watchlist">
@@ -281,10 +349,9 @@ function build(v){if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist')
       {name:'Regional indices (CFD)',symbols:[{name:'OANDA:SG30SGD',displayName:'Singapore 30'},{name:'OANDA:HK33HKD',displayName:'Hong Kong 33'},{name:'OANDA:CN50USD',displayName:'China A50'},{name:'OANDA:JP225USD',displayName:'Japan 225'}]}]})}
   if(v==='us'){$('#usCards').innerHTML=USQ.map(([s,l],i)=>`<div class="qc"><div class="l">${l}</div><div class="w" id="uq${i}"></div></div>`).join('');USQ.forEach(([s],i)=>quote('#uq'+i,s));
     usHeat();usChart();tv($('#w-usq'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[
-    {name:'Mag 7',symbols:[{name:'NASDAQ:AAPL'},{name:'NASDAQ:MSFT'},{name:'NASDAQ:NVDA'},{name:'NASDAQ:GOOGL'},{name:'NASDAQ:AMZN'},{name:'NASDAQ:META'},{name:'NASDAQ:TSLA'}]},
-    {name:'Shariah ETFs',symbols:[{name:'AMEX:SPUS',displayName:'SP Funds S&P 500 Sharia'},{name:'NASDAQ:HLAL',displayName:'Wahed FTSE USA Shariah'},{name:'NASDAQ:UMMA',displayName:'Wahed Dow Jones Islamic World'},{name:'AMEX:SPSK',displayName:'SP Funds Global Sukuk'}]},
-    {name:'Core ETFs',symbols:[{name:'AMEX:VOO',displayName:'Vanguard S&P 500'},{name:'NASDAQ:QQQ',displayName:'Invesco QQQ'},{name:'AMEX:VTI',displayName:'Vanguard Total Market'},{name:'AMEX:SCHD',displayName:'Schwab Dividend'},{name:'AMEX:GLD',displayName:'SPDR Gold'}]},
-    {name:'Others',symbols:[{name:'NYSE:BRK.B'},{name:'NYSE:JPM'},{name:'NYSE:V'},{name:'NASDAQ:AVGO'},{name:'NYSE:LLY'},{name:'NASDAQ:COST'}]}]})}
+    {name:'Shariah ETFs',symbols:[{name:'AMEX:SPUS',displayName:'SP Funds S&P 500 Sharia'},{name:'NASDAQ:HLAL',displayName:'Wahed FTSE USA Shariah'},{name:'NASDAQ:UMMA',displayName:'Wahed Dow Jones Islamic World'},{name:'AMEX:SPWO',displayName:'SP Funds World ex-US Sharia'},{name:'AMEX:SPTE',displayName:'SP Funds Technology Sharia'}]},
+    {name:'Sukuk & REIT (Shariah)',symbols:[{name:'AMEX:SPSK',displayName:'SP Funds Global Sukuk'},{name:'AMEX:SPRE',displayName:'SP Funds Global REIT Sharia'}]},
+    {name:'Mag 7 · screen before investing',symbols:[{name:'NASDAQ:AAPL'},{name:'NASDAQ:MSFT'},{name:'NASDAQ:NVDA'},{name:'NASDAQ:GOOGL'},{name:'NASDAQ:AMZN'},{name:'NASDAQ:META'},{name:'NASDAQ:TSLA'}]}]})}
   if(v==='global'){
     tv($('#w-gidx'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Asia',symbols:[{name:'OANDA:JP225USD',displayName:'Japan 225'},{name:'OANDA:HK33HKD',displayName:'Hong Kong 33'},{name:'OANDA:CN50USD',displayName:'China A50'},{name:'OANDA:SG30SGD',displayName:'Singapore 30'},{name:'OANDA:AU200AUD',displayName:'Australia 200'}]},
       {name:'Europe',symbols:[{name:'OANDA:UK100GBP',displayName:'UK 100'},{name:'OANDA:DE30EUR',displayName:'Germany 40'},{name:'OANDA:FR40EUR',displayName:'France 40'}]},
@@ -297,7 +364,7 @@ function build(v){if(v==='portfolio'){loadPortfolio();return}if(v==='watchlist')
 }
 
 /* ---------- tabs & search ---------- */
-function show(v){if(!['my','us','global','portfolio','watchlist'].includes(v))v='my';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));build(v);store.set('tab',v)}
+function show(v){if(!['my','us','global','portfolio','watchlist','about'].includes(v))v='my';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));build(v);store.set('tab',v)}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function run(raw){const u=raw.trim().toUpperCase();if(!u)return;
   if(['MY','MALAYSIA'].includes(u)){location.hash='my';return}if(u==='US'){location.hash='us';return}if(['GLOBAL','DUNIA'].includes(u)){location.hash='global';return}
@@ -315,15 +382,21 @@ const sum=(a,f=()=>true)=>(a||[]).filter(f).reduce((t,x)=>t+(+x.a||0),0);
 const dmy=d=>{const x=new Date((d||'')+'T00:00:00');return isNaN(x)?(d||'—'):x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 async function getDocs(ids){const {data,error}=await window.cmHQ.sb.from('hq_docs').select('id,data').eq('collection','company').in('id',ids);if(error)throw error;const o={};(data||[]).forEach(r=>o[r.id]=r.data||{});return o}
 async function putDoc(id,data){const {error}=await window.cmHQ.sb.from('hq_docs').upsert({collection:'company',id,data,updated_by:window.cmHQ.uid,updated_at:new Date().toISOString()});if(error)throw error}
-let PF={holdings:[]},pfConfirm=null,pfEdit=null;
+let PF={holdings:[]},pfConfirm=null,pfEdit=null,LEDGER={};
+const TYPES=['Shariah equity ETF','Sukuk','Shariah REIT','Shariah stock','Gold','Cash','Other'];
+const SH={ok:['Compliant','ok'],rv:['Needs review','rv'],no:['Not compliant','no']};
+$('#pfType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+const fxRate=()=>+(PF.fx&&PF.fx.usdmyr)||4.12;
+const toUsd=h=>h.units*h.cost/(h.cur==='MYR'?fxRate():1);
+async function savePF(mut){const cur=(await getDocs(['portfolio'])).portfolio||{};const next={holdings:[],...cur};next.holdings=Array.isArray(next.holdings)?next.holdings:[];mut(next);await putDoc('portfolio',next);return next}
 async function loadPortfolio(){
   const H=window.cmHQ;if(!H)return;
-  try{const d=await getDocs(['main','portfolio']);const m=d.main||{};PF=d.portfolio&&Array.isArray(d.portfolio.holdings)?d.portfolio:{holdings:[]};
+  try{const d=await getDocs(['main','portfolio']);const m=d.main||{};LEDGER=m;PF=d.portfolio||{};PF.holdings=Array.isArray(PF.holdings)?PF.holdings:[];
     const capital=0.6*sum(m.payouts)+sum(m.iinc)+sum(m.binc)-sum(m.spend),worth=capital+sum(m.assets)-sum(m.liabs);
     const inc=sum(m.iinc),spentInv=sum(m.spend,x=>x.s==='inv');
     const card=(l,v,s)=>`<div class="stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
     $('#pfCards').innerHTML=card('Company capital',usd(capital),'60% of payouts + income − spending')+card('Net worth',usd(worth),'capital + assets − liabilities')+card('Investment income',usd(inc),(m.iinc||[]).length+' entries')+card('Spent on investing',usd(spentInv),'spending tagged Investment');
-    renderHoldings(H);
+    renderHoldings(H);drawNW();renderAlloc(H);
     const proj=(m.proj||[]).filter(x=>x.s==='trd'&&x.sub==='i');
     $('#pfProj').innerHTML=proj.length?`<table class="tbl"><thead><tr><th>PROJECT</th><th>STATUS</th></tr></thead><tbody>${proj.map(p=>`<tr><td>${esc(p.t||p.n||'Untitled')}<small>${esc(p.d?dmy(p.d):'')}</small></td><td>${['Idea','Planned','In progress','Done'][+p.st]||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No investment projects yet. The CFO adds them in HQ → Trading &amp; Investment.</div>';
     const log=[...(m.iinc||[]).map(x=>({...x,k:'in'})),...(m.spend||[]).filter(x=>x.s==='inv').map(x=>({...x,k:'out'}))].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
@@ -332,35 +405,88 @@ async function loadPortfolio(){
 }
 function renderHoldings(H){
   const can=H.canEditMoney,L=PF.holdings||[];$('#pfAdd').hidden=!can;$('#pfWho').textContent=can?'you can edit':'edited by the CFO';
+  const cnt={ok:0,rv:0,no:0};L.forEach(h=>cnt[h.sh||'rv']++);
+  $('#pfShStat').innerHTML=!L.length?'<span class="bdg">no holdings yet</span>':cnt.no||cnt.rv?`${cnt.no?`<span class="bdg no">${cnt.no} not compliant</span> `:''}${cnt.rv?`<span class="bdg rv">${cnt.rv} need review</span> `:''}<span class="bdg ok">${cnt.ok} compliant</span>`:`<span class="bdg ok">✓ all ${cnt.ok} holdings compliant</span>`;
   const ein='style="width:100%;min-width:70px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:16px;color:var(--ink)"';
-  $('#pfRows').innerHTML=L.length?L.map(h=>pfEdit===h.id&&can?`<tr data-row="${esc(h.id)}"><td><b>${esc(h.sym)}</b><input data-f="name" value="${esc(h.name||'')}" placeholder="Name" aria-label="Name" ${ein}></td><td><input data-f="units" value="${esc(h.units)}" inputmode="decimal" aria-label="Units" ${ein}></td><td><input data-f="cost" value="${esc(h.cost)}" inputmode="decimal" aria-label="Average cost" ${ein}><select data-f="cur" aria-label="Currency" ${ein}><option${h.cur==='USD'?' selected':''}>USD</option><option${h.cur==='MYR'?' selected':''}>MYR</option></select></td><td></td><td><input data-f="d" type="date" value="${esc(h.d||'')}" aria-label="Date bought" ${ein}></td><td><button type="button" class="mini" data-save="${esc(h.id)}">Save</button> <button type="button" class="mini ghost" data-cancel>Cancel</button></td></tr>`
-    :`<tr><td><b>${esc(h.sym)}</b><small>${esc(h.name||'')}</small></td><td style="font-family:var(--num)">${num(h.units,4).replace(/\.?0+$/,'')}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.cost)}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.units*h.cost)}</td><td>${esc(dmy(h.d))}</td><td>${can?`<button type="button" class="mini ghost" data-edit="${esc(h.id)}">Edit</button> <button type="button" class="mini ${pfConfirm===h.id?'warn':'ghost'}" data-del="${esc(h.id)}">${pfConfirm===h.id?'Confirm':'Remove'}</button>`:''}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No holdings yet.${can?' Add the first one below.':''}</td></tr>`;
+  const opt=(list,v)=>list.map(([val,lab])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(lab)}</option>`).join('');
+  $('#pfRows').innerHTML=L.length?L.map(h=>{const st=SH[h.sh||'rv'];return pfEdit===h.id&&can?`<tr data-row="${esc(h.id)}"><td><b>${esc(h.sym)}</b><input data-f="name" value="${esc(h.name||'')}" placeholder="Name" aria-label="Name" ${ein}><select data-f="type" aria-label="Type" ${ein}>${opt(TYPES.map(t=>[t,t]),h.type||'Other')}</select></td><td><select data-f="sh" aria-label="Shariah status" ${ein}>${opt(Object.entries(SH).map(([k,v])=>[k,v[0]]),h.sh||'rv')}</select></td><td><input data-f="units" value="${esc(h.units)}" inputmode="decimal" aria-label="Units" ${ein}></td><td><input data-f="cost" value="${esc(h.cost)}" inputmode="decimal" aria-label="Average cost" ${ein}><select data-f="cur" aria-label="Currency" ${ein}>${opt([['USD','USD'],['MYR','MYR']],h.cur)}</select></td><td></td><td><input data-f="d" type="date" value="${esc(h.d||'')}" aria-label="Date bought" ${ein}></td><td><button type="button" class="mini" data-save="${esc(h.id)}">Save</button> <button type="button" class="mini ghost" data-cancel>Cancel</button></td></tr>`
+    :`<tr><td><b>${esc(h.sym)}</b><small>${esc(h.name||'')}${h.type?' · '+esc(h.type):''}</small></td><td><span class="bdg ${st[1]}">${st[0]}</span></td><td style="font-family:var(--num)">${num(h.units,4).replace(/\.?0+$/,'')}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.cost)}</td><td style="font-family:var(--num)">${esc(h.cur)} ${num(h.units*h.cost)}</td><td>${esc(dmy(h.d))}</td><td>${can?`<button type="button" class="mini ghost" data-edit="${esc(h.id)}">Edit</button> <button type="button" class="mini ${pfConfirm===h.id?'warn':'ghost'}" data-del="${esc(h.id)}">${pfConfirm===h.id?'Confirm':'Remove'}</button>`:''}</td></tr>`}).join(''):`<tr><td colspan="7" class="empty">No holdings yet.${can?' Add the first one below.':''}</td></tr>`;
   const by={};L.forEach(h=>by[h.cur]=(by[h.cur]||0)+h.units*h.cost);
-  $('#pfFoot').innerHTML=L.length?`<tr><td>Total invested</td><td></td><td></td><td style="font-family:var(--num)">${Object.entries(by).map(([c,v])=>esc(c)+' '+num(v)).join('<br>')}</td><td></td><td></td></tr>`:'';
+  $('#pfFoot').innerHTML=L.length?`<tr><td>Total invested</td><td></td><td></td><td></td><td style="font-family:var(--num)">${Object.entries(by).map(([c,v])=>esc(c)+' '+num(v)).join('<br>')}</td><td></td><td></td></tr>`:'';
   const syms=[...new Set(L.map(h=>h.sym))];
   if(syms.length)tv($('#w-pf'),'market-quotes',{isTransparent:false,showSymbolLogo:true,symbolsGroups:[{name:'Holdings',symbols:syms.map(s=>({name:s}))}]});else $('#w-pf').innerHTML='<div class="empty">Live prices appear here once holdings are added.</div>';
 }
+/* ---- net worth by month, rebuilt from dated HQ ledger entries ---- */
+function nwSeries(m){
+  const keys=['payouts','iinc','binc','spend','assets','liabs'],all=keys.flatMap(k=>(m[k]||[]).map(x=>({...x,k}))).filter(x=>x.d);
+  const startS=m.start||(all.map(x=>x.d).sort()[0])||new Date().toISOString().slice(0,10);
+  const s0=new Date(startS+'T00:00:00'),now=new Date();const out=[];
+  for(let y=s0.getFullYear(),mo=s0.getMonth();y<now.getFullYear()||(y===now.getFullYear()&&mo<=now.getMonth());mo++){if(mo>11){mo=0;y++}
+    const end=new Date(y,mo+1,0),endS=`${end.getFullYear()}-${String(end.getMonth()+1).padStart(2,'0')}-${String(end.getDate()).padStart(2,'0')}`;
+    const upto=k=>sum((m[k]||[]).filter(x=>!x.d||x.d<=endS));
+    const cap=0.6*upto('payouts')+upto('iinc')+upto('binc')-upto('spend');out.push({t:end,label:end.toLocaleDateString('en-GB',{month:'short',year:'numeric'}),v:cap+upto('assets')-upto('liabs')})}
+  return out}
+function drawNW(){
+  const svg=$('#nwSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pts=nwSeries(LEDGER);
+  $('#nwMsg').textContent=pts.length<2?'The line grows as months pass. Each point is the month-end net worth.':'';
+  const vs=pts.map(p=>p.v),lo=Math.min(0,...vs),hi=Math.max(0,...vs),pad=(hi-lo)*.12||10,y0=lo-pad,y1=hi+pad;
+  const L=52,R=12,T=10,B=24,X=i=>pts.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(pts.length-1),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  const rawStep=(y1-y0)/3,mag=Math.pow(10,Math.floor(Math.log10(rawStep||1))),stp=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=rawStep)||mag*10;const ticks=[];for(let t=Math.ceil(y0/stp)*stp;t<=y1;t+=stp)ticks.push(t);
+  let g=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1f2228"/><text x="${L-8}" y="${Y(t)+4}" fill="#6f727a" font-size="11" text-anchor="end" font-family="IBM Plex Mono">${t<0?'-':''}$${Math.abs(t)>=1000?(Math.abs(t)/1000).toFixed(Math.abs(t)%1000?1:0)+'k':Math.abs(t).toFixed(0)}</text>`).join('');
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a3d45"/>`;
+  const step=Math.max(1,Math.ceil(pts.length/(W<520?3:6)));
+  g+=pts.map((p,i)=>i%step===0||i===pts.length-1?`<text x="${X(i)}" y="${H-6}" fill="#6f727a" font-size="11" text-anchor="${pts.length>1&&i===0?'start':pts.length>1&&i===pts.length-1?'end':'middle'}">${esc(p.label)}</text>`:'').join('');
+  if(pts.length>1)g+=`<polyline points="${pts.map((p,i)=>X(i)+','+Y(p.v)).join(' ')}" fill="none" stroke="#c9a45c" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===pts.length-1?4.5:3}" fill="#c9a45c" stroke="#14161c" stroke-width="2"/>`).join('');
+  g+=`<line id="nwX" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#6f727a" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="nwHit"/>`;
+  svg.innerHTML=g;const tip=$('#nwTip'),hit=$('#nwHit'),xl=$('#nwX');
+  const move=e=>{const r=svg.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let i=pts.length<2?0:Math.round((x-L)/((W-L-R)/(pts.length-1)));i=Math.max(0,Math.min(pts.length-1,i));
+    xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));xl.setAttribute('visibility','visible');tip.style.display='block';tip.style.left=Math.max(60,Math.min(W-60,X(i)))+'px';tip.style.top=Y(pts[i].v)+'px';tip.innerHTML=`${esc(pts[i].label)}<br><b>${usd(pts[i].v)}</b>`};
+  hit.addEventListener('mousemove',move);hit.addEventListener('touchstart',move,{passive:true});hit.addEventListener('mouseleave',()=>{tip.style.display='none';xl.setAttribute('visibility','hidden')});
+}
+const nwRO=new ResizeObserver(()=>{if((document.querySelector('.view.on')||{}).id==='v-portfolio')drawNW()});nwRO.observe($('#nwFig'));
+/* ---- allocation by type vs CFO targets ---- */
+function renderAlloc(H){
+  const L=PF.holdings||[],tg=PF.targets||{},tot=L.reduce((t,h)=>t+toUsd(h),0);
+  const by={};L.forEach(h=>{const k=h.type||'Other';by[k]=(by[k]||0)+toUsd(h)});
+  const rows=TYPES.filter(t=>by[t]||tg[t]);
+  $('#alloc').innerHTML=!rows.length?'<div class="empty">Add holdings (with a type) and set targets to compare.</div>':rows.map(t=>{const a=tot?by[t]/tot*100||0:0,g=+tg[t]||0,df=a-g;
+    return `<div class="arow"><span>${esc(t)}</span><div class="abar" title="${esc(t)}: ${a.toFixed(1)}% actual, ${g}% target"><i style="width:${Math.min(100,a)}%"></i>${g?`<s style="left:calc(${Math.min(100,g)}% - 1px)"></s>`:''}</div><span class="n">${a.toFixed(0)}% / ${g}%<br><span class="${Math.abs(df)<2?'':df>0?'up':'dn'}">${g?(df>0?'+':'')+df.toFixed(0)+' pts':'no target'}</span></span></div>`}).join('')+(tot?`<div class="arow" style="color:var(--dim)"><span>Total</span><span>${usd(tot)} at USD/MYR ${fxRate().toFixed(4)}</span><span></span></div>`:'');
+  const sumT=TYPES.reduce((t,k)=>t+(+tg[k]||0),0);
+  $('#tgEdit').hidden=!H.canEditMoney;
+  $('#tgF').innerHTML=TYPES.map(t=>`<label>${esc(t)} %<input data-t="${esc(t)}" value="${esc(tg[t]??'')}" inputmode="decimal"></label>`).join('')+`<label>USD/MYR rate<input id="fxIn" value="${fxRate()}" inputmode="decimal"></label><div style="display:flex;gap:6px;align-items:flex-end"><button class="mini">Save targets</button><button type="button" class="mini ghost" id="tgX">Cancel</button></div>`;
+  $('#tgMsg').textContent=sumT&&Math.abs(sumT-100)>0.5?`Targets add up to ${sumT}% (should be 100%).`:'';
+}
+$('#tgEdit').addEventListener('click',()=>$('#tgF').classList.add('show'));
+$('#tgF').addEventListener('click',e=>{if(e.target.id==='tgX')$('#tgF').classList.remove('show')});
+$('#tgF').addEventListener('submit',async e=>{e.preventDefault();const H=window.cmHQ;if(!H||!H.canEditMoney)return;
+  const t={};document.querySelectorAll('#tgF [data-t]').forEach(i=>{const v=parseFloat(i.value);if(v>0)t[i.dataset.t]=v});const fx=parseFloat($('#fxIn').value);
+  const total=Object.values(t).reduce((a,b)=>a+b,0);if(total&&Math.abs(total-100)>0.5){$('#tgMsg').textContent=`Targets add up to ${total}%. Make them 100%.`;return}
+  if(!(fx>1&&fx<20)){$('#tgMsg').textContent='Enter a USD/MYR rate like 4.12.';return}
+  $('#tgMsg').textContent='Saving…';try{await savePF(n=>{n.targets=t;n.fx={usdmyr:fx,d:new Date().toISOString().slice(0,10)}});$('#tgF').classList.remove('show');$('#tgMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#tgMsg').textContent="Couldn't save: "+err.message}});
 $('#pfAdd').addEventListener('submit',async e=>{e.preventDefault();const H=window.cmHQ;if(!H||!H.canEditMoney)return;
   const sym=$('#pfSym').value.trim().toUpperCase(),units=parseFloat($('#pfUnits').value),cost=parseFloat($('#pfCost').value);
   if(!sym||!(units>0)||!(cost>=0)){$('#pfMsg').textContent='Enter a symbol, units and average cost.';return}
   $('#pfMsg').textContent='Saving…';
-  try{const cur=(await getDocs(['portfolio'])).portfolio;const hs=cur&&Array.isArray(cur.holdings)?cur.holdings:[];
-    hs.push({id:'h'+Date.now(),sym,name:$('#pfName').value.trim(),units,cost,cur:$('#pfCur').value,d:$('#pfDate').value||new Date().toISOString().slice(0,10)});
-    await putDoc('portfolio',{holdings:hs});e.target.reset();$('#pfMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}});
+  try{await savePF(n=>n.holdings.push({id:'h'+Date.now(),sym,name:$('#pfName').value.trim(),units,cost,cur:$('#pfCur').value,type:$('#pfType').value,sh:$('#pfSh').value,d:$('#pfDate').value||new Date().toISOString().slice(0,10)}));
+    e.target.reset();$('#pfMsg').textContent=$('#pfSh').value==='ok'?'Saved.':'Saved. This holding is flagged until it is marked Shariah-compliant.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}});
 $('#pfRows').addEventListener('click',async e=>{
   const eb=e.target.closest('[data-edit]');if(eb){pfEdit=eb.dataset.edit;pfConfirm=null;renderHoldings(window.cmHQ);return}
   if(e.target.closest('[data-cancel]')){pfEdit=null;renderHoldings(window.cmHQ);return}
-  const sb2=e.target.closest('[data-save]');if(sb2){const id=sb2.dataset.save,row=sb2.closest('tr'),g=f=>row.querySelector(`[data-f="${f}"]`).value;
+  const sv=e.target.closest('[data-save]');if(sv){const id=sv.dataset.save,row=sv.closest('tr'),g=f=>row.querySelector(`[data-f="${f}"]`).value;
     const units=parseFloat(g('units')),cost=parseFloat(g('cost'));if(!(units>0)||!(cost>=0)){$('#pfMsg').textContent='Units must be above 0 and cost 0 or more.';return}
     $('#pfMsg').textContent='Saving…';
-    try{const cur=(await getDocs(['portfolio'])).portfolio||{holdings:[]};const hs=(cur.holdings||[]).map(h=>h.id===id?{...h,name:g('name').trim(),units,cost,cur:g('cur'),d:g('d')||h.d}:h);
-      await putDoc('portfolio',{holdings:hs});pfEdit=null;$('#pfMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}return}
+    try{await savePF(n=>{n.holdings=n.holdings.map(h=>h.id===id?{...h,name:g('name').trim(),type:g('type'),sh:g('sh'),units,cost,cur:g('cur'),d:g('d')||h.d}:h)});pfEdit=null;$('#pfMsg').textContent='Saved.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't save: "+err.message}return}
   const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
   if(pfConfirm!==id){pfConfirm=id;renderHoldings(window.cmHQ);return}
   pfConfirm=null;$('#pfMsg').textContent='Removing…';
-  try{const cur=(await getDocs(['portfolio'])).portfolio||{holdings:[]};await putDoc('portfolio',{holdings:(cur.holdings||[]).filter(h=>h.id!==id)});$('#pfMsg').textContent='Removed.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't remove: "+err.message}});
+  try{await savePF(n=>{n.holdings=n.holdings.filter(h=>h.id!==id)});$('#pfMsg').textContent='Removed.';loadPortfolio()}catch(err){$('#pfMsg').textContent="Couldn't remove: "+err.message}});
 
-const WL_DEFAULT=[{sym:'AMEX:VOO',name:'Vanguard S&P 500'},{sym:'NASDAQ:QQQ',name:'Invesco QQQ'},{sym:'AMEX:SPUS',name:'S&P 500 Sharia'},{sym:'AMEX:EWM',name:'MSCI Malaysia'},{sym:'OANDA:XAUUSD',name:'Gold'}];
+/* ---- known-limitations banner (per browser, dismissible) ---- */
+{const lb=$('#limbar');let seen=false;try{seen=localStorage.getItem('cmi.lim1')==='1'}catch(e){}lb.hidden=seen;
+ $('#limok').addEventListener('click',()=>{lb.hidden=true;try{localStorage.setItem('cmi.lim1','1')}catch(e){}})}
+
+const WL_DEFAULT=[{sym:'AMEX:SPUS',name:'S&P 500 Sharia'},{sym:'NASDAQ:HLAL',name:'FTSE USA Shariah'},{sym:'NASDAQ:UMMA',name:'DJ Islamic World'},{sym:'AMEX:SPSK',name:'Global Sukuk'},{sym:'AMEX:SPRE',name:'Global REIT Sharia'},{sym:'OANDA:XAUUSD',name:'Gold (spot)'}];
 let WL=[];
 async function loadWatchlist(){
   try{const d=(await getDocs(['watchlist'])).watchlist;WL=d&&Array.isArray(d.items)?d.items:WL_DEFAULT.slice();renderWatchlist()}catch(e){$('#wlMsg').textContent="Couldn't load: "+e.message}
