@@ -783,7 +783,7 @@ const setWk=()=>{const d=new Date(today+"T00:00");d.setDate(d.getDate()-d.getDay
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const longDate=k=>new Date(k+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const money=v=>((Number(v)||0)<0?"-":"")+"RM "+Math.abs(Number(v)||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+const money=v=>{const n=Math.abs(Number(v)||0),d=Math.round(n*100)%100?2:0;return((Number(v)||0)<0?"-":"")+"RM "+n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})};
 const back=i=>{const d=new Date(today+"T00:00");d.setDate(d.getDate()-i);return ymd(d)};
 const D={ceo:null,cfo:null,coo:null,co:null,up:null,nt:null};
 const nts=()=>{const n=D.nt=D.nt||{};n.items=n.items||[];if(n.meet===undefined)n.meet=null;return n};
