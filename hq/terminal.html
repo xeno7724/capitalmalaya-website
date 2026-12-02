@@ -240,10 +240,10 @@ body.authed #gate{display:none}
     <div class="shb" id="pfShariah"><span><b>100% Shariah-compliant policy.</b> Every holding must be Shariah-screened before purchase.</span><span class="sp" id="pfShStat"></span></div>
     <div class="cards" id="pfCards"></div>
     <div class="grid c2">
-      <div class="pane"><div class="ph">Net worth over time<span class="r">month-end · from CM HQ ledger (USD)</span></div><div class="fig" id="nwFig"><svg id="nwSvg" role="img" aria-label="Net worth by month"></svg><div class="tip" id="nwTip"></div></div><div class="msgl" id="nwMsg"></div></div>
+      <div class="pane"><div class="ph">Net worth over time<span class="r">month-end · from CM HQ ledger (RM)</span></div><div class="fig" id="nwFig"><svg id="nwSvg" role="img" aria-label="Net worth by month"></svg><div class="tip" id="nwTip"></div></div><div class="msgl" id="nwMsg"></div></div>
       <div class="pane"><div class="ph">Allocation vs target<span class="r"><button type="button" class="mini ghost" id="tgEdit" hidden>Edit targets</button></span></div>
         <div id="alloc"></div>
-        <div class="alegend"><span><i></i>Actual (cost basis, USD)</span><span><s></s>Target</span></div>
+        <div class="alegend"><span><i></i>Actual (cost basis, RM)</span><span><s></s>Target</span></div>
         <form class="tgf" id="tgF" autocomplete="off"></form>
         <div class="msgl" id="tgMsg"></div>
       </div>
@@ -251,7 +251,7 @@ body.authed #gate{display:none}
     <div class="grid c2">
       <div class="pane"><div class="ph">Holdings<span class="r" id="pfWho">from CM HQ</span></div>
         <div class="pb" style="flex:none"><div class="scroll" style="max-height:420px"><table class="tbl"><thead><tr><th>HOLDING</th><th>SHARIAH</th><th>UNITS</th><th>AVG COST</th><th>INVESTED</th><th>BOUGHT</th><th></th></tr></thead><tbody id="pfRows"></tbody><tfoot id="pfFoot"></tfoot></table></div></div>
-        <form class="addf" id="pfAdd" hidden autocomplete="off"><input id="pfSym" placeholder="Symbol e.g. AMEX:VOO" required aria-label="Symbol"><input id="pfName" placeholder="Name" aria-label="Name"><input id="pfUnits" placeholder="Units" inputmode="decimal" required aria-label="Units"><input id="pfCost" placeholder="Avg cost" inputmode="decimal" required aria-label="Average cost per unit"><select id="pfCur" aria-label="Currency"><option>USD</option><option>MYR</option></select><select id="pfType" aria-label="Type"></select><select id="pfSh" aria-label="Shariah status"><option value="ok">Compliant</option><option value="rv" selected>Needs review</option><option value="no">Not compliant</option></select><input id="pfDate" type="date" aria-label="Date bought"><button>Add holding</button></form>
+        <form class="addf" id="pfAdd" hidden autocomplete="off"><input id="pfSym" placeholder="Symbol e.g. AMEX:VOO" required aria-label="Symbol"><input id="pfName" placeholder="Name" aria-label="Name"><input id="pfUnits" placeholder="Units" inputmode="decimal" required aria-label="Units"><input id="pfCost" placeholder="Avg cost" inputmode="decimal" required aria-label="Average cost per unit"><select id="pfCur" aria-label="Currency"><option>MYR</option><option>USD</option></select><select id="pfType" aria-label="Type"></select><select id="pfSh" aria-label="Shariah status"><option value="ok">Compliant</option><option value="rv" selected>Needs review</option><option value="no">Not compliant</option></select><input id="pfDate" type="date" aria-label="Date bought"><button>Add holding</button></form>
         <div class="msgl" id="pfMsg"></div>
       </div>
       <div class="pane h460"><div class="ph">Live prices<span class="r">your holdings · TradingView</span></div><div class="pb"><div class="tv" id="w-pf"></div></div></div>
@@ -260,7 +260,7 @@ body.authed #gate{display:none}
       <div class="pane"><div class="ph">Investment projects<span class="r">from CM HQ</span></div><div id="pfProj"></div></div>
       <div class="pane"><div class="ph">Investment money log<span class="r">income &amp; spending</span></div><div class="scroll" style="max-height:360px"><div id="pfLog"></div></div></div>
     </div>
-    <div class="note"><b>How this works.</b> Company figures come straight from the CM HQ ledger (USD), using the same formulas as HQ. Holdings are entered by the CFO or CEO. Live prices are shown next to them; automatic profit and loss needs a licensed price feed and will be added with it.</div>
+    <div class="note"><b>How this works.</b> Company figures come straight from the CM HQ ledger (RM), using the same formulas as HQ. Holdings are entered by the CFO or CEO. Live prices are shown next to them; automatic profit and loss needs a licensed price feed and will be added with it.</div>
   </section>
 
   <section class="view" id="v-about">
@@ -523,7 +523,7 @@ $('#wChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');i
 
 /* ---------- Portfolio & Watchlist: CM HQ data (hq_docs) ---------- */
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const usd=v=>(v<0?'-$':'$')+Math.abs(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd=v=>(v<0?'-RM ':'RM ')+Math.abs(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=(v,d=2)=>Number(v||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sum=(a,f=()=>true)=>(a||[]).filter(f).reduce((t,x)=>t+(+x.a||0),0);
 const dmy=d=>{const x=new Date((d||'')+'T00:00:00');return isNaN(x)?(d||'—'):x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
@@ -534,7 +534,7 @@ const TYPES=['Shariah equity ETF','Sukuk','Shariah REIT','Shariah stock','Gold',
 const SH={ok:['Compliant','ok'],rv:['Needs review','rv'],no:['Not compliant','no']};
 $('#pfType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
 const fxRate=()=>+(PF.fx&&PF.fx.usdmyr)||4.12;
-const toUsd=h=>h.units*h.cost/(h.cur==='MYR'?fxRate():1);
+const toUsd=h=>h.units*h.cost*(h.cur==='USD'?fxRate():1); /* company base currency is RM; name kept for compatibility */
 async function savePF(mut){const cur=(await getDocs(['portfolio'])).portfolio||{};const next={holdings:[],...cur};next.holdings=Array.isArray(next.holdings)?next.holdings:[];mut(next);await putDoc('portfolio',next);return next}
 async function loadPortfolio(){
   const H=window.cmHQ;if(!H)return;
@@ -579,7 +579,7 @@ function drawNW(){
   const vs=pts.map(p=>p.v),lo=Math.min(0,...vs),hi=Math.max(0,...vs),pad=(hi-lo)*.12||10,y0=lo-pad,y1=hi+pad;
   const L=52,R=12,T=10,B=24,X=i=>pts.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(pts.length-1),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
   const rawStep=(y1-y0)/3,mag=Math.pow(10,Math.floor(Math.log10(rawStep||1))),stp=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=rawStep)||mag*10;const ticks=[];for(let t=Math.ceil(y0/stp)*stp;t<=y1;t+=stp)ticks.push(t);
-  let g=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1f2228"/><text x="${L-8}" y="${Y(t)+4}" fill="#6f727a" font-size="11" text-anchor="end" font-family="IBM Plex Mono">${t<0?'-':''}$${Math.abs(t)>=1000?(Math.abs(t)/1000).toFixed(Math.abs(t)%1000?1:0)+'k':Math.abs(t).toFixed(0)}</text>`).join('');
+  let g=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1f2228"/><text x="${L-8}" y="${Y(t)+4}" fill="#6f727a" font-size="11" text-anchor="end" font-family="IBM Plex Mono">${t<0?'-':''}RM${Math.abs(t)>=1000?(Math.abs(t)/1000).toFixed(Math.abs(t)%1000?1:0)+'k':Math.abs(t).toFixed(0)}</text>`).join('');
   g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a3d45"/>`;
   const step=Math.max(1,Math.ceil(pts.length/(W<520?3:6)));
   g+=pts.map((p,i)=>i%step===0||i===pts.length-1?`<text x="${X(i)}" y="${H-6}" fill="#6f727a" font-size="11" text-anchor="${pts.length>1&&i===0?'start':pts.length>1&&i===pts.length-1?'end':'middle'}">${esc(p.label)}</text>`:'').join('');
