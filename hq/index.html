@@ -117,7 +117,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",
 .legal{max-width:620px;margin:-40px auto 0;padding:0 20px 28px;text-align:right;font-size:12px;line-height:1.6;color:var(--mut)}
 .conn{max-width:620px;margin:0 auto;padding:8px 20px 0;font-size:13px;color:var(--mut)}
 .pane{display:none}
-body[data-tab=ceo] #p-ceo,body[data-tab=cfo] #p-cfo,body[data-tab=coo] #p-coo,body[data-tab=insights] #p-insights,body[data-tab=overall] #p-overall,body[data-tab=history] #p-history,body[data-tab=company] #p-company,body[data-tab=biz] #p-biz,body[data-tab=trd] #p-trd{display:block}
+body[data-tab=ceo] #p-ceo,body[data-tab=cfo] #p-cfo,body[data-tab=coo] #p-coo,body[data-tab=insights] #p-insights,body[data-tab=overall] #p-overall,body[data-tab=history] #p-history,body[data-tab=company] #p-company,body[data-tab=biz] #p-biz,body[data-tab=trd] #p-trd,body[data-tab=guide] #p-guide{display:block}
 .subtabs{display:none;max-width:620px;margin:0 auto;padding:12px 20px 0;gap:8px}
 body[data-tab=ceo] .subtabs,body[data-tab=cfo] .subtabs,body[data-tab=coo] .subtabs{display:flex}
 .subtabs button{flex:1;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
@@ -395,6 +395,35 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 #gate .lnk{background:none}
 #maint{background:radial-gradient(800px 500px at 50% 0,rgba(201,164,92,.12),transparent 70%),var(--bg)!important}
 #maint h1{font-family:var(--serif)!important;font-weight:600!important;font-size:42px!important}
+/* guide */
+.gtoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.gtoc a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--p1);color:var(--mut);font-size:13px;font-weight:600;text-decoration:none}
+.gtoc a:hover{border-color:var(--gold);color:var(--gold2)}
+#p-guide h2{scroll-margin-top:90px}
+.gcard{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px}
+.gcard .gp+.gp{margin-top:10px}.gcard .gh{margin-top:0}
+.gcard .glist div:first-child{border-top:0}
+.gorg{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.grow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gnode{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.gnode small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.gnode b{font-size:16px}.gnode span{font-size:13px;color:var(--mut)}
+.gnode.top,.gnode.fund{border-color:rgba(201,164,92,.45);background:linear-gradient(160deg,#1a1812,#121418)}
+.gnode.top b,.gnode.fund b{color:var(--gold2);font-family:var(--serif);font-size:21px}
+.gtab td:last-child{color:var(--mut);white-space:normal;text-align:left}.gtab th:last-child{text-align:left}.gtab td:first-child{white-space:normal;font-weight:600}
+.gsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gsteps li{background:var(--p1);border:1px solid var(--line)!important;border-radius:var(--r);padding:16px 18px!important;counter-increment:g;position:relative}
+.gsteps li b{color:var(--gold2);font-size:16px}
+.grules{list-style:none;margin:0;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:8px}
+.grules li{counter-increment:r;position:relative;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;display:flex;flex-direction:column;gap:3px}
+.grules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:16px;top:14px;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.grules b{font-size:15px}.grules span{font-size:14px;color:var(--mut)}
+.gsys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-color:rgba(201,164,92,.4);margin:0}
+.gs b::after{content:" →";color:var(--gold)}.gs span{font-size:14px;color:var(--mut)}
+.gs.desk{border-color:rgba(34,211,238,.4)}.gs.desk b::after{color:#22d3ee}
+.gs:hover{background:var(--p2)}
+@media(max-width:640px){.grow3,.gsteps,.gsys{grid-template-columns:1fr}}
 /* mobile */
 @media(max-width:900px){
   .app{flex-direction:column}
@@ -459,7 +488,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   <a class="slogo" href="#overall" aria-label="CM HQ home"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"></a>
   <p class="slbl">HQ Portal</p>
   <nav class="tabs" aria-label="Sections">
-  <button type="button" data-tab="overall" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Overall</span></button><button type="button" data-tab="trd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trading &amp; Investment</span></button><button type="button" data-tab="biz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Business</span></button><button type="button" data-tab="founders"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><span>Founders</span></button><button type="button" data-tab="company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Company</span></button><button type="button" data-tab="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Insights</span></button><button type="button" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
+  <button type="button" data-tab="overall" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Overall</span></button><button type="button" data-tab="trd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trading &amp; Investment</span></button><button type="button" data-tab="biz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Business</span></button><button type="button" data-tab="founders"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><span>Founders</span></button><button type="button" data-tab="company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Company</span></button><button type="button" data-tab="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Insights</span></button><button type="button" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button><button type="button" data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg><span>Guide</span></button>
   </nav>
   <div class="tools"><p class="slbl">Systems</p><a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a><a class="termcard desk" id="deskBtn" href="/hq/desk.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a></div>
   <div class="topbar"><a href="/">← capitalmalaya.com</a><button type="button" id="signout">Sign out</button></div>
@@ -513,6 +542,68 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 </section>
 
 <section class="pane" id="p-history"><h1>History.</h1><p class="sub">Every update, idea and payout, day by day. Locked once the day ends: nothing here can be edited or deleted.</p><div id="hs"></div></section>
+
+<section class="pane" id="p-guide">
+  <h1>Guide.</h1>
+  <p class="sub">How Capital Malaya HQ works: structure, roles, money and the rules we run by.</p>
+  <nav class="gtoc" id="gtoc" aria-label="On this page"><a href="#g-about">About</a><a href="#g-structure">Structure</a><a href="#g-roles">Roles &amp; permissions</a><a href="#g-money">How the money works</a><a href="#g-add">Where to add what</a><a href="#g-rules">Rules</a><a href="#g-systems">Systems</a><a href="#g-security">Security</a></nav>
+
+  <h2 id="g-about">About CM HQ</h2>
+  <div class="gcard"><p class="gp">CM HQ is the founders' central database outside meetings: daily progress, ideas and decisions, milestones, company capital, assets and liabilities.</p><p class="gp">Everything here is private to the founding team. Only the company capital and portfolio figures appear on capitalmalaya.com, updated live from this ledger.</p></div>
+
+  <h2 id="g-structure">Structure</h2>
+  <div class="gorg">
+    <div class="gnode top"><small>Capital Malaya HQ</small><b>CEO · overall strategy</b></div>
+    <div class="grow3">
+      <div class="gnode"><small>Core</small><b>Trading</b><span>Led by the CEO</span></div>
+      <div class="gnode"><small>Core</small><b>Investment</b><span>Led by the CFO</span></div>
+      <div class="gnode"><small>Supporting income</small><b>Business</b><span>Led by the COO</span></div>
+    </div>
+    <div class="gnode fund"><small>All sections feed</small><b>Company fund</b><span>Run by the CFO</span></div>
+  </div>
+
+  <h2 id="g-roles">Roles &amp; permissions</h2>
+  <table class="stack gtab"><thead><tr><th>Action</th><th>Who</th></tr></thead><tbody>
+    <tr><td>Daily checklist and today's update</td><td>The role holder only (claim it with "This is me")</td></tr>
+    <tr><td>Spending, assets, liabilities</td><td>CFO only</td></tr>
+    <tr><td>Investment income and investment projects</td><td>CFO only</td></tr>
+    <tr><td>Trading payouts</td><td>Trading &amp; Investment → Trading</td></tr>
+    <tr><td>Notices and next meeting</td><td>CEO</td></tr>
+    <tr><td>Ideas and proposals</td><td>Each founder votes for their own role</td></tr>
+    <tr><td>Milestones and the Sunday check</td><td>All founders</td></tr>
+  </tbody></table>
+
+  <h2 id="g-money">How the money works</h2>
+  <ol class="gflow gsteps"><li><b>Money in</b><span>Trading (60% of payouts) + Investment + Business</span></li><li><b>− Spending</b><span>= Company capital</span></li><li><b>+ Assets − Liabilities</b><span>= Net worth</span></li></ol>
+  <div class="gcard"><p class="gh">Example</p><p class="gp">$1,000 payout → $600 to the company. $150 prop firm fee in Spending. Capital = $450. A founder paid $50 for us → Liability $50. Net worth = $400.</p></div>
+
+  <h2 id="g-add">Where to add what</h2>
+  <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
+
+  <h2 id="g-rules">Rules</h2>
+  <ol class="grules">
+    <li><b>Money in at the sections, money out only in Company.</b><span>Every expense is recorded once, at company level.</span></li>
+    <li><b>Payout split 60 / 40.</b><span>60% to the company for capital and expenses, 40% to the founder who traded it.</span></li>
+    <li><b>Record lasting purchases twice.</b><span>As Spending (the money left) and as an Asset (we now own it), so net worth stays right.</span></li>
+    <li><b>Decisions need 2 of 3 founders.</b><span>Counted per head, not by ownership. Two disagree and the idea is vetoed.</span></li>
+    <li><b>Official means HQ.</b><span>WhatsApp is for discussion. Company updates, meetings and official notices go out as HQ notifications.</span></li>
+    <li><b>Shariah-compliant first.</b><span>Conventional instruments may be shown for information, clearly labelled.</span></li>
+  </ol>
+
+  <h2 id="g-systems">Systems</h2>
+  <div class="gsys">
+    <a class="gcard gs" href="/hq/terminal.html"><b>CM Investment Terminal</b><span>Live markets across Malaysia, the US and global, plus the company portfolio. Information only, no trading.</span></a>
+    <a class="gcard gs desk" href="/hq/desk.html"><b>CM Desk</b><span>Each founder's strategies and trades, risk and performance, and a combined view to find which edge works.</span></a>
+  </div>
+
+  <h2 id="g-security">Security</h2>
+  <ol class="grules">
+    <li><b>Auto sign-out.</b><span>HQ signs you out after 2 minutes away or when the app closes.</span></li>
+    <li><b>History is locked.</b><span>Once a day ends, its updates, ideas and payouts can't be edited or deleted.</span></li>
+    <li><b>Documents stay offline.</b><span>HQ lists the company's documents; the files are kept on the COO's SSD.</span></li>
+  </ol>
+</section>
+<script>document.getElementById("gtoc").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth",block:"start"})});</script>
 
 <section class="pane" id="p-biz"><div id="sx-biz"></div></section>
 <section class="pane" id="p-trd"><div id="sx-trd"></div></section>
@@ -597,7 +688,7 @@ function rmItem(k,s,i,ed){if(ed)return `<div class="it"><span class="t" style="f
   const r=role(k),A=RML[i.rm]||[],key=today+":"+i.id,n=Object.keys(r.checks).filter(x=>{const p=x.split(":");return p[1]===i.id&&p[0]<today}).length,L=A[n];
   return `<div class="it"><label><input type="checkbox" data-ck="${k}|${i.id}" ${r.checks[key]?"checked":""} ${mine(k)?"":"disabled"}><span class="t">${esc(L?L.t:"Roadmap complete. Well done.")}<span class="rmm">${esc(i.t)} · ${L?esc(L.m)+" · lesson "+(n+1)+"/"+A.length+" · max 30 min":"all "+A.length+" lessons done"}</span></span></label>${L?`<a class="rml" href="https://www.youtube.com/results?search_query=${encodeURIComponent(L.t.split(":")[0]+" explained")}" target="_blank" rel="noopener">Find</a>`:""}</div><div class="rmb"><i style="width:${Math.min(100,n/(A.length||1)*100)}%"></i></div>`}
 const RC={ceo:"#dc2626",cfo:"#16a34a",coo:"#2563eb"};
-const TABS=["ceo","cfo","coo","biz","trd","company","insights","overall","history"];let lastF="ceo";
+const TABS=["ceo","cfo","coo","biz","trd","company","insights","overall","history","guide"];let lastF="ceo";
 const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 let today=ymd(new Date()),wk="";
 const setWk=()=>{const d=new Date(today+"T00:00");d.setDate(d.getDate()-d.getDay());wk="w"+ymd(d)};setWk();
@@ -739,18 +830,7 @@ function renderCompany(soft){const p=document.getElementById("p-company");if(sof
   <div class="achv">${c.achv.slice().sort((a,b)=>a.d<b.d?1:-1).map(x=>`<div class="ac"><time>${fd(x.d)}</time><p>${esc(x.t)}</p>${ed?`<button class="del" type="button" data-delac="${x.id}" aria-label="Remove achievement">×</button>`:""}${(x.imgs||[]).length?`<div class="acg">${x.imgs.map(id=>`<figure><img src="${esc(imgSrc(id))}" alt="Photo: ${esc(x.t)}" loading="lazy" data-zoom="1">${ed?`<button class="del" type="button" data-delimg="${x.id}|${esc(id)}" aria-label="Remove photo">×</button>`:""}</figure>`).join("")}</div>`:""}${assets?`<label class="pick sm">+ Add photo<input type="file" accept="image/*" multiple hidden data-acimg="${x.id}"></label>`:""}</div>`).join("")||`<div class="empty">No achievements yet.</div>`}</div>
   <h2>Documents <span>${c.docs.length}</span></h2><p class="hint">A list of the company's documents. The files themselves are kept on the COO's SSD.</p>
   ${db?`<form class="add" id="dcf"><select class="fld" name="c" aria-label="Document type">${DCATS.map(x=>`<option>${esc(x)}</option>`).join("")}</select><input class="txt" name="t" placeholder="Document name, e.g. Founders' agreement (signed)" aria-label="Document name" style="flex:1"><button type="submit" class="solid">Add</button></form>`:""}
-  ${DCATS.map(k=>{const L=c.docs.filter(x=>x.c===k);return L.length?`<p class="dcat">${esc(k)}</p>${L.map(x=>`<div class="lr dc">${safe(x.u)?`<a href="${esc(safe(x.u))}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`:`<b>${esc(x.t)}</b>`}<small>${fd(x.d)}</small>${ed?`<button class="del" type="button" data-deldc="${x.id}" aria-label="Remove document">×</button>`:""}</div>`).join("")}`:""}).join("")||`<div class="empty">No documents listed yet.</div>`}
-  <details class="guide"><summary>How the money works <span aria-hidden="true">+</span></summary>
-  <ol class="gflow"><li><b>Money in</b><span>Trading (60% of payouts) + Investment + Business</span></li><li><b>− Spending</b><span>= Company capital</span></li><li><b>+ Assets − Liabilities</b><span>= Net worth</span></li></ol>
-  <p class="gh">Where to add what</p>
-  <div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div>
-  <p class="gh">One rule</p>
-  <p class="gp">Money comes in at the sections. Money goes out only in Company.</p>
-  <p class="gh">When we buy something that keeps its value</p>
-  <p class="gp">Record it twice: as <b>Spending</b> (the money left) and as an <b>Asset</b> (we now own it). Capital goes down, assets go up, net worth stays right.</p>
-  <p class="gh">Example</p>
-  <p class="gp">$1,000 payout → $600 to the company. $150 prop firm fee in Spending. Capital = $450. A founder paid $50 for us → Liability $50. Net worth = $400.</p>
-  </details>`}
+  ${DCATS.map(k=>{const L=c.docs.filter(x=>x.c===k);return L.length?`<p class="dcat">${esc(k)}</p>${L.map(x=>`<div class="lr dc">${safe(x.u)?`<a href="${esc(safe(x.u))}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`:`<b>${esc(x.t)}</b>`}<small>${fd(x.d)}</small>${ed?`<button class="del" type="button" data-deldc="${x.id}" aria-label="Remove document">×</button>`:""}</div>`).join("")}`:""}).join("")||`<div class="empty">No documents listed yet.</div>`}`}
 
 /* ---- sections: Business / Trading & Investment ---- */
 function renderSec(k,soft){const p=document.getElementById("p-"+k);if(soft&&busyIn(p))return;const c=co(),S=SEC[k],ed=edit[k];
