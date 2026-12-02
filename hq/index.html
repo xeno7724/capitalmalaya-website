@@ -431,6 +431,22 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .gnote{margin:28px 0 0;font-size:12.5px;color:var(--soft);text-align:center}
 @media(max-width:900px){.glevels{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.glevels{grid-template-columns:1fr}}
+.gorg2{display:flex;flex-direction:column;align-items:stretch}
+.gboard{text-align:center;padding:16px;border:1px solid rgba(201,164,92,.45);border-radius:var(--r);background:linear-gradient(160deg,#1a1812,#121418);display:flex;flex-direction:column;gap:2px}
+.gboard small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}.gboard b{font-family:var(--serif);font-size:24px;color:var(--gold2)}.gboard span{font-size:13px;color:var(--mut)}
+.gline{width:2px;height:22px;margin:0 auto;background:linear-gradient(var(--gold),rgba(201,164,92,.2))}
+.gtop{max-width:420px;width:100%;margin:0 auto;border-color:rgba(232,134,43,.4)}.gtop b{font-size:36px}.gtop .gav{width:76px;height:76px;font-size:23px}
+.gpeople.g2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.gcol{display:flex;flex-direction:column}.gcol .gnode.fund{margin:0}
+.gpeople{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gp1{position:relative;overflow:hidden;background:linear-gradient(170deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:18px;padding:24px 18px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gp1::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.gp1.ceo{--c:#e8862b}.gp1.cfo{--c:#3ecf8e}.gp1.coo{--c:#4f8cff}
+.gav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--c);border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.gp1 small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.gp1 b{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;color:var(--ink)}
+.gp1 em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.gtag{margin-top:12px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+@media(max-width:700px){.gpeople,.gpeople.g2{grid-template-columns:1fr}}
 /* mobile */
 @media(max-width:900px){
   .app{flex-direction:column}
@@ -559,14 +575,13 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   <div class="gcard"><p class="gp">CM HQ is the founders' central database outside meetings: daily progress, ideas and decisions, milestones, company capital, assets and liabilities.</p><p class="gp">Everything here is Confidential Information under the Founders' Agreement. Only the company capital and portfolio figures appear on capitalmalaya.com, updated live from this ledger.</p></div>
 
   <h2 id="g-structure">Structure</h2>
-  <div class="gorg">
-    <div class="gnode top"><small>Capital Malaya HQ</small><b>Board of three founders</b><span>Chaired by the CEO</span></div>
-    <div class="grow3">
-      <div class="gnode"><small>Core</small><b>Trading</b><span>Led by the CEO</span></div>
-      <div class="gnode"><small>Core</small><b>Investment</b><span>Led by the CFO</span></div>
-      <div class="gnode"><small>Supporting income</small><b>Business</b><span>Led by the COO</span></div>
+  <div class="gorg2">
+    <div class="gp1 ceo gtop"><div class="gav">AQ</div><small>Founder &amp; Chief Executive Officer</small><b>Ahmad Aqid</b><em>Ahmad Aqid bin Mohd Yusdi</em><div class="gtag">Leads Trading · Overall strategy</div></div>
+    <div class="gline" aria-hidden="true"></div>
+    <div class="gpeople g2">
+      <div class="gcol"><div class="gp1 cfo"><div class="gav">FA</div><small>Co-founder &amp; Chief Financial Officer</small><b>Fareez Aiman</b><em>Fareez Aiman bin Khairudin</em><div class="gtag">Leads Investment · Company fund</div></div><div class="gline" aria-hidden="true"></div><div class="gnode fund"><small>Trading · Investment · Business</small><b>Company fund</b><span>Founders' own capital · managed by the CFO</span></div></div>
+      <div class="gp1 coo"><div class="gav">AZ</div><small>Co-founder &amp; Chief Operating Officer</small><b>Azfar Aiman</b><em>Azfar Aiman bin Syamsul</em><div class="gtag">Leads Business · Operations</div></div>
     </div>
-    <div class="gnode fund"><small>All sections feed</small><b>Company fund</b><span>Run by the CFO</span></div>
   </div>
 
   <h2 id="g-founders">Founders &amp; roles <span>B1 · B2</span></h2>
