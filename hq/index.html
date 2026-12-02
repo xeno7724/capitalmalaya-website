@@ -25,7 +25,7 @@
       const {data:f}=await sb.from("founders").select("email,is_owner").eq("email",email).maybeSingle();
       if(!f){document.getElementById("gate-msg").textContent="This account isn't on the founders list. Ask Aqid to add your email.";started=false;await sb.auth.signOut();return}
       /* Maintenance mode: true = only the owner can use HQ; other founders see a maintenance screen. */
-      const MAINTENANCE=false;
+      const MAINTENANCE=true;
       if(MAINTENANCE&&!f.is_owner){gate().hidden=true;const m=document.createElement("div");m.id="maint";m.setAttribute("role","status");
         m.style.cssText="position:fixed;inset:0;z-index:9999;background:#0b0c0f;color:#f3f1eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:'Inter Tight',system-ui,sans-serif";
         m.innerHTML='<img src="/assets/logo.jpg" alt="Capital Malaya" style="width:200px;max-width:60vw;border-radius:4px"><h1 style="margin:8px 0 0;font-size:28px;font-weight:800">Under maintenance</h1><p style="margin:0;color:#9a9ca3;max-width:340px;line-height:1.5">CM HQ is being upgraded. It will be back shortly. You will get a notification when it is ready.</p><button type="button" id="maint-out" style="margin-top:10px;background:none;border:1px solid #23262d;color:#9a9ca3;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer">Sign out</button>';
