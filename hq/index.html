@@ -68,7 +68,7 @@
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <meta name="apple-mobile-web-app-title" content="CM HQ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter+Tight:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, firm, minimalist — the same black and white notebook as Life Maxing
    IDEA: a founders' logbook: one page per officer, plus the company ledger
@@ -247,6 +247,186 @@ th:first-child,td:first-child{text-align:left}
 .topbar{display:none;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto;padding:10px 20px 0}
 body.authed .topbar{display:flex}
 .topbar button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;cursor:pointer}
+/* ===== CM SKIN v2 — "Tiger & Gold" =====
+   Charcoal like the logo, gold accent from the logo divider, tiger orange for highlights.
+   Serif display (matches the CAPITAL MALAYA wordmark) + Inter Tight body. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0c0e12;--ink:#eeece6;--mut:#8d929b;--line:#232832;--soft:#4a505b;
+  --p1:#13161c;--p2:#181c23;--p3:#1f242d;--gold:#c9a45c;--gold2:#e2c487;--tiger:#e8862b;--up:#3ecf8e;--dn:#f05252;--r:14px;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,serif}
+body{background:radial-gradient(1200px 600px at 100% -10%,rgba(201,164,92,.08),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(232,134,43,.05),transparent 60%),var(--bg);background-attachment:fixed;font-variant-numeric:tabular-nums}
+::selection{background:var(--gold);color:#111}
+/* shell */
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;width:260px;flex:none;display:flex;flex-direction:column;gap:6px;padding:22px 16px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#101318,#0b0d11);overflow-y:auto}
+.slogo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.slbl{margin:18px 8px 6px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.side .tabs{position:static;display:flex;flex-direction:column;gap:2px;max-width:none;margin:0;padding:0;border:0;background:none;overflow:visible}
+.side .tabs button{flex:none;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;color:var(--mut);font-weight:600;font-size:14.5px;text-align:left;position:relative}
+.side .tabs button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side .tabs button:hover{background:var(--p2);color:var(--ink)}
+.side .tabs button.on{background:linear-gradient(90deg,rgba(201,164,92,.16),rgba(201,164,92,.03));color:var(--gold2)}
+.side .tabs button.on::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.tools{margin-top:auto}
+.termcard{max-width:none;margin:0 0 8px;padding:11px 12px;border-radius:12px;gap:10px;background:var(--p1)!important;border-color:rgba(201,164,92,.45)}
+.termcard:hover{background:var(--p2)!important}
+.termcard.desk{border-color:rgba(34,211,238,.45)}
+.termcard b{font-size:13.5px}.termcard small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.termcard .tc-go{font-size:12px}
+.topbar{max-width:none;margin:6px 0 0;padding:12px 4px 0;border-top:1px solid var(--line);display:flex!important;justify-content:space-between;align-items:center}
+.topbar a{font-size:12.5px}
+.topbar button{border-radius:8px;font-size:12.5px;min-height:34px;border-color:var(--line);color:var(--mut)}
+.topbar button:hover{border-color:var(--dn);color:var(--dn)}
+.mainc{flex:1;min-width:0;display:flex;flex-direction:column}
+/* header */
+.brand{position:sticky;top:0;z-index:20;max-width:none;width:100%;margin:0;padding:14px 32px;gap:16px;background:rgba(12,14,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand .mlogo{display:none}
+.hello{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.hello small{font-size:12px;color:var(--mut);letter-spacing:.04em}
+.hello b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em}
+.conn{max-width:none;margin:0;padding:6px 12px 6px 26px;border:1px solid var(--line);border-radius:999px;font-size:12px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;background:var(--p1)}
+.conn::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px rgba(62,207,142,.18);animation:pulse 2s infinite}
+.conn:empty{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(62,207,142,0)}}
+.bell{border-radius:12px;background:var(--p1);border-color:var(--line)}
+.bell:hover{border-color:var(--gold);color:var(--gold)}
+.bell[aria-expanded=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.np{max-width:980px;width:100%;margin:16px auto 0;padding:0 32px}
+.npi{border:1px solid var(--line);border-radius:var(--r);background:var(--p1);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.meet{border-radius:12px;background:linear-gradient(135deg,rgba(201,164,92,.14),rgba(201,164,92,.03));border:1px solid rgba(201,164,92,.3)}
+.meet .live,.meet .join{background:var(--gold);color:#111;border-radius:6px}
+.subtabs{max-width:980px;width:100%;margin:0 auto;padding:22px 32px 0}
+.subtabs button{border-radius:10px;background:var(--p1);border-color:var(--line);min-height:42px}
+.subtabs button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.w{max-width:980px;width:100%;padding:30px 32px 60px}
+.legal{max-width:980px;width:100%;margin:0 auto;padding:18px 32px 28px;text-align:left;font-size:11.5px;color:var(--soft);border-top:1px solid var(--line)}
+/* type */
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6vw,64px);letter-spacing:-.01em;line-height:1}
+h1::after{content:"";display:block;width:56px;height:3px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--tiger))}
+#gate h1::after,#maint h1::after{margin:12px auto 0}
+.sub{font-size:15px}
+h2{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:44px 0 12px;padding-left:14px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:3px;border-radius:2px;background:var(--gold)}
+h2 span{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--mut)}
+.hint{font-size:13.5px}
+/* controls */
+button{border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font-size:14px;transition:border-color .15s,background .15s,color .15s}
+button:hover{border-color:var(--soft)}
+button.solid{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border-color:var(--gold)}
+button.solid:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold)}
+.del{background:none;border:0}.del:hover{color:var(--dn)}
+.fld{border-radius:10px;border:1px solid var(--line);background:var(--p1);color:var(--ink)}
+.fld:focus{border-color:var(--gold)}
+.txt{border-bottom-color:var(--line)}.txt:focus{border-bottom-color:var(--gold);outline:none}
+input[type=checkbox]{border-radius:6px;border-color:var(--soft)}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+input[type=checkbox]:checked::after{border-color:#111}
+.seg{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--p1)}
+.seg button{border-radius:0}.seg button.on{background:var(--gold);color:#111}
+.chips button{border-radius:999px;background:var(--p1)}.chips button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.pick{border-radius:10px}.pick.on{border-color:var(--gold)}
+.rml{border-radius:8px;border:1px solid var(--line);background:var(--p2)}
+.stb{border-radius:999px}.stb.s1,.stb.s2{background:rgba(201,164,92,.16);color:var(--gold2);border-color:rgba(201,164,92,.45)}
+.vt{border-radius:999px}.vt.vy{background:var(--up);border-color:var(--up);color:#06281a}.vt.vn{border-color:var(--dn);color:var(--dn)}
+/* cards */
+.sec,.pg,.capc,.kpis,.fig,.pie,.cal,.guide,.achv,.meet{border-radius:var(--r)}
+.sec{background:var(--p1);border:1px solid var(--line);padding:6px 18px 10px;margin-top:14px}
+.sh{border-bottom:1px solid var(--line);padding:12px 0 10px}
+.sh b{font-size:15px}.sh span{color:var(--gold);font-weight:600}
+.it{border-bottom-color:var(--line)}.it:last-child,.sec>.it:last-of-type{border-bottom:0}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:8px;background:rgba(255,255,255,.01)}
+.sec .empty{border:0;margin:0}
+.pg{background:var(--p1);border:1px solid var(--line);padding:18px 20px 16px}
+.pd{border-bottom:1px solid var(--line)}.pd b{color:var(--gold2)}
+.lined{background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.05) 31px 32px);background-attachment:local}
+/* hero numbers */
+.capc{position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.35);padding:26px 26px 22px;background:radial-gradient(500px 220px at 100% 0,rgba(201,164,92,.18),transparent 70%),linear-gradient(160deg,#1a1812,#121418)}
+.capc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(201,164,92,.18);box-shadow:0 0 0 30px rgba(201,164,92,.04),0 0 0 60px rgba(201,164,92,.025)}
+.capc small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.capc b{font-weight:600;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.capx{border-top-color:rgba(201,164,92,.25)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;border:0;margin-top:16px;column-gap:12px}
+.kpi{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.kpi b{font-weight:600;font-size:clamp(26px,3.4vw,36px)}
+.kpi span{text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.kpis.k2 .kpi b{font-size:clamp(22px,2.6vw,28px)}
+.secrow{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px;transition:border-color .15s,transform .15s}
+.secrow:hover{border-color:rgba(201,164,92,.5);transform:translateY(-1px)}
+.secrow span{color:var(--gold2);font-weight:600}
+.lr{border-bottom-color:var(--line)}
+/* founders hero */
+.who b{color:var(--gold2)}
+.hero{border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;background:linear-gradient(160deg,var(--p2),var(--p1));margin-top:22px}
+.big{font-weight:600}.big small{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--gold)}
+.today b{color:var(--gold2)}
+.cal{background:var(--p1);border:1px solid var(--line);padding:18px}
+.c{border-radius:8px;border-color:var(--line)}
+.c.td{outline-color:var(--gold)}
+.nav button{border-radius:10px}
+/* data */
+.fig{background:var(--p1);border:1px solid var(--line);padding:14px;height:270px}
+.fig>svg{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.track{border-radius:99px;overflow:hidden;background:var(--p3)}.track i{border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.rmb{border-radius:99px;overflow:hidden}.rmb i{background:var(--gold)}
+.srcbar{border-radius:99px;overflow:hidden}
+.pie{background:var(--p1);border:1px solid var(--line);padding:18px}
+.pl i{border-radius:3px;border:0}
+.pl div{border-bottom-color:var(--line)}
+table{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);border-collapse:separate;border-spacing:0;overflow:hidden}
+th{border-bottom:1px solid var(--line);background:var(--p2);text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:10px 12px}
+td{padding:11px 12px}tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.idea{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:8px}
+.achv{border-left:2px solid rgba(201,164,92,.4)}.ac::before{background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+.guide{background:var(--p1);border:1px solid var(--line);padding:0 18px}
+.guide summary span{color:var(--gold)}
+.acg figure{border-radius:10px}
+.nti.new p{color:var(--gold2)}
+.badge{background:var(--tiger)}
+/* login gate + maintenance */
+#gate{background:radial-gradient(800px 500px at 50% 0,rgba(201,164,92,.12),transparent 70%),var(--bg)}
+#gate form,#reset-form{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-width:400px}
+#gate img{border-radius:10px;width:220px}
+#gate h1{font-size:40px}
+#gate input{border-radius:10px;background:var(--bg);border-color:var(--line)}
+#gate input:focus{border-color:var(--gold);outline:none}
+#gate button[type=submit]{border-radius:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111}
+#gate .eye{background:none!important}
+#gate .lnk{background:none}
+#maint{background:radial-gradient(800px 500px at 50% 0,rgba(201,164,92,.12),transparent 70%),var(--bg)!important}
+#maint h1{font-family:var(--serif)!important;font-weight:600!important;font-size:42px!important}
+/* mobile */
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .side,.mainc{display:contents}
+  .slogo,.slbl{display:none}
+  .brand{order:1;padding:10px 16px;gap:10px}
+  .brand .mlogo{display:block;height:34px;width:auto;border-radius:6px}
+  .hello{display:none}
+  .conn{order:2;max-width:46vw;margin-left:auto}
+  .np{order:2;padding:0 14px}
+  .side .tabs{order:3;position:sticky;top:65px;z-index:15;flex-direction:row;gap:6px;padding:10px 14px;overflow-x:auto;background:rgba(12,14,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .side .tabs::-webkit-scrollbar{display:none}
+  .side .tabs button{min-height:38px;padding:0 13px;border-radius:999px;background:var(--p1);border:1px solid var(--line);white-space:nowrap;font-size:13.5px;gap:7px}
+  .side .tabs button svg{width:16px;height:16px}
+  .side .tabs button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+  .side .tabs button.on::before{display:none}
+  .tools{order:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0;margin:0}
+  .tools .slbl{display:none}
+  .termcard{margin:0}.termcard .tc-go{display:none}
+  .subtabs{order:5;padding:16px 14px 0}
+  .w{order:6;padding:22px 14px 40px}
+  .legal{order:7;padding:16px 14px}
+  .topbar{order:8;padding:14px 14px 28px;margin:0}
+  .sec{padding:4px 14px 8px}
+  .capc{padding:22px 18px 18px}
+  .hero{padding:18px}
+  .fig{height:240px}
+}
+.side .tabs button{background:transparent}
+.secrow span{white-space:nowrap}
+@media(min-width:901px){.c{aspect-ratio:auto;height:68px}}
+@media(max-width:900px){.brand .bell{order:3}.side .tabs button{background:var(--p1)}.side .tabs button.on{background:var(--gold)}}
+@media(max-width:520px){.tools{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.termcard small{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -273,17 +453,20 @@ body.authed .topbar{display:flex}
     <p id="reset-msg" role="status"></p>
   </form>
 </div>
-<div class="topbar"><a href="/">← capitalmalaya.com</a><button type="button" id="signout">Sign out</button></div>
-<script>document.addEventListener("click",e=>{const b=e.target.closest("#gate .eye");if(!b)return;e.preventDefault();const i=b.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Hide password":"Show password");i.focus()});</script>
-<header class="brand"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
+<div class="app">
+<aside class="side">
+  <a class="slogo" href="#overall" aria-label="CM HQ home"><img src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"></a>
+  <p class="slbl">HQ Portal</p>
+  <nav class="tabs" aria-label="Sections">
+  <button type="button" data-tab="overall" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Overall</span></button><button type="button" data-tab="trd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trading &amp; Investment</span></button><button type="button" data-tab="biz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Business</span></button><button type="button" data-tab="founders"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><span>Founders</span></button><button type="button" data-tab="company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Company</span></button><button type="button" data-tab="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Insights</span></button><button type="button" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
+  </nav>
+  <div class="tools"><p class="slbl">Systems</p><a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a><a class="termcard desk" id="deskBtn" href="/hq/desk.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a></div>
+  <div class="topbar"><a href="/">← capitalmalaya.com</a><button type="button" id="signout">Sign out</button></div>
+</aside>
+<div class="mainc">
+<header class="brand"><img class="mlogo" src="/assets/logo.jpg" alt="Capital Malaya" width="904" height="400"><div class="hello"><small id="hdate"></small><b id="hgreet">Capital Malaya HQ</b></div><p class="conn" id="conn">Connecting to the team…</p><button type="button" class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="np"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="bdg" hidden></span></button></header>
 <div class="np" id="np" hidden></div>
-<a class="termcard" id="termBtn" href="/hq/terminal.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Investment Terminal</b><small>Live markets · Malaysia · US · Global · Portfolio</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
-<a class="termcard desk" id="deskBtn" href="/hq/desk.html" style="display:none"><span class="tc-dot" aria-hidden="true"></span><span class="tc-t"><b>CM Desk</b><small>Trading · strategies · journal · risk · performance</small></span><span class="tc-go" aria-hidden="true">Open →</span></a>
-<nav class="tabs" aria-label="Sections">
-  <button type="button" data-tab="overall" class="on">Overall</button><button type="button" data-tab="trd">Trading &amp; Investment</button><button type="button" data-tab="biz">Business</button><button type="button" data-tab="founders">Founders</button><button type="button" data-tab="company">Company</button><button type="button" data-tab="insights">Insights</button><button type="button" data-tab="history">History</button>
-</nav>
 <nav class="subtabs" aria-label="Founders"><button type="button" data-tab="ceo">CEO</button><button type="button" data-tab="cfo">CFO</button><button type="button" data-tab="coo">COO</button></nav>
-<p class="conn" id="conn">Connecting to the team…</p>
 <main class="w">
 
 <section class="pane" id="p-ceo">
@@ -336,7 +519,10 @@ body.authed .topbar{display:flex}
 <section class="pane" id="p-overall"><div id="ov"></div></section>
 
 </main>
-<footer class="legal">© 2026 Capital Malaya. All rights reserved.<br>For internal use by the founding team only.</footer>
+<footer class="legal">© 2026 Capital Malaya · All rights reserved · For internal use by the founding team only</footer>
+</div>
+</div>
+<script>{const d=new Date(),h=d.getHours();document.getElementById("hdate").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});document.getElementById("hgreet").textContent=(h<12?"Good morning":h<19?"Good afternoon":"Good evening")+", founder"}</script>
 <script>
 {
 const R=[{k:"ceo",t:"CEO",n:"Chief Executive Officer",d:"Decisions, strategy and the Trading desk."},{k:"cfo",t:"CFO",n:"Chief Financial Officer",d:"Company money, records, spending and Investment."},{k:"coo",t:"COO",n:"Chief Operating Officer",d:"Daily operations and execution."}];
@@ -617,23 +803,23 @@ function drawCap(){const s=document.getElementById("ccap");if(!s)return;const W=
   let g=[mn,(mn+mx)/2,mx].map((y,i)=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(y)}" y2="${Y(y)}" style="stroke:var(--line)" ${i?'stroke-dasharray="3 4"':""}/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" style="fill:var(--mut)">${short(y)}</text>`).join("");
   if(mn<0)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--soft)"/>`;
   const d=v.map((y,i)=>(i?"H"+X(i).toFixed(1)+"V"+Y(y).toFixed(1):"M"+X(0).toFixed(1)+" "+Y(y).toFixed(1))).join("");
-  g+=`<path d="${d}V${Y(mn)}H${X(0)}Z" style="fill:var(--ink);opacity:.07"/><path d="${d}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--ink)"/><circle cx="${X(len-1)}" cy="${Y(v[len-1])}" r="4.5" style="fill:var(--ink)"/>`;
+  g+=`<path d="${d}V${Y(mn)}H${X(0)}Z" style="fill:var(--gold);opacity:.07"/><path d="${d}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--gold)"/><circle cx="${X(len-1)}" cy="${Y(v[len-1])}" r="4.5" style="fill:var(--gold)"/>`;
   if(v.every(x=>x===0))g+=`<text x="${L+iw/2}" y="${T+ih/2}" text-anchor="middle" font-size="13" style="fill:var(--mut)">Grows with the first payout</text>`;
   g+=`<text x="${L}" y="${H-4}" font-size="11" style="fill:var(--mut)">${f(keys[0])}</text><text x="${W-Rr}" y="${H-4}" text-anchor="end" font-size="11" style="fill:var(--mut)">Today</text>`;
   s.innerHTML=g;document.getElementById("icap").textContent=money(v[len-1])+" now"}
 let pieMode="c";
 function drawSrc(){const el=document.getElementById("isrc");if(!el)return;const parts=[["Trading · company 60%",trdIn(),100],["Investment",invIn(),60],["Business",secIn("biz"),28]],tot=parts.reduce((a,x)=>a+x[1],0);
   document.getElementById("isrt").textContent=tot?money(tot)+" total":"";
-  el.innerHTML=(tot?`<div class="srcbar" aria-hidden="true">${parts.map(x=>x[1]?`<i style="width:${x[1]/tot*100}%;background:color-mix(in srgb,var(--ink) ${x[2]}%,var(--bg))"></i>`:"").join("")}</div>`:"")+`<div class="pl" style="margin-top:8px">${parts.map(x=>`<div><b><i style="background:color-mix(in srgb,var(--ink) ${x[2]}%,var(--bg))"></i>${x[0]}</b><span>${money(x[1])}${tot?" · "+Math.round(x[1]/tot*100)+"%":""}</span></div>`).join("")}</div>`+(tot?"":`<p class="hint" style="margin-top:6px">Fills in with the first payout or income.</p>`)}
+  el.innerHTML=(tot?`<div class="srcbar" aria-hidden="true">${parts.map(x=>x[1]?`<i style="width:${x[1]/tot*100}%;background:color-mix(in srgb,var(--gold) ${x[2]}%,var(--bg))"></i>`:"").join("")}</div>`:"")+`<div class="pl" style="margin-top:8px">${parts.map(x=>`<div><b><i style="background:color-mix(in srgb,var(--gold) ${x[2]}%,var(--bg))"></i>${x[0]}</b><span>${money(x[1])}${tot?" · "+Math.round(x[1]/tot*100)+"%":""}</span></div>`).join("")}</div>`+(tot?"":`<p class="hint" style="margin-top:6px">Fills in with the first payout or income.</p>`)}
 function drawPie(){const el=document.getElementById("ipie");if(!el)return;const c=co(),tot=spent(),sh=[100,88,77,66,56,47,39,31,24,17];
   const sw=document.getElementById("ipm");if(sw&&!sw.dataset.on){sw.dataset.on=1;sw.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(!b)return;pieMode=b.dataset.pm;sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawPie()})}
   const KEYS=pieMode==="s"?Object.keys(SFOR):CATS,LBL=k=>pieMode==="s"?SFOR[k]:k;
   const per=KEYS.map(k=>c.spend.filter(s=>pieMode==="s"?(s.s||"hq")===k:s.c===k).reduce((a,s)=>a+(+s.a||0),0));
   document.getElementById("ispt").textContent=tot?money(tot)+" spent":"";
   if(!tot){el.innerHTML=`<div class="empty" style="flex:1">No spending yet. Add it in Company and the pie fills in.</div>`;return}
-  let a0=-Math.PI/2,paths="";per.forEach((v,i)=>{if(!v)return;const a1=a0+v/tot*Math.PI*2,big=a1-a0>Math.PI?1:0,col=`color-mix(in srgb,var(--ink) ${sh[i]}%,var(--bg))`;
+  let a0=-Math.PI/2,paths="";per.forEach((v,i)=>{if(!v)return;const a1=a0+v/tot*Math.PI*2,big=a1-a0>Math.PI?1:0,col=`color-mix(in srgb,var(--gold) ${sh[i]}%,var(--bg))`;
     paths+=v===tot?`<circle cx="50" cy="50" r="46" style="fill:${col}"/>`:`<path d="M50 50L${50+46*Math.cos(a0)} ${50+46*Math.sin(a0)}A46 46 0 ${big} 1 ${50+46*Math.cos(a1)} ${50+46*Math.sin(a1)}Z" style="fill:${col};stroke:var(--bg);stroke-width:1"/>`;a0=a1});
-  el.innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="Company spending by category">${paths}</svg><div class="pl">${KEYS.map((k,i)=>per[i]?`<div><b><i style="background:color-mix(in srgb,var(--ink) ${sh[i]}%,var(--bg))"></i>${esc(LBL(k))}</b><span>${money(per[i])} · ${Math.round(per[i]/tot*100)}%</span></div>`:"").join("")}</div>`}
+  el.innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="Company spending by category">${paths}</svg><div class="pl">${KEYS.map((k,i)=>per[i]?`<div><b><i style="background:color-mix(in srgb,var(--gold) ${sh[i]}%,var(--bg))"></i>${esc(LBL(k))}</b><span>${money(per[i])} · ${Math.round(per[i]/tot*100)}%</span></div>`:"").join("")}</div>`}
 const capRO=new ResizeObserver(drawCap);
 function drawChart(){const s=document.getElementById("ich"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const len=Math.min(30,daysRun()),keys=[];for(let i=len-1;i>=0;i--)keys.push(back(i));
@@ -708,7 +894,7 @@ function renderBell(){const n=nts(),seen=seenGet(),ne=ENQ.filter(e=>Date.parse(e
   <h2 style="margin-top:22px!important">Notifications</h2>
   ${n.items.slice(0,25).map(x=>`<div class="nti ${x.ts>seen?"new":""}"><div><p>${esc(x.t)}</p><small>${esc(x.by||"Team")} · ${esc(new Date(x.ts).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}))}</small></div></div>`).join("")||`<div class="empty">No notifications yet.</div>`}</div>`}
 function notify(t){const r=myRole(),n=nts();n.items.unshift({id:uid(),t,by:r?r.t+(dispName(r.k)?" · "+dispName(r.k):""):"Team",u:me,ts:Date.now()});n.items=n.items.slice(0,60);put("company/notices",n)}
-function renderAll(soft){renderBell();R.forEach(x=>renderRole(x.k,soft));renderSec("biz",soft);renderSec("trd",soft);renderCompany(soft);renderOverall(soft);renderInsights();renderHistory(soft)}
+function renderAll(soft){renderBell();{const r=myRole(),g=document.getElementById("hgreet");if(g&&r&&dispName(r.k))g.textContent=g.textContent.replace(/, .*/,", "+dispName(r.k).split(" ")[0])}R.forEach(x=>renderRole(x.k,soft));renderSec("biz",soft);renderSec("trd",soft);renderCompany(soft);renderOverall(soft);renderInsights();renderHistory(soft)}
 function refreshNames(){if(!user||!user.profiles)return;const ids=R.map(x=>D[x.k]&&D[x.k].uid).filter(id=>id&&!(id in names));if(!ids.length)return;
   ids.forEach(id=>names[id]="");Promise.resolve(user.profiles(ids)).then(ps=>{ids.forEach(id=>{names[id]=(ps&&ps[id]&&ps[id].name)||""});renderAll(true)}).catch(()=>{})}
 
