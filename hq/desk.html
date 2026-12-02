@@ -761,7 +761,8 @@ const DESK_FOR_ALL = true;
     const { data: { session } } = await sb.auth.getSession(); if (!session) return out();
     const u = session.user, email = (u.email || '').toLowerCase();
     const { data: f } = await sb.from('founders').select('is_owner').eq('email', email).maybeSingle();
-    if (!f || !(f.is_owner || DESK_FOR_ALL)) return out();
+    const MAINTENANCE = true; /* true = only the owner; others are sent back to HQ (maintenance screen) */
+    if (!f || !(f.is_owner || (DESK_FOR_ALL && !MAINTENANCE))) return out();
     ME = u.id;
     const [{ data: roles }, { data: fl }] = await Promise.all([sb.from('hq_docs').select('id,data').eq('collection', 'roles'), sb.from('founders').select('user_id,name')]);
     (fl || []).forEach(r => { if (r.user_id) LABEL[r.user_id] = (r.name || 'Founder').split(' ')[0]; });

@@ -671,7 +671,8 @@ try{
   if(!session){out()}else{
     const u=session.user,email=(u.email||'').toLowerCase();
     const {data:f}=await sb.from('founders').select('is_owner').eq('email',email).maybeSingle();
-    if(!f||!(f.is_owner||TERMINAL_FOR_ALL)){out()}else{
+    const MAINTENANCE=true; /* true = only the owner; others are sent back to HQ (maintenance screen) */
+    if(!f||!(f.is_owner||(TERMINAL_FOR_ALL&&!MAINTENANCE))){out()}else{
       const {data:cfoDoc}=await sb.from('hq_docs').select('data').eq('collection','roles').eq('id','cfo').maybeSingle();
       const isCfo=!!(cfoDoc&&cfoDoc.data&&cfoDoc.data.uid===u.id);
       window.cmHQ={sb,uid:u.id,isOwner:!!f.is_owner,isCfo,canEditMoney:!!f.is_owner||isCfo};
