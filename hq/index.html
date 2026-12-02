@@ -424,6 +424,13 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .gs.desk{border-color:rgba(34,211,238,.4)}.gs.desk b::after{color:#22d3ee}
 .gs:hover{background:var(--p2)}
 @media(max-width:640px){.grow3,.gsteps,.gsys{grid-template-columns:1fr}}
+.gk{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.groles .gcard{margin:0}.groles b{font-size:16px}.groles ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.55}.groles li+li{margin-top:4px}
+.glevels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.glevels .gcard{margin:0;display:flex;flex-direction:column;gap:4px}.glevels b{font-size:15px}.glevels span{font-size:13.5px;color:var(--mut)}
+.glevels .gcard:nth-child(4){border-color:rgba(201,164,92,.45)}
+.gnote{margin:28px 0 0;font-size:12.5px;color:var(--soft);text-align:center}
+@media(max-width:900px){.glevels{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.glevels{grid-template-columns:1fr}}
 /* mobile */
 @media(max-width:900px){
   .app{flex-direction:column}
@@ -545,15 +552,15 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
 <section class="pane" id="p-guide">
   <h1>Guide.</h1>
-  <p class="sub">How Capital Malaya HQ works: structure, roles, money and the rules we run by.</p>
-  <nav class="gtoc" id="gtoc" aria-label="On this page"><a href="#g-about">About</a><a href="#g-structure">Structure</a><a href="#g-roles">Roles &amp; permissions</a><a href="#g-money">How the money works</a><a href="#g-add">Where to add what</a><a href="#g-rules">Rules</a><a href="#g-systems">Systems</a><a href="#g-security">Security</a></nav>
+  <p class="sub">How Capital Malaya and CM HQ run: structure, roles, decisions, money, trading and confidentiality. Based on the Founders' Agreement.</p>
+  <nav class="gtoc" id="gtoc" aria-label="On this page"><a href="#g-about">About</a><a href="#g-structure">Structure</a><a href="#g-founders">Founders &amp; roles</a><a href="#g-decisions">Decisions</a><a href="#g-money">Money</a><a href="#g-add">Where to add what</a><a href="#g-trading">Trading rules</a><a href="#g-nda">Confidentiality</a><a href="#g-hq">HQ permissions</a><a href="#g-systems">Systems</a></nav>
 
   <h2 id="g-about">About CM HQ</h2>
-  <div class="gcard"><p class="gp">CM HQ is the founders' central database outside meetings: daily progress, ideas and decisions, milestones, company capital, assets and liabilities.</p><p class="gp">Everything here is private to the founding team. Only the company capital and portfolio figures appear on capitalmalaya.com, updated live from this ledger.</p></div>
+  <div class="gcard"><p class="gp">CM HQ is the founders' central database outside meetings: daily progress, ideas and decisions, milestones, company capital, assets and liabilities.</p><p class="gp">Everything here is Confidential Information under the Founders' Agreement. Only the company capital and portfolio figures appear on capitalmalaya.com, updated live from this ledger.</p></div>
 
   <h2 id="g-structure">Structure</h2>
   <div class="gorg">
-    <div class="gnode top"><small>Capital Malaya HQ</small><b>CEO · overall strategy</b></div>
+    <div class="gnode top"><small>Capital Malaya HQ</small><b>Board of three founders</b><span>Chaired by the CEO</span></div>
     <div class="grow3">
       <div class="gnode"><small>Core</small><b>Trading</b><span>Led by the CEO</span></div>
       <div class="gnode"><small>Core</small><b>Investment</b><span>Led by the CFO</span></div>
@@ -562,7 +569,59 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <div class="gnode fund"><small>All sections feed</small><b>Company fund</b><span>Run by the CFO</span></div>
   </div>
 
-  <h2 id="g-roles">Roles &amp; permissions</h2>
+  <h2 id="g-founders">Founders &amp; roles <span>B1 · B2</span></h2>
+  <div class="grow3 groles">
+    <div class="gcard"><small class="gk">CEO · 50%</small><b>Chief Executive Officer</b><ul><li>Strategy, vision and the annual business plan</li><li>External representation: investors, partners, regulators</li><li>Leads senior hiring</li><li>Chairs the Board and reports on performance</li></ul></div>
+    <div class="gcard"><small class="gk">CFO · 25%</small><b>Chief Financial Officer</b><ul><li>Banking, treasury and safekeeping of company funds</li><li>Budgeting, financial controls, expense approval</li><li>Accounting, tax and financial reporting</li><li>Monthly reconciliation of trading results</li></ul></div>
+    <div class="gcard"><small class="gk">COO · 25%</small><b>Chief Operating Officer</b><ul><li>Day-to-day operations, SOPs and policies</li><li>Compliance and the licensing assessment</li><li>Technology, security and account access</li><li>Board minutes, registers and the document register</li></ul></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Shares belong to the person, not the role. Changing a role needs all three founders.</p>
+
+  <h2 id="g-decisions">Decisions <span>B3</span></h2>
+  <div class="glevels">
+    <div class="gcard"><small class="gk">Level 1</small><b>Role decision</b><span>Each founder alone, in their own area, up to RM 500 per item within budget.</span></div>
+    <div class="gcard"><small class="gk">Level 2</small><b>Board decision</b><span>2 of 3 directors, one vote each. Spending above RM 500 needs two founders including the CFO.</span></div>
+    <div class="gcard"><small class="gk">Level 3</small><b>Reserved Matter</b><span>Founders holding 75% of shares: the CEO plus one other. Budget, borrowing, accounts, trading policy, spending above RM 3,000.</span></div>
+    <div class="gcard"><small class="gk">Level 4</small><b>Unanimous Matter</b><span>All three founders. Share split, new investors or client money, core business, roles, selling the company.</span></div>
+  </div>
+  <ol class="grules" style="margin-top:10px">
+    <li><b>Conflicts of interest.</b><span>Declare it and don't vote. The other two decide.</span></li>
+    <li><b>Emergencies.</b><span>Any founder may take the minimum action to stop a loss or legal breach, and must report within 24 hours.</span></li>
+    <li><b>Official means HQ.</b><span>WhatsApp is for discussion. Company updates, meetings and official notices go out as HQ notifications.</span></li>
+  </ol>
+
+  <h2 id="g-money">Money <span>B4</span></h2>
+  <ol class="gflow gsteps"><li><b>Money in</b><span>Trading (60% of payouts) + Investment + Business</span></li><li><b>− Spending</b><span>= Company capital</span></li><li><b>+ Assets − Liabilities</b><span>= Net worth</span></li></ol>
+  <ol class="grules" style="margin-top:10px">
+    <li><b>Company accounts only.</b><span>Company funds stay in accounts in the company's name. No mixing personal and company money.</span></li>
+    <li><b>Money in at the sections, money out only in Company.</b><span>Every expense is recorded once, at company level, by the CFO.</span></li>
+    <li><b>Record lasting purchases twice.</b><span>As Spending (the money left) and as an Asset (we now own it), so net worth stays right.</span></li>
+    <li><b>No founder pay yet.</b><span>No salary or bonus until the Board approves a pay policy. Pre-approved expenses are reimbursed.</span></li>
+    <li><b>Shariah-compliant first.</b><span>Conventional instruments may be shown for information, clearly labelled.</span></li>
+  </ol>
+  <div class="gcard"><p class="gh">Example</p><p class="gp">$1,000 payout → $600 to the company. $150 prop firm fee in Spending. Capital = $450. A founder paid $50 for us → Liability $50. Net worth = $400.</p></div>
+
+  <h2 id="g-add">Where to add what</h2>
+  <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
+
+  <h2 id="g-trading">Trading rules <span>Part 2</span></h2>
+  <ol class="grules">
+    <li><b>Authorised Traders only.</b><span>Only founders listed as Authorised Traders trade for the company, each with their own login.</span></li>
+    <li><b>Stay inside the risk limits.</b><span>Risk per trade, daily loss and maximum drawdown are set by the Board. No exceptions, even for a promising trade.</span></li>
+    <li><b>Anyone can stop trading.</b><span>Daily loss limit hit: stop for the day. Max drawdown hit: stop until the Board reviews. Resuming needs a Board majority.</span></li>
+    <li><b>Log every trade.</b><span>Date, instrument, size, entry, exit, reason and result, in CM Desk. The CFO reconciles statements monthly.</span></li>
+    <li><b>The company comes first.</b><span>No trading ahead of, against or copying company positions in personal accounts.</span></li>
+    <li><b>Own capital only.</b><span>No client or investor money, copy trading, paid signals or paid advice until licensing is cleared.</span></li>
+  </ol>
+
+  <h2 id="g-nda">Confidentiality <span>Part 3</span></h2>
+  <ol class="grules">
+    <li><b>Keep it inside the founders.</b><span>Strategies, positions, results, accounts, plans and this Agreement stay confidential.</span></li>
+    <li><b>Nothing on social media.</b><span>No strategies, results, screenshots or plans on social media, forums or trading groups without Board approval.</span></li>
+    <li><b>Report leaks immediately.</b><span>Tell the other founders the moment you learn of a breach.</span></li>
+  </ol>
+
+  <h2 id="g-hq">HQ permissions</h2>
   <table class="stack gtab"><thead><tr><th>Action</th><th>Who</th></tr></thead><tbody>
     <tr><td>Daily checklist and today's update</td><td>The role holder only (claim it with "This is me")</td></tr>
     <tr><td>Spending, assets, liabilities</td><td>CFO only</td></tr>
@@ -572,22 +631,10 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <tr><td>Ideas and proposals</td><td>Each founder votes for their own role</td></tr>
     <tr><td>Milestones and the Sunday check</td><td>All founders</td></tr>
   </tbody></table>
-
-  <h2 id="g-money">How the money works</h2>
-  <ol class="gflow gsteps"><li><b>Money in</b><span>Trading (60% of payouts) + Investment + Business</span></li><li><b>− Spending</b><span>= Company capital</span></li><li><b>+ Assets − Liabilities</b><span>= Net worth</span></li></ol>
-  <div class="gcard"><p class="gh">Example</p><p class="gp">$1,000 payout → $600 to the company. $150 prop firm fee in Spending. Capital = $450. A founder paid $50 for us → Liability $50. Net worth = $400.</p></div>
-
-  <h2 id="g-add">Where to add what</h2>
-  <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
-
-  <h2 id="g-rules">Rules</h2>
-  <ol class="grules">
-    <li><b>Money in at the sections, money out only in Company.</b><span>Every expense is recorded once, at company level.</span></li>
-    <li><b>Payout split 60 / 40.</b><span>60% to the company for capital and expenses, 40% to the founder who traded it.</span></li>
-    <li><b>Record lasting purchases twice.</b><span>As Spending (the money left) and as an Asset (we now own it), so net worth stays right.</span></li>
-    <li><b>Decisions need 2 of 3 founders.</b><span>Counted per head, not by ownership. Two disagree and the idea is vetoed.</span></li>
-    <li><b>Official means HQ.</b><span>WhatsApp is for discussion. Company updates, meetings and official notices go out as HQ notifications.</span></li>
-    <li><b>Shariah-compliant first.</b><span>Conventional instruments may be shown for information, clearly labelled.</span></li>
+  <ol class="grules" style="margin-top:10px">
+    <li><b>Auto sign-out.</b><span>HQ signs you out after 2 minutes away or when the app closes.</span></li>
+    <li><b>History is locked.</b><span>Once a day ends, its updates, ideas and payouts can't be edited or deleted.</span></li>
+    <li><b>Documents stay offline.</b><span>HQ lists the company's documents; the files are kept on the COO's SSD.</span></li>
   </ol>
 
   <h2 id="g-systems">Systems</h2>
@@ -595,13 +642,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <a class="gcard gs" href="/hq/terminal.html"><b>CM Investment Terminal</b><span>Live markets across Malaysia, the US and global, plus the company portfolio. Information only, no trading.</span></a>
     <a class="gcard gs desk" href="/hq/desk.html"><b>CM Desk</b><span>Each founder's strategies and trades, risk and performance, and a combined view to find which edge works.</span></a>
   </div>
-
-  <h2 id="g-security">Security</h2>
-  <ol class="grules">
-    <li><b>Auto sign-out.</b><span>HQ signs you out after 2 minutes away or when the app closes.</span></li>
-    <li><b>History is locked.</b><span>Once a day ends, its updates, ideas and payouts can't be edited or deleted.</span></li>
-    <li><b>Documents stay offline.</b><span>HQ lists the company's documents; the files are kept on the COO's SSD.</span></li>
-  </ol>
+  <p class="gnote">This page is a summary. Where it differs, the signed Founders' Agreement prevails.</p>
 </section>
 <script>document.getElementById("gtoc").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth",block:"start"})});</script>
 
