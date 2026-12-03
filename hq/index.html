@@ -621,7 +621,7 @@ el.addEventListener("click",go);setTimeout(go,matchMedia("(prefers-reduced-motio
 <section class="pane" id="p-guide">
   <h1>Guide.</h1>
   <p class="sub">How Capital Malaya and CM HQ run: structure, roles, decisions, money, trading and confidentiality. Based on the Founders' Agreement.</p>
-  <nav class="gtoc" id="gtoc" aria-label="On this page"><a href="#g-about">About</a><a href="#g-founders">Founders &amp; roles</a><a href="#g-decisions">Decisions</a><a href="#g-money">Money</a><a href="#g-add">Where to add what</a><a href="#g-trading">Trading rules</a><a href="#g-nda">Confidentiality</a><a href="#g-hq">HQ permissions</a><a href="#g-systems">Systems</a></nav>
+  <nav class="gtoc" id="gtoc" aria-label="On this page"><a href="#g-about">About</a><a href="#g-founders">Founders &amp; roles</a><a href="#g-decisions">Decisions</a><a href="#g-money">Money</a><a href="#g-add">Where to add what</a><a href="#g-ops">COO &amp; CFO</a><a href="#g-trading">Trading rules</a><a href="#g-nda">Confidentiality</a><a href="#g-hq">HQ permissions</a><a href="#g-systems">Systems</a></nav>
 
   <h2 id="g-about">About CM HQ</h2>
   <div class="gcard"><p class="gp">CM HQ is the founders' central database outside meetings: daily progress, ideas and decisions, milestones, company capital, assets and liabilities.</p><p class="gp">Everything here is Confidential Information under the Founders' Agreement. Only the company capital and portfolio figures appear on capitalmalaya.com, updated live from this ledger.</p></div>
@@ -670,6 +670,24 @@ el.addEventListener("click",go);setTimeout(go,matchMedia("(prefers-reduced-motio
   <h2 id="g-add">Where to add what</h2>
   <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Currency</b><span>All company figures are in RM. Convert USD payouts and fees at the rate received or paid before adding them. CM Desk trade P&amp;L stays in USD.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in (COO only). Business projects too.</span></div><div><b>Books</b><span>Company → Books (CFO only): Ledger, Profit &amp; loss, Balance sheet and a weekly Bank check against the real bank balance.</span></div><div><b>Document</b><span>Company → Documents (COO only). The files stay on the COO's SSD.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
 
+  <h2 id="g-ops">COO &amp; CFO: how to handle your parts</h2>
+  <div class="gcard" style="margin-top:10px"><small class="gk">COO · Azfar Aiman</small><b>Business and Documents</b><p class="gp" style="margin:4px 0 0">Only the COO adds, edits or removes these. Everyone else can view.</p>
+  <ol class="grules" style="margin-top:10px">
+    <li><b>New business idea or project.</b><span>Business → Projects → type the name → Add. Tap the status to move it on: Idea → Testing → Running → Stopped.</span></li>
+    <li><b>Business earns money.</b><span>Business → Money in → date, amount in RM, where it came from. All of it goes to the company.</span></li>
+    <li><b>Business spends money.</b><span>Don't add it in Business. Tell the CFO; it goes in Company → Books → Spending, "For: Business".</span></li>
+    <li><b>New company document.</b><span>Save the file on the SSD first. Then Company → Documents → pick the type, name it, write the SSD folder (and a link if it's online) → Add document.</span></li>
+    <li><b>Fix a mistake.</b><span>Tap Edit, then rename or × remove. Tap Done when finished.</span></li>
+  </ol></div>
+  <div class="gcard" style="margin-top:10px"><small class="gk">CFO · Fareez Aiman</small><b>Books: the company's accounting</b><p class="gp" style="margin:4px 0 0">Only the CFO changes spending, assets, liabilities and bank checks. Ledger, Profit &amp; loss and Balance sheet build themselves.</p>
+  <ol class="grules" style="margin-top:10px">
+    <li><b>Same day: record every ringgit out.</b><span>Books → Overview → Spending. Date, who it was for (Trading, Investment, Business or Company), category, amount in RM, what it was for. Convert USD first.</span></li>
+    <li><b>When we own or owe something.</b><span>Assets: a funded account, shares, equipment. Liabilities: e.g. a founder paid from their own pocket (add the spending too). Never add "Cash in bank" as an asset; cash already comes from the ledger.</span></li>
+    <li><b>Every week: Bank check.</b><span>Open the company bank app, type the real balance in Books → Bank check. ✓ Match means the books are right. ⚠ Difference means something isn't recorded yet: find it and add it.</span></li>
+    <li><b>Every month: review.</b><span>Profit &amp; loss → pick the month. Share the net profit or loss and each section's result at the monthly meeting. Download the Ledger as CSV for backup.</span></li>
+    <li><b>Before splitting any profit.</b><span>Balance sheet must show ✓ Balanced, the last Bank check must match, and liabilities should be cleared first.</span></li>
+  </ol></div>
+
   <h2 id="g-trading">Trading rules <span>Part 2</span></h2>
   <ol class="grules">
     <li><b>Authorised Traders only.</b><span>Only founders listed as Authorised Traders trade for the company, each with their own login.</span></li>
@@ -690,7 +708,7 @@ el.addEventListener("click",go);setTimeout(go,matchMedia("(prefers-reduced-motio
   <h2 id="g-hq">HQ permissions</h2>
   <table class="stack gtab"><thead><tr><th>Action</th><th>Who</th></tr></thead><tbody>
     <tr><td>Daily checklist and today's update</td><td>The role holder only (claim it with "This is me")</td></tr>
-    <tr><td>Spending, assets, liabilities</td><td>CFO only</td></tr>
+    <tr><td>Spending, assets, liabilities, bank checks (Books)</td><td>CFO only</td></tr><tr><td>Business projects and business money in</td><td>COO only</td></tr><tr><td>Company documents</td><td>COO only</td></tr>
     <tr><td>Investment income and investment projects</td><td>CFO only</td></tr>
     <tr><td>Trading payouts</td><td>Trading &amp; Investment → Trading</td></tr>
     <tr><td>Notices and next meeting</td><td>CEO</td></tr>
