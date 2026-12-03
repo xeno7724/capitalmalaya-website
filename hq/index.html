@@ -649,7 +649,7 @@ el.addEventListener("click",go);setTimeout(go,matchMedia("(prefers-reduced-motio
   <div class="gcard"><p class="gh">Example</p><p class="gp">RM 1,000 payout → RM 600 to the company. RM 150 prop firm fee in Spending. Capital = RM 450. A founder paid RM 50 for us → Liability RM 50. Net worth = RM 400.</p></div>
 
   <h2 id="g-add">Where to add what</h2>
-  <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Currency</b><span>All company figures are in RM. Convert USD payouts and fees at the rate received or paid before adding them. CM Desk trade P&amp;L stays in USD.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
+  <div class="gcard"><div class="glist"><div><b>Payout</b><span>Trading &amp; Investment → Trading. Add the full payout; HQ splits 60% company, 40% founder.</span></div><div><b>Currency</b><span>All company figures are in RM. Convert USD payouts and fees at the rate received or paid before adding them. CM Desk trade P&amp;L stays in USD.</span></div><div><b>Investment profit or dividend</b><span>Trading &amp; Investment → Investment → Money in (CFO only).</span></div><div><b>Business income</b><span>Business → Money in (COO only). Business projects too.</span></div><div><b>Anything we pay for</b><span>Company → Spending (CFO only). Pick who it was for: Trading, Investment, Business or Company.</span></div><div><b>Something we own</b><span>Company → Assets (CFO only). Shares, a funded account, equipment.</span></div><div><b>Something we owe</b><span>Company → Liabilities (CFO only). E.g. a founder paid from their own pocket.</span></div></div></div>
 
   <h2 id="g-trading">Trading rules <span>Part 2</span></h2>
   <ol class="grules">
@@ -793,6 +793,7 @@ const msg=t=>{document.getElementById("conn").textContent=t};
 const role=k=>{const r=D[k]=D[k]||{};r.secs=r.secs||[];r.checks=r.checks||{};r.scores=r.scores||{};r.notes=r.notes||{};if(r.uid===undefined)r.uid=null;return r};
 const co=()=>{const c=D.co=D.co||{};c.payouts=c.payouts||[];c.miles=c.miles||[];c.weekly=c.weekly||[];c.ideas=c.ideas||[];c.wchecks=c.wchecks||{};c.spend=c.spend||[];c.binc=c.binc||[];c.iinc=c.iinc||[];c.proj=c.proj||[];c.assets=c.assets||[];c.liabs=c.liabs||[];c.achv=c.achv||[];c.docs=c.docs||[];c.start=c.start||today;return c};
 const mine=k=>!!(me&&D[k]&&D[k].uid===me);
+const bizOk=x=>!x||x.s!=="biz"||mine("coo");
 const canEdit=k=>!!db&&(mine(k)||(owner&&!(D[k]&&D[k].uid)));
 const nm=id=>names[id]||"Someone";
 const dispName=k=>{const r=D[k]||{};return r.name||(r.uid?nm(r.uid):"")};
@@ -921,16 +922,16 @@ function renderCompany(soft){const p=document.getElementById("p-company");if(sof
   ${DCATS.map(k=>{const L=c.docs.filter(x=>x.c===k);return L.length?`<p class="dcat">${esc(k)}</p>${L.map(x=>`<div class="lr dc">${safe(x.u)?`<a href="${esc(safe(x.u))}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`:`<b>${esc(x.t)}</b>`}<small>${fd(x.d)}</small>${ed?`<button class="del" type="button" data-deldc="${x.id}" aria-label="Remove document">×</button>`:""}</div>`).join("")}`:""}).join("")||`<div class="empty">No documents listed yet.</div>`}`}
 
 /* ---- sections: Business / Trading & Investment ---- */
-function renderSec(k,soft){const p=document.getElementById("p-"+k);if(soft&&busyIn(p))return;const c=co(),S=SEC[k],ed=edit[k];
+function renderSec(k,soft){const p=document.getElementById("p-"+k);if(soft&&busyIn(p))return;const c=co(),S=SEC[k],lkB=k==="biz"&&!mine("coo"),ed=edit[k]&&!lkB;
   const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const byDate=a=>a.slice().sort((x,y)=>x.d<y.d?1:-1);
-  const projBlock=(sub,title,hint,ph)=>{const lk=k==="trd"&&sub==="i"&&!mine("cfo");const proj=c.proj.filter(x=>x.s===k&&(k!=="trd"||(x.sub||"t")===sub)).sort((a,b)=>(a.st===3)-(b.st===3)||(a.d<b.d?1:-1));
+  const projBlock=(sub,title,hint,ph)=>{const lk=lkB||(k==="trd"&&sub==="i"&&!mine("cfo"));const proj=c.proj.filter(x=>x.s===k&&(k!=="trd"||(x.sub||"t")===sub)).sort((a,b)=>(a.st===3)-(b.st===3)||(a.d<b.d?1:-1));
     return `<h3 class="sub3">${title} <span>${proj.filter(x=>x.st!==3).length} active</span></h3><p class="hint">${hint}</p>
-    ${lk?`<p class="hint">Only the CFO adds or changes investments.</p>`:""}${db&&!lk?`<form class="add" data-proj="${k}">${k==="trd"?`<input type="hidden" name="sub" value="${sub}">`:""}<input class="txt" name="t" placeholder="${ph}" aria-label="New ${title.toLowerCase()}" style="flex:1"><button type="submit" class="solid">Add</button></form>`:""}
+    ${lk?`<p class="hint">Only the ${lkB?"COO adds or changes Business":"CFO adds or changes investments"}.</p>`:""}${db&&!lk?`<form class="add" data-proj="${k}">${k==="trd"?`<input type="hidden" name="sub" value="${sub}">`:""}<input class="txt" name="t" placeholder="${ph}" aria-label="New ${title.toLowerCase()}" style="flex:1"><button type="submit" class="solid">Add</button></form>`:""}
     ${proj.map(x=>`<div class="idea ${x.st===3?"dn":""}"><div>${ed&&!lk?`<input class="txt" value="${esc(x.t)}" data-renp="${x.id}" aria-label="Edit">`:`<p>${esc(x.t)}</p>`}<small>Added ${new Date(x.d+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small></div>${ed&&!lk?`<button class="del" type="button" data-delpj="${x.id}" aria-label="Remove">×</button>`:db&&!lk?`<button type="button" class="stb s${x.st||0}" data-pst="${x.id}" aria-label="Change status">${PST[x.st||0]}</button>`:`<span class="hint">${PST[x.st||0]}</span>`}</div>`).join("")||`<div class="empty">Nothing here yet.</div>`}`};
-  const incForm=(id,ph)=>db&&!(id==="iif"&&!mine("cfo"))?`<form class="add" id="${id}"><input class="fld" type="date" name="d" value="${today}" aria-label="Date"><input class="fld" type="number" name="a" min="0" step="0.01" inputmode="decimal" placeholder="Amount in RM" aria-label="Amount in RM" style="flex:1;min-width:140px"><input class="txt" name="n" placeholder="${ph}" aria-label="Source" style="flex:1 1 100%"><button type="submit" class="solid">Add money in</button></form>`:"";
+  const incForm=(id,ph)=>db&&!(id==="iif"&&!mine("cfo"))&&!(id==="bif"&&!mine("coo"))?`<form class="add" id="${id}"><input class="fld" type="date" name="d" value="${today}" aria-label="Date"><input class="fld" type="number" name="a" min="0" step="0.01" inputmode="decimal" placeholder="Amount in RM" aria-label="Amount in RM" style="flex:1;min-width:140px"><input class="txt" name="n" placeholder="${ph}" aria-label="Source" style="flex:1 1 100%"><button type="submit" class="solid">Add money in</button></form>`:"";
   const incList=(arr,del,empty)=>byDate(arr).map(x=>`<div class="lr"><b>${money(x.a)}<small>${fd(x.d)}${x.n?" · "+esc(x.n):""}</small></b>${ed&&del?`<button class="del" type="button" data-${del}="${x.id}" aria-label="Remove">×</button>`:""}</div>`).join("")||`<div class="empty">${empty}</div>`;
-  const top=`<div class="top"><div><h1>${S.h}</h1><p class="sub">${S.sub}</p><p class="lead">${k==="trd"?leadOf(k):leadOf(k)?`Led by <b>${leadOf(k)}</b>`:"Lead not decided yet"} · records by CFO</p></div>${db?`<button type="button" data-edit="${k}" class="${ed?"solid":""}">${ed?"Done":"Edit"}</button>`:""}</div>`;
+  const top=`<div class="top"><div><h1>${S.h}</h1><p class="sub">${S.sub}</p><p class="lead">${k==="trd"?leadOf(k):leadOf(k)?`Led by <b>${leadOf(k)}</b>`:"Lead not decided yet"} · ${k==="biz"?"managed by COO":"records by CFO"}</p></div>${db&&!lkB?`<button type="button" data-edit="${k}" class="${ed?"solid":""}">${ed?"Done":"Edit"}</button>`:""}</div>`;
   const note=`<p class="hint" style="margin-top:6px">Spending is recorded once, in Company.</p>`;
   if(k==="trd"){
     const pays=byDate(c.payouts).map(x=>`<div class="lr"><b>${money(x.a)}<small>${fd(x.d)} · payout from ${esc((R.find(r=>r.k===x.w)||{t:"team"}).t)}</small></b><span class="split">${money(x.a*.6)} company<br>${money(x.a*.4)} founder</span>${ed?`<button class="del" type="button" data-delpay="${x.id}" aria-label="Remove payout">×</button>`:""}</div>`).join("")||`<div class="empty">No payouts yet. The first one is the target.</div>`;
@@ -952,8 +953,8 @@ function renderSec(k,soft){const p=document.getElementById("p-"+k);if(soft&&busy
   <div class="capc"><small>Money in</small><b>${money(secIn(k))}</b><span>Every ringgit or dollar the business earns goes to the company</span></div>${note}
   ${projBlock("","Projects","Business ideas we're testing or running. Tap the status to move it on.","Add a business project, e.g. dropshipping store…")}
   <h2>Money in <span>${money(sum(c.binc))} total</span></h2><p class="hint">Every ringgit or dollar the business earns. All of it goes to the company.</p>
-  ${incForm("bif","Where did it come from?")}
-  ${incList(c.binc,"delbi","No income yet.")}`}
+  ${lkB?`<p class="hint">Only the COO adds or changes Business money in.</p>`:""}${incForm("bif","Where did it come from?")}
+  ${incList(c.binc,lkB?"":"delbi","No income yet.")}`}
 
 /* ---- insights ---- */
 function renderInsights(){const S=R.map(x=>({...x,s:stats(x.k)})),c=co(),tot=c.payouts.reduce((a,x)=>a+(+x.a||0),0);
@@ -1108,10 +1109,10 @@ document.body.addEventListener("click",e=>{const t=e.target.closest("button");if
   else if(d.delimg){const[aid,iid]=d.delimg.split("|"),x=co().achv.find(y=>y.id===aid);if(x){x.imgs=(x.imgs||[]).filter(i=>i!==iid);saveCo();renderAll()}}
   else if(d.delac){const c=co();c.achv=c.achv.filter(x=>x.id!==d.delac);saveCo();renderAll()}
   else if(d.deldc){const c=co();c.docs=c.docs.filter(x=>x.id!==d.deldc);saveCo();renderAll()}
-  else if(d.pst){const x=co().proj.find(y=>y.id===d.pst);if(x){x.st=((x.st||0)+1)%4;saveCo();renderAll()}}
-  else if(d.delpj){const c=co();c.proj=c.proj.filter(x=>x.id!==d.delpj);saveCo();renderAll()}
+  else if(d.pst){const x=co().proj.find(y=>y.id===d.pst);if(x&&bizOk(x)){x.st=((x.st||0)+1)%4;saveCo();renderAll()}}
+  else if(d.delpj){const c=co();if(!bizOk(c.proj.find(x=>x.id===d.delpj)))return;c.proj=c.proj.filter(x=>x.id!==d.delpj);saveCo();renderAll()}
   else if(d.delii){const c=co();c.iinc=c.iinc.filter(x=>x.id!==d.delii);saveCo();renderAll()}
-  else if(d.delbi){const c=co();c.binc=c.binc.filter(x=>x.id!==d.delbi);saveCo();renderAll()}
+  else if(d.delbi){if(!mine("coo"))return;const c=co();c.binc=c.binc.filter(x=>x.id!==d.delbi);saveCo();renderAll()}
   else if(d.delpay){const c=co();c.payouts=c.payouts.filter(x=>x.id!==d.delpay);saveCo();renderAll()}
   else if(d.delmile){const c=co();c.miles=c.miles.filter(x=>x.id!==d.delmile);saveCo();renderAll()}
   else if(d.delwk){const c=co();c.weekly=c.weekly.filter(x=>x.id!==d.delwk);saveCo();renderAll()}});
@@ -1124,7 +1125,7 @@ document.body.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   else if(d.rname){const r=role(d.rname);r.name=t.value.trim();saveRole(d.rname);renderAll()}
   else if(d.ren){const[k,sid,iid]=d.ren.split("|"),[s,i]=fi(k,sid,iid),v=t.value.trim();if(!v)return;if(i)i.t=v;else if(s)s.t=v;saveRole(k)}
   else if(d.reni){const x=co().ideas.find(y=>y.id===d.reni),v=t.value.trim();if(x&&v){x.t=v;saveCo()}}
-  else if(d.renp){const x=co().proj.find(y=>y.id===d.renp),v=t.value.trim();if(x&&v){x.t=v;saveCo()}}
+  else if(d.renp){const x=co().proj.find(y=>y.id===d.renp),v=t.value.trim();if(x&&v&&bizOk(x)){x.t=v;saveCo()}}
   else if(t.id==="hdate"){if(t.value&&t.value<=today){hDay=t.value;hEd={};renderHistory()}}
   else if(d.renm||d.renw){const c=co(),x=(d.renm?c.miles:c.weekly).find(y=>y.id===(d.renm||d.renw)),v=t.value.trim();if(x&&v){x.t=v;saveCo()}}});
 document.body.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
@@ -1133,13 +1134,13 @@ document.body.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
   if(f.id==="upf"){const v=f.t.value.trim();if(!v||!owner){f.t.focus();return}ups().items.unshift({id:uid(),t:v,d:today});put("company/updates",ups());renderAll();return}
   if(f.id==="idf"){const v=f.t.value.trim();if(!v){f.t.focus();return}co().ideas.push({id:uid(),t:v,w:f.w.value,d:today,s:0});saveCo();renderAll();return}
   if(f.id==="spf"){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().spend.push({id:uid(),d:f.d.value||today,c:f.c.value,a:Math.round(a*100)/100,n:f.n.value.trim()});saveCo();renderAll();return}
-  if(f.dataset.proj){const v=f.t.value.trim();if(!v){f.t.focus();return}co().proj.push(Object.assign({id:uid(),s:f.dataset.proj,t:v,st:0,d:today},f.sub?{sub:f.sub.value}:{}));saveCo();renderAll();return}
+  if(f.dataset.proj){if(f.dataset.proj==="biz"&&!mine("coo"))return;const v=f.t.value.trim();if(!v){f.t.focus();return}co().proj.push(Object.assign({id:uid(),s:f.dataset.proj,t:v,st:0,d:today},f.sub?{sub:f.sub.value}:{}));saveCo();renderAll();return}
   if(f.dataset.spf){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().spend.push({id:uid(),s:f.s?f.s.value:f.dataset.spf,d:f.d.value||today,c:f.c.value,a:Math.round(a*100)/100,n:f.n.value.trim()});saveCo();renderAll();return}
   if(f.id==="asf"||f.id==="lif"){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co()[f.id==="asf"?"assets":"liabs"].push({id:uid(),c:f.c.value,a:Math.round(a*100)/100,t:f.t.value.trim(),d:today});saveCo();renderAll();return}
   if(f.id==="acf"){const v=f.t.value.trim();if(!v){f.t.focus();return}const fl=f.f?f.f.files:[],d=f.d.value||today;(async()=>{let imgs=[];if(fl&&fl.length&&assets){msg("Uploading photos…");imgs=await uploadAll(fl)}co().achv.push({id:uid(),d,t:v,imgs});saveCo();renderAll()})();return}
   if(f.id==="dcf"){const t=f.t.value.trim();if(!t){f.t.focus();return}co().docs.push({id:uid(),c:f.c.value,t,d:today});saveCo();renderAll();return}
   if(f.id==="iif"){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().iinc.push({id:uid(),d:f.d.value||today,a:Math.round(a*100)/100,n:f.n.value.trim()});saveCo();renderAll();return}
-  if(f.id==="bif"){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().binc.push({id:uid(),d:f.d.value||today,a:Math.round(a*100)/100,n:f.n.value.trim()});saveCo();renderAll();return}
+  if(f.id==="bif"){if(!mine("coo"))return;const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().binc.push({id:uid(),d:f.d.value||today,a:Math.round(a*100)/100,n:f.n.value.trim()});saveCo();renderAll();return}
   if(f.id==="payf"){const a=parseFloat(f.a.value);if(!(a>0)){f.a.focus();return}co().payouts.push({id:uid(),d:f.d.value||today,w:f.w.value,a:Math.round(a*100)/100});saveCo();renderAll();return}
   const inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
   if(f.dataset.additem){const[k,sid]=f.dataset.additem.split("|"),[s]=fi(k,sid);if(s){s.items.push({id:uid(),t:v});setScore(k);saveRole(k);renderAll();const n=document.querySelector(`[data-additem="${f.dataset.additem}"] input`);if(n)n.focus()}}
