@@ -257,7 +257,7 @@ body.authed #gate{display:none}
       <div class="pane h460"><div class="ph">Live prices<span class="r">your holdings · TradingView</span></div><div class="pb"><div class="tv" id="w-pf"></div></div></div>
     </div>
     <div class="grid g2">
-      <div class="pane"><div class="ph">Investment projects<span class="r">from CM HQ</span></div><div id="pfProj"></div></div>
+      <div class="pane"><div class="ph">Investment pipeline<span class="r">ideas from CM HQ</span></div><div id="pfProj"></div></div>
       <div class="pane"><div class="ph">Investment money log<span class="r">income &amp; spending</span></div><div class="scroll" style="max-height:360px"><div id="pfLog"></div></div></div>
     </div>
     <div class="note"><b>How this works.</b> Company figures come straight from the CM HQ ledger (RM), using the same formulas as HQ. Holdings are entered by the CFO or CEO. Live prices are shown next to them; automatic profit and loss needs a licensed price feed and will be added with it.</div>
@@ -545,7 +545,7 @@ async function loadPortfolio(){
     $('#pfCards').innerHTML=card('Company capital',usd(capital),'60% of payouts + income − spending')+card('Net worth',usd(worth),'capital + assets − liabilities')+card('Investment income',usd(inc),(m.iinc||[]).length+' entries')+card('Spent on investing',usd(spentInv),'spending tagged Investment');
     renderHoldings(H);drawNW();renderAlloc(H);
     const proj=(m.proj||[]).filter(x=>x.s==='trd'&&x.sub==='i');
-    $('#pfProj').innerHTML=proj.length?`<table class="tbl"><thead><tr><th>PROJECT</th><th>STATUS</th></tr></thead><tbody>${proj.map(p=>`<tr><td>${esc(p.t||p.n||'Untitled')}<small>${esc(p.d?dmy(p.d):'')}</small></td><td>${['Idea','Planned','In progress','Done'][+p.st]||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No investment projects yet. The CFO adds them in HQ → Trading &amp; Investment.</div>';
+    $('#pfProj').innerHTML=proj.length?`<table class="tbl"><thead><tr><th>PROJECT</th><th>STATUS</th></tr></thead><tbody>${proj.map(p=>`<tr><td>${esc(p.t||p.n||'Untitled')}<small>${esc(p.d?dmy(p.d):'')}</small></td><td>${['Idea','Testing','Running','Stopped'][+p.st||0]||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No investment ideas yet. The CFO adds them in HQ → Trading &amp; Investment → Pipeline.</div>';
     const log=[...(m.iinc||[]).map(x=>({...x,k:'in'})),...(m.spend||[]).filter(x=>x.s==='inv').map(x=>({...x,k:'out'}))].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
     $('#pfLog').innerHTML=log.length?`<table class="tbl"><thead><tr><th>ITEM</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody>${log.map(x=>`<tr><td>${esc(x.t||x.c||'')}<small>${x.k==='in'?'Income':'Spending'}${x.c?' · '+esc(x.c):''}</small></td><td>${esc(dmy(x.d))}</td><td class="${x.k==='in'?'up':'dn'}" style="font-family:var(--num)">${x.k==='in'?'+':'−'}${usd(+x.a||0).replace('-','')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No investment income or spending recorded yet.</div>';
   }catch(e){$('#pfCards').innerHTML=`<div class="empty">Couldn't load CM HQ data: ${esc(e.message)}</div>`}
